@@ -1186,6 +1186,17 @@ struct ChatView: View {
                 .padding(.top, 10)
         }
         .themedPageBackground()
+        .modifier(
+            ChatScreenDropTarget(
+                isEnabled: ChatComposerAccess(session: session, isViewingCachedData: viewModel.showsOfflineCache).allowsHostControls,
+                onFileProviders: { providers in
+                    Task { await handlePastedFileProviders(providers) }
+                },
+                onImageProviders: { providers in
+                    Task { await handlePastedImageProviders(providers) }
+                }
+            )
+        )
         .navigationTitle(viewModel.hermesBotChat?.botProfile?.name ?? displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         // A bot's pill names the chat; its title stays only for Back on screens pushed over it.

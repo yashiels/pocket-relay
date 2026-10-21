@@ -787,3 +787,27 @@ struct ComposerKeyboardCommands {
     /// Esc: closes an open panel or card, or stops the running response.
     var escape: Command?
 }
+
+struct ChatScreenDropTarget: ViewModifier {
+    let isEnabled: Bool
+    let onFileProviders: ([NSItemProvider]) -> Void
+    let onImageProviders: ([NSItemProvider]) -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if ProcessInfo.processInfo.isiOSAppOnMac {
+            content.onDrop(of: [.fileURL, .image], isTargeted: nil) { providers in
+                guard isEnabled, let route = ComposerDropRoute(providers: providers) else { return false }
+                if !route.files.isEmpty {
+                    onFileProviders(route.files)
+                }
+                if !route.images.isEmpty {
+                    onImageProviders(route.images)
+                }
+                return true
+            }
+        } else {
+            content
+        }
+    }
+}
