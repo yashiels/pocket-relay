@@ -53,6 +53,10 @@ extension View {
     }
 }
 
+enum PendingRequestCardWidth {
+    static let maximum: CGFloat = PendingRequestKeyboard.isMac ? .infinity : 560
+}
+
 enum PendingRequestKeyboard {
     static let isMac = ProcessInfo.processInfo.isiOSAppOnMac
 
