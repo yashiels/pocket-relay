@@ -283,6 +283,7 @@ struct ApprovalRequestCard: View {
         }
         .buttonStyle(.chatDecision(Self.emphasis(for: choice)))
         .disabled(isResponding)
+        .pendingRequestSubmitShortcut(isPrimary: choice == .once)
     }
 
     private static func title(for choice: ApprovalChoice) -> LocalizedStringKey {
