@@ -620,7 +620,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
         if returnSends || usesMacKeyCommands, acceptsKeyboardCommands {
             let send = UIKeyCommand(
                 title: keyboardCommands.send?.title ?? String(localized: "Send Message"),
-                action: #selector(returnFromKeyboard), input: "\r", modifierFlags: []
+                action: #selector(returnFromKeyboard(_:)), input: "\r", modifierFlags: []
             )
             send.wantsPriorityOverSystemBehavior = true
             commands.append(send)
@@ -674,7 +674,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
             return acceptsKeyboardCommands && keyboardCommands.send != nil
         }
 
-        if action == #selector(returnFromKeyboard) || action == #selector(newlineFromKeyboard) {
+        if action == #selector(returnFromKeyboard(_:)) || action == #selector(newlineFromKeyboard) {
             return acceptsKeyboardCommands && (returnSends || usesMacKeyCommands)
         }
 
@@ -717,8 +717,12 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
         keyboardCommands.send?.perform()
     }
 
-    @objc private func returnFromKeyboard() {
+    @objc private func returnFromKeyboard(_ sender: Any?) {
         guard acceptsKeyboardCommands, returnSends || usesMacKeyCommands else { return }
+        if usesMacKeyCommands, let command = sender as? UIKeyCommand, command.modifierFlags.contains(.shift) {
+            newlineFromKeyboard()
+            return
+        }
         keyboardCommands.send?.perform()
     }
 
