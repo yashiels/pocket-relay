@@ -76,6 +76,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
     /// and ⇧↩ or ⌥↩ types the newline. UIKit sends key commands only from a
     /// hardware keyboard, so the on-screen Return key keeps typing newlines.
     var returnSends = false
+    var usesMacKeyCommands = ProcessInfo.processInfo.isiOSAppOnMac
     /// The chat's last sent message, which ↑ brings back into an empty editor
     /// on a hardware keyboard. Nil where there is no single author to recall
     /// (Bot rooms), which leaves ↑ to move the caret.
@@ -616,7 +617,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
         // Left out entirely while an IME composition is open, so ↩ confirms the
         // candidate. Otherwise registered even while Send is unavailable, so ↩ on an
         // empty or blocked draft does nothing rather than type a newline.
-        if returnSends, acceptsKeyboardCommands {
+        if returnSends || usesMacKeyCommands, acceptsKeyboardCommands {
             let send = UIKeyCommand(
                 title: keyboardCommands.send?.title ?? String(localized: "Send Message"),
                 action: #selector(returnFromKeyboard), input: "\r", modifierFlags: []
@@ -674,7 +675,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
         }
 
         if action == #selector(returnFromKeyboard) || action == #selector(newlineFromKeyboard) {
-            return acceptsKeyboardCommands && returnSends
+            return acceptsKeyboardCommands && (returnSends || usesMacKeyCommands)
         }
 
         if action == #selector(alternateSendFromKeyboard) {
@@ -717,12 +718,12 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
     }
 
     @objc private func returnFromKeyboard() {
-        guard acceptsKeyboardCommands, returnSends else { return }
+        guard acceptsKeyboardCommands, returnSends || usesMacKeyCommands else { return }
         keyboardCommands.send?.perform()
     }
 
     @objc private func newlineFromKeyboard() {
-        guard acceptsKeyboardCommands, returnSends else { return }
+        guard acceptsKeyboardCommands, returnSends || usesMacKeyCommands else { return }
         insertText("\n")
     }
 
