@@ -267,7 +267,7 @@ struct ChatTranscriptView: View {
                         for: .sizeChanges
                     )
                     .frame(width: viewportWidth)
-                    .refreshable {
+                    .transcriptPullToRefresh {
                         if hasOlderMessages {
                             await loadOlderMessagesPreservingPosition(proxy: proxy)
                         } else {
@@ -1350,5 +1350,14 @@ private extension View {
             controller.rowFrameChanged(id: id, frame: frame, layout: layout, isFollowing: isFollowing)
         }
         .onDisappear { controller.forgetRow(id: id) }
+    }
+
+    @ViewBuilder
+    func transcriptPullToRefresh(action: @escaping @Sendable () async -> Void) -> some View {
+        if ProcessInfo.processInfo.isiOSAppOnMac {
+            self
+        } else {
+            refreshable(action: action)
+        }
     }
 }
