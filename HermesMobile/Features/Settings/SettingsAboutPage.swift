@@ -62,7 +62,6 @@ struct SettingsAboutPage: View {
             }
 
             Section {
-                SettingsExternalLink(title: String(localized: "Privacy Policy"), systemImage: "hand.raised", destination: AppConfig.privacyPolicyURL)
                 NavigationLink {
                     SettingsUsageReportsPage()
                 } label: {
@@ -72,36 +71,9 @@ struct SettingsAboutPage: View {
                         SettingsLabel(title: String(localized: "Usage Reports"), systemImage: "chart.bar")
                     }
                 }
-                SettingsExternalLink(title: String(localized: "Support"), systemImage: "questionmark.circle", destination: AppConfig.supportURL)
             }
 
             Section {
-                Group {
-                    SettingsExternalLink(
-                        title: String(localized: "Become a supporter"),
-                        systemImage: "heart",
-                        destination: AppConfig.membershipURL,
-                        accessibilityLabel: String(localized: "Become a supporter, opens in browser")
-                    )
-                    SettingsExternalLink(
-                        title: String(localized: "Buy Uzi a coffee"),
-                        systemImage: "cup.and.saucer",
-                        destination: AppConfig.tipURL,
-                        accessibilityLabel: String(localized: "Buy Uzi a coffee, opens in browser")
-                    )
-                }
-                .environment(\.openURL, OpenURLAction { url in
-                    SessionListCardState(card: .tip, defaults: .standard).recordLinkOpened()
-                    return .systemAction(url)
-                })
-
-                SettingsExternalLink(
-                    title: String(localized: "Rate Hermex"),
-                    systemImage: "star",
-                    destination: AppConfig.writeReviewURL,
-                    accessibilityLabel: String(localized: "Rate Hermex, opens the App Store")
-                )
-
                 SettingsExternalLink(
                     title: String(localized: "Star on GitHub"),
                     systemImage: "chevron.left.forwardslash.chevron.right",
@@ -122,7 +94,7 @@ struct SettingsAboutPage: View {
                 }
             }
         }
-        .settingsPage(String(localized: "About Hermex"))
+        .settingsPage("Pocket Relay")
         .task { await diagnostics.observe() }
         .sheet(isPresented: $isShowingSupportDetails) {
             SupportDetailsSheet(text: report.text)

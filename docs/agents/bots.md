@@ -2414,7 +2414,7 @@ platform, payload_version, plugin_version}` (`plugin_version` from plugin 0.2.0 
 install takes `{identifier, force, enable, catalog_name, ref}` with no Profile
 parameter, enable and disable are path-only, and only `PUT /api/env` and the
 restart accept one. The install identifier is
-`https://github.com/uzairansaruzi/hermex-push.git/plugin`, sent with `force` true so a
+`https://github.com/yashiels/pocket-relay-push.git/plugin`, sent with `force` true so a
 second run — re-enabling after a disable, or repairing a plugin too old for this build —
 reinstalls instead of refusing. Reinstalling cannot unpair a phone: the plugin keeps its
 key pair in `plugin-data`. The revision is whatever the repository resolves to; pinning a

@@ -44,9 +44,7 @@ struct SessionListCardSlot: View {
                     .sessionsScreenListRow()
             }
         case .tip:
-            TipJarCard()
-                .padding(.horizontal, 16)
-                .sessionsScreenListRow()
+            EmptyView()
         case .star:
             GitHubStarCard()
                 .padding(.horizontal, 16)
@@ -138,31 +136,6 @@ struct HermexPushUpdateCard: View {
             return Text("Your Hermes host found a newer hermex-push than the \(loaded.description) it runs.")
         case .restart:
             return Text("Hermes loads the new plugin when it restarts.")
-        }
-    }
-}
-
-struct TipJarCard: View {
-    var body: some View {
-        SessionListCardShell(
-            card: .tip,
-            title: "Keep Hermex going",
-            message: Text("Hermex is free and open source, with no ads and no tracking. Supporters make that possible."),
-            faceShape: "circle"
-        ) {
-            VStack(spacing: 4) {
-                SessionListCardButton(title: "Become a supporter", destination: AppConfig.membershipURL)
-                    .accessibilityLabel("Become a supporter, opens in browser")
-
-                Link(destination: AppConfig.tipURL) {
-                    Text("or buy Uzi a coffee")
-                        .foregroundStyle(.appSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .font(AppFont.subheadline())
-                .accessibilityLabel("Buy Uzi a coffee, opens in browser")
-            }
         }
     }
 }

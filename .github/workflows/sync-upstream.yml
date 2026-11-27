@@ -1,0 +1,41 @@
+name: "Infra: Sync Upstream"
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Fast-Forward Master
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Fetch and fast-forward upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git fetch https://github.com/uzairansaruzi/hermex.git master
+          if ! git merge --ff-only FETCH_HEAD; then
+            title="Upstream sync needs a manual merge"
+            count="$(gh issue list --state open --search "${title} in:title" --json number --jq 'length')"
+            if [[ "${count}" == "0" ]]; then
+              gh issue create --title "${title}" --body "master cannot fast-forward to uzairansaruzi/hermex master. Reconcile the branches manually. Workflow: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            fi
+            exit 1
+          fi
+          git push origin HEAD:master

@@ -94,7 +94,7 @@ Hermex signs in to Hermes 0.21.3 and later. On an older host, it asks you to upd
 
 We test each release against the `hermes-agent` commit in [`HERMES_AGENT_TESTED_SHA`](HERMES_AGENT_TESTED_SHA). Line 1 is the commit, and line 2 is the release that commit reports. Hermex decodes server responses tolerantly, so a field it doesn't know never crashes it. Include your Hermes version in bug reports.
 
-Push notifications, Git fetch and pull, and provider limits in Usage need the open-source [hermex-push](https://github.com/uzairansaruzi/hermex-push) plugin on the host. Hermex installs the plugin when you turn on push for a server.
+Push notifications, Git fetch and pull, and provider limits in Usage need the open-source [hermex-push](https://github.com/yashiels/pocket-relay-push) plugin on the host. Hermex installs the plugin when you turn on push for a server.
 
 ## Legacy hermes-webui servers
 

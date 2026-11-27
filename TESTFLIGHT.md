@@ -1,10 +1,17 @@
 # TestFlight
 
+Pocket Relay uploads use `.github/workflows/release-candidate-testflight.yml`
+and secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_KEY_P8` (raw P8 or base64).
+Exports are internal-testing-only. The manual Mac DMG workflow additionally
+requires `DIST_CERT_P12_BASE64` and `DIST_CERT_PASSWORD`.
+The upstream release procedures and `scripts/app-store` below remain reference
+material; that script still targets the upstream App Store app and auth profile.
+
 Maintainer-only release procedures. Uploads, tester invitations, and App Store
 Connect changes require an explicit owner request. Contributors only need
 [DEVELOPMENT.md](DEVELOPMENT.md).
 
-These procedures target the production app, `com.uzairansar.hermesmobile`.
+The fork’s main bundle ID is `com.yashiel.pocketrelay`.
 For the side-by-side **Hermex Branch** app, use the
 [branch upload commands](DEVELOPMENT.md#branch-testflight-upload-cli--the-push-to-branch-testflight-command).
 
@@ -177,7 +184,7 @@ Set `VERSION` to the full App Store version and `BUILD_ID` to the processed RC's
 App Store Connect resource ID, not its displayed build number. Use `status`,
 `versions list --platform IOS`, `builds list`, and `testflight groups list` to
 resolve the exact version, build, locales, and external group IDs. Verify the
-app is `com.uzairansar.hermesmobile` before writing. Avoid `--latest` when
+app is `com.yashiel.pocketrelay` before writing. Avoid `--latest` when
 promoting an RC: use the build recorded on the release issue throughout.
 
 Pull the previous released version's public metadata with `metadata pull` into
@@ -444,7 +451,7 @@ to open the next release train.
 Feedback exported by Xcode lands on the maintainer's Mac at:
 
 ```
-~/Library/Developer/Xcode/Products/com.uzairansar.hermesmobile/Feedback/Points/
+~/Library/Developer/Xcode/Products/com.yashiel.pocketrelay/Feedback/Points/
 ```
 
 One `<id>.xcfeedbackpoint/` bundle per submission, each containing

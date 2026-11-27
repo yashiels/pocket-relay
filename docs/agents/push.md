@@ -11,7 +11,7 @@ see [Push provisioning](bots.md#push-provisioning) and
 ## Components
 
 - **Plugin.** `hermex-push` runs on the user's Hermes host (installed from
-  `uzairansaruzi/hermex-push`). It watches the agent, seals each notification's
+  `yashiels/pocket-relay-push`). It watches the agent, seals each notification's
   text with AES-256-GCM, and posts the event to the relay. Tool arguments and
   results never leave the host. When a paired host has an older plugin loaded
   than the newest this build knows, Settings → Notifications offers to update
@@ -25,7 +25,7 @@ see [Push provisioning](bots.md#push-provisioning) and
   From 0.7.0 it serves provider account limits for Hermes Usage
   (#1237, [Insights on a Hermes host](bots.md#insights-on-a-hermes-host)).
 - **Relay.** A Cloudflare Worker in the same repository. The default is
-  `https://hermex-relay.hermex-relay.workers.dev`; a host overrides it with
+  `https://relay.pocketrelay.dev`; a host overrides it with
   `HERMEX_PUSH_RELAY_URL`, so self-hosting is a server-side setting. The relay
   stores a hash of the install key plus the device tokens, and forwards events
   to APNs. It sees device tokens, the notification kind, a coarse source (bot,

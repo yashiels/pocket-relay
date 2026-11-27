@@ -250,11 +250,7 @@ final class UsageReports {
     static let collectorURL = URL(staticString: "https://hermex-stats.uzairansar.com/v1/report")
 
     nonisolated static var buildSends: Bool {
-        #if DEBUG
         false
-        #else
-        true
-        #endif
     }
 
     enum Keys {

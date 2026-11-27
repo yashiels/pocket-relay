@@ -3,8 +3,8 @@ import Foundation
 enum HermexPushPlugin {
     static let relayURLEnvironmentKey = "HERMEX_PUSH_RELAY_URL"
     static let name = "hermex-push"
-    static let installIdentifier = "https://github.com/uzairansaruzi/hermex-push.git/plugin"
-    static let defaultRelayURL = URL(string: "https://hermex-relay.hermex-relay.workers.dev")!
+    static let installIdentifier = "https://github.com/yashiels/pocket-relay-push.git/plugin"
+    static let defaultRelayURL = URL(string: "https://relay.pocketrelay.dev")!
     static let minimumVersion = HermexPushPluginVersion("0.7.3")!
     static let restartVersion = HermexPushPluginVersion("0.4.0")!
 

@@ -34,7 +34,7 @@ import XCTest
         XCTAssertEqual(env["key"].text, "HERMEX_PUSH_RELAY_URL")
         XCTAssertEqual(env["value"].text, HermexPushPlugin.defaultRelayURL.absoluteString)
         let install = PushHTTPFixture.body(of: "POST https://a.example.com/api/dashboard/agent-plugins/install")
-        XCTAssertEqual(install["identifier"].text, "https://github.com/uzairansaruzi/hermex-push.git/plugin")
+        XCTAssertEqual(install["identifier"].text, "https://github.com/yashiels/pocket-relay-push.git/plugin")
         XCTAssertEqual(install["force"].flag, true, "A second run must reinstall rather than refuse")
 
         let paired = try XCTUnwrap(registrar.pairing(for: serverA))
@@ -994,7 +994,7 @@ import XCTest
             "GET https://a.example.com/api/plugins/hermex-push/pairing"
         ])
         let install = PushHTTPFixture.body(of: "POST https://a.example.com/api/dashboard/agent-plugins/install")
-        XCTAssertEqual(install["identifier"].text, "https://github.com/uzairansaruzi/hermex-push.git/plugin")
+        XCTAssertEqual(install["identifier"].text, "https://github.com/yashiels/pocket-relay-push.git/plugin")
         XCTAssertEqual(install["force"].flag, true, "A reinstall over the loaded copy, cloned again from main")
         XCTAssertEqual(install["enable"].flag, true)
         XCTAssertEqual(provisioner.pluginCard, .status(.upToDate(HermexPushPlugin.minimumVersion)))

@@ -26,7 +26,7 @@ enum PushRelayTestOutcome: Equatable {
 }
 
 @MainActor struct PushRelayClient: PushRelayRegistering, PushActivityRelaying {
-    private static let logger = Logger(subsystem: "com.uzairansar.hermesmobile", category: "push")
+    private static let logger = Logger(subsystem: "com.yashiel.pocketrelay", category: "push")
 
     private let session: URLSession
 

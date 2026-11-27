@@ -175,7 +175,7 @@ final class DiagnosticsLogTests: XCTestCase {
             "osVersion": "iPhone OS 27.0.1 (24A100)",
             "deviceType": "iPhone18,1",
             "platformArchitecture": "arm64e",
-            "bundleIdentifier": "com.uzairansar.hermesmobile",
+            "bundleIdentifier": "com.yashiel.pocketrelay",
             "terminationReason": "Namespace SIGNAL, Code 0xb USER-SECRET",
             "virtualMemoryRegionInfo": "0 is not in any region. USER-SECRET",
             "exceptionReason": {

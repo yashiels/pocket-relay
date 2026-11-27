@@ -1,5 +1,8 @@
 # Usage reports
 
+Pocket Relay disables uploads in every build through `UsageReports.buildSends`.
+The subsystem and upstream contract below remain available for upstream merges.
+
 Usage reports are optional and off until the user allows them. When allowed, the
 main app sends one small report a week to the developer. This page is the map;
 #1659 holds the decisions behind it.
