@@ -24,11 +24,11 @@ concurrency:
 jobs:
   upload:
     name: Archive and Upload
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
 
     env:
-      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
       APP_STORE_CONNECT_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_KEY_P8 }}

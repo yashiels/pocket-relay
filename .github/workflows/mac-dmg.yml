@@ -12,10 +12,10 @@ concurrency:
 
 jobs:
   dmg:
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     env:
-      DEVELOPER_DIR: /Applications/Xcode.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.1.app/Contents/Developer
       TEAM_ID: 3ZD88GJ8SJ
       BUNDLE_ID: com.yashiel.pocketrelay
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
