@@ -152,7 +152,7 @@ struct ClarificationRequestBar: View {
         .padding(.leading, 14)
         .padding(.trailing, 8)
         .padding(.vertical, 8)
-        .frame(maxWidth: 560)
+        .frame(maxWidth: PendingRequestCardWidth.maximum)
         .pendingRequestCardSurface(cornerRadius: ChatComposerMetrics.cardCornerRadius)
         .overlay {
             if isApproval {
@@ -200,7 +200,7 @@ struct ClarificationRequestCard: View {
     private let verticalPadding: CGFloat = 32
     var body: some View {
         cardContent
-            .frame(maxWidth: 560, alignment: .leading)
+            .frame(maxWidth: PendingRequestCardWidth.maximum, alignment: .leading)
             .pendingRequestCardSurface(cornerRadius: ChatComposerMetrics.cardCornerRadius)
             .fixedSize(horizontal: false, vertical: true)
             .opacity(hasMeasuredBaseContent ? 1 : 0)
@@ -258,6 +258,7 @@ struct ClarificationRequestCard: View {
                 .clipShape(Circle())
         }
         .buttonStyle(.chatTactile(.icon))
+        .pendingRequestDismissShortcut()
         .accessibilityLabel("Collapse clarification")
     }
 
@@ -306,8 +307,10 @@ struct ClarificationRequestCard: View {
                 .tint(PendingRequestSubmitButton.fill(canSubmit: canSubmit, colorScheme: colorScheme))
                 .pendingRequestFieldSurface()
                 .disabled(isResponding)
+                .pendingRequestReturnSubmits(submitDraft)
 
             PendingRequestSubmitButton(isBusy: isResponding, canSubmit: canSubmit, action: submitDraft)
+                .pendingRequestSubmitShortcut()
                 .accessibilityLabel("Submit clarification")
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -568,7 +571,7 @@ struct HermesRequestInset: View {
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: max(0, min(contentHeight ?? availableScrollHeight, availableScrollHeight)))
         }
-        .frame(maxWidth: 560)
+        .frame(maxWidth: PendingRequestCardWidth.maximum)
         .opacity(contentHeight == nil ? 0 : 1)
     }
 
@@ -581,6 +584,7 @@ struct HermesRequestInset: View {
                 .foregroundStyle(.appSecondary)
         }
         .buttonStyle(.chatTactile(.icon))
+        .pendingRequestDismissShortcut()
         .accessibilityLabel("Collapse clarification")
     }
 

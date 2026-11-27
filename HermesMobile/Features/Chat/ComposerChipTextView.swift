@@ -65,6 +65,7 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
             if isFirstResponder { reloadInputViews() }
         }
     }
+    var usesMacKeyCommands = ProcessInfo.processInfo.isiOSAppOnMac
     var recallLastSentText: (() -> String?)?
     var onPasteFileProviders: ([NSItemProvider]) -> Void = { _ in }
     var onPasteFileURLs: ([URL]) -> Void = { _ in }
@@ -523,10 +524,10 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
                 title: send.title, action: #selector(sendFromKeyboard), input: "\r", modifierFlags: .command
             ))
         }
-        if returnSends, acceptsKeyboardCommands {
+        if returnSends || usesMacKeyCommands, acceptsKeyboardCommands {
             let send = UIKeyCommand(
                 title: keyboardCommands.send?.title ?? String(localized: "Send Message"),
-                action: #selector(returnFromKeyboard), input: "\r", modifierFlags: []
+                action: #selector(returnFromKeyboard(_:)), input: "\r", modifierFlags: []
             )
             send.wantsPriorityOverSystemBehavior = true
             commands.append(send)
@@ -578,8 +579,8 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
             return acceptsKeyboardCommands && keyboardCommands.send != nil
         }
 
-        if action == #selector(returnFromKeyboard) || action == #selector(newlineFromKeyboard) {
-            return acceptsKeyboardCommands && returnSends
+        if action == #selector(returnFromKeyboard(_:)) || action == #selector(newlineFromKeyboard) {
+            return acceptsKeyboardCommands && (returnSends || usesMacKeyCommands)
         }
 
         if action == #selector(alternateSendFromKeyboard) {
@@ -618,13 +619,17 @@ final class ComposerChipTextView: UITextView, UIGestureRecognizerDelegate {
         keyboardCommands.send?.perform()
     }
 
-    @objc private func returnFromKeyboard() {
-        guard acceptsKeyboardCommands, returnSends else { return }
+    @objc private func returnFromKeyboard(_ sender: Any?) {
+        guard acceptsKeyboardCommands, returnSends || usesMacKeyCommands else { return }
+        if usesMacKeyCommands, let command = sender as? UIKeyCommand, command.modifierFlags.contains(.shift) {
+            newlineFromKeyboard()
+            return
+        }
         keyboardCommands.send?.perform()
     }
 
     @objc private func newlineFromKeyboard() {
-        guard acceptsKeyboardCommands, returnSends else { return }
+        guard acceptsKeyboardCommands, returnSends || usesMacKeyCommands else { return }
         super.insertText("\n")
     }
 

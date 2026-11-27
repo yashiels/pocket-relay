@@ -31,7 +31,7 @@ struct HermesBtwCard: View {
         .padding(.leading, 14)
         .padding(.trailing, 10)
         .padding(.vertical, 10)
-        .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: PendingRequestCardWidth.maximum, alignment: .leading)
         .pendingRequestCardSurface(cornerRadius: ChatComposerMetrics.cardCornerRadius)
         .opacity(bodyHeight == nil ? 0 : 1)
         .accessibilityElement(children: .contain)
@@ -73,7 +73,7 @@ struct HermesBtwBar: View {
         .padding(.leading, 14)
         .padding(.trailing, 8)
         .padding(.vertical, 6)
-        .frame(maxWidth: 560)
+        .frame(maxWidth: PendingRequestCardWidth.maximum)
         .pendingRequestCardSurface(cornerRadius: ChatComposerMetrics.cardCornerRadius)
         .accessibilityElement(children: .contain)
         .modifier(HermesBtwAnnouncement(state: btw.state))
@@ -125,6 +125,7 @@ struct HermesBtwFullScreen: View {
                     Button(action: onCollapse) {
                         Label("Collapse side question", systemImage: "arrow.down.right.and.arrow.up.left")
                     }
+                    .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: onClose) {

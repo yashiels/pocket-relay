@@ -820,7 +820,8 @@ struct MessageComposerView: View {
     }
 
     private var isExpanded: Bool {
-        isCardOpen
+        ProcessInfo.processInfo.isiOSAppOnMac
+            || isCardOpen
             || isDictating
             || !quotes.isEmpty
             || shouldRestoreFocusAfterPresentation

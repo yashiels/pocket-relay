@@ -470,12 +470,14 @@ private struct ComposerTextView: UIViewRepresentable {
         }
 
         func textViewDidBeginEditing(_ textView: UITextView) {
+            MacGestureBreadcrumbs.transition("composer", "focus-began")
             if !isFocused {
                 isFocused = true
             }
         }
 
         func textViewDidEndEditing(_ textView: UITextView) {
+            MacGestureBreadcrumbs.transition("composer", "focus-ended")
             if let editor = textView as? ComposerChipTextView, editor.isInNavigationTransition {
                 return
             }
@@ -641,4 +643,28 @@ struct ComposerKeyboardCommands {
     var send: Command?
     var alternateSend: Command?
     var escape: Command?
+}
+
+struct ChatScreenDropTarget: ViewModifier {
+    let isEnabled: Bool
+    let onFileProviders: ([NSItemProvider]) -> Void
+    let onImageProviders: ([NSItemProvider]) -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if ProcessInfo.processInfo.isiOSAppOnMac {
+            content.onDrop(of: [.fileURL, .image], isTargeted: nil) { providers in
+                guard isEnabled, let route = ComposerDropRoute(providers: providers) else { return false }
+                if !route.files.isEmpty {
+                    onFileProviders(route.files)
+                }
+                if !route.images.isEmpty {
+                    onImageProviders(route.images)
+                }
+                return true
+            }
+        } else {
+            content
+        }
+    }
 }

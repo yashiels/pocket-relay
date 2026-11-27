@@ -6,6 +6,7 @@ struct FileBrowserView: View {
 
     private let files: (any WorkspaceFileClient)?
     private let search: FileWorkspaceSearch?
+    private let onOpenFile: ((FileTreeNode, Task<FileResponse, Error>?) -> Void)?
     @State private var viewModel: FileBrowserViewModel
     @State private var searchText = ""
     @State private var searchAttempt = 0
@@ -16,12 +17,14 @@ struct FileBrowserView: View {
         files: (any WorkspaceFileClient)?,
         search: FileWorkspaceSearch? = nil,
         onAPIError: @escaping (Error) -> Void,
-        onAddToPrompt: ((String) -> Void)? = nil
+        onAddToPrompt: ((String) -> Void)? = nil,
+        onOpenFile: ((FileTreeNode, Task<FileResponse, Error>?) -> Void)? = nil
     ) {
         self.files = files
         self.search = search
         self.onAPIError = onAPIError
         self.onAddToPrompt = onAddToPrompt
+        self.onOpenFile = onOpenFile
         _viewModel = State(initialValue: FileBrowserViewModel(files: files))
     }
 
@@ -253,15 +256,24 @@ struct FileBrowserView: View {
             return
         }
 
-        openedFilePrefetch = viewModel.takePrefetch(for: node.path)
-        openedFile = node
+        let prefetch = viewModel.takePrefetch(for: node.path)
+        if let onOpenFile {
+            onOpenFile(node, prefetch)
+        } else {
+            openedFilePrefetch = prefetch
+            openedFile = node
+        }
         Task { await viewModel.select(path: node.path) }
     }
 
     private func open(_ match: ComposerFilePathSearch.Match) {
         guard let node = viewModel.openWorkspaceHit(match) else { return }
-        openedFilePrefetch = nil
-        openedFile = node
+        if let onOpenFile {
+            onOpenFile(node, nil)
+        } else {
+            openedFilePrefetch = nil
+            openedFile = node
+        }
     }
 
     private func handleLastError() {

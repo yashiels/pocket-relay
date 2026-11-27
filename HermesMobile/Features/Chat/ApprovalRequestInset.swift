@@ -102,7 +102,7 @@ struct ApprovalRequestInset: View {
         .frame(height: max(0, min(contentHeight ?? maximumExpandedHeight, maximumExpandedHeight)))
         .clipShape(shape)
         .pendingRequestCardSurface(cornerRadius: ChatComposerMetrics.cardCornerRadius)
-        .frame(maxWidth: 560)
+        .frame(maxWidth: PendingRequestCardWidth.maximum)
         .opacity(contentHeight == nil ? 0 : 1)
     }
 
@@ -142,7 +142,7 @@ struct ApprovalRequestCard: View {
             actions
         }
         .padding(16)
-        .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: PendingRequestCardWidth.maximum, alignment: .leading)
         .accessibilityElement(children: .contain)
     }
 
@@ -260,6 +260,7 @@ struct ApprovalRequestCard: View {
         }
         .buttonStyle(.chatDecision(Self.emphasis(for: choice)))
         .disabled(isResponding)
+        .pendingRequestSubmitShortcut(isPrimary: choice == .once)
     }
 
     private static func title(for choice: ApprovalChoice) -> LocalizedStringKey {

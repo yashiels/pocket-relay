@@ -980,7 +980,7 @@ final class ComposerUndoTests: XCTestCase {
         XCTAssertNil(returnKey(in: editor, modifiers: []))
 
         editor.returnSends = true
-        editor.perform(try XCTUnwrap(returnKey(in: editor, modifiers: [])?.action))
+        editor.perform(try XCTUnwrap(returnKey(in: editor, modifiers: [])?.action), with: nil)
         editor.perform(try XCTUnwrap(returnKey(in: editor, modifiers: .shift)?.action))
         editor.perform(try XCTUnwrap(returnKey(in: editor, modifiers: .alternate)?.action))
 
@@ -994,7 +994,7 @@ final class ComposerUndoTests: XCTestCase {
         let send = try XCTUnwrap(returnKey(in: editor, modifiers: [])?.action)
 
         XCTAssertTrue(editor.canPerformAction(send, withSender: nil))
-        editor.perform(send)
+        editor.perform(send, with: nil)
         editor.insertText("\n")
 
         XCTAssertEqual(editor.text, "")
@@ -1010,7 +1010,7 @@ final class ComposerUndoTests: XCTestCase {
         editor.setMarkedText("に", selectedRange: NSRange(location: 1, length: 0))
         XCTAssertNil(returnKey(in: editor, modifiers: []))
         XCTAssertFalse(editor.canPerformAction(send, withSender: nil))
-        editor.perform(send)
+        editor.perform(send, with: nil)
         editor.insertText("\n")
 
         XCTAssertEqual(performed, [])

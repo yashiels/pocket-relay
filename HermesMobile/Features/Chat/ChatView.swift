@@ -301,6 +301,10 @@ struct ChatView: View {
     @AppStorage(ChatTranscriptDisplaySettings.rtlChatLayoutEnabledKey) private var rtlChatLayoutEnabled = ChatTranscriptDisplaySettings.rtlChatLayoutDefaultEnabled
     @AppStorage(SectionVisibilitySettings.chatFilesKey) private var showsFilesButton = true
     @AppStorage(SectionVisibilitySettings.chatGitKey) private var showsGitControls = true
+    @State private var showsFilesPanel = false
+    @State private var filesPanelFile: FileTreeNode?
+    @State private var filesPanelFilePrefetch: Task<FileResponse, Error>?
+    private let opensFilesAsPanel = ProcessInfo.processInfo.isiOSAppOnMac
 
     let session: SessionSummary
     let server: URL
@@ -879,6 +883,17 @@ struct ChatView: View {
         return browsableHermesWorkspace == nil ? nil : viewModel.hermesWorkspaceFiles
     }
 
+    private func openFileInFilesPanel(_ node: FileTreeNode, prefetch: Task<FileResponse, Error>?) {
+        filesPanelFilePrefetch = prefetch
+        filesPanelFile = node
+    }
+
+    private func closeFilesPanelFile() {
+        filesPanelFile = nil
+        filesPanelFilePrefetch?.cancel()
+        filesPanelFilePrefetch = nil
+    }
+
     private var transcriptMediaFiles: (any WorkspaceFileClient)? {
         if isHermesSession { return viewModel.hermesWorkspaceFiles }
         return transcriptMediaSessionID.map { WebUIWorkspaceFileClient(sessionID: $0, workspace: session.workspace, server: server) }
@@ -1012,6 +1027,17 @@ struct ChatView: View {
                 .padding(.top, 10)
         }
         .themedPageBackground()
+        .modifier(
+            ChatScreenDropTarget(
+                isEnabled: ChatComposerAccess(session: session, isViewingCachedData: viewModel.showsOfflineCache).allowsHostControls,
+                onFileProviders: { providers in
+                    Task { await handlePastedFileProviders(providers) }
+                },
+                onImageProviders: { providers in
+                    Task { await handlePastedImageProviders(providers) }
+                }
+            )
+        )
         .navigationTitle(viewModel.hermesBotChat?.botProfile?.name ?? displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(removing: viewModel.hermesBotChat == nil ? nil : .title)
@@ -1210,6 +1236,48 @@ struct ChatView: View {
                 }
             }
             .sheet(item: $transcriptMediaPreviewItem, content: transcriptMediaPreviewView)
+            .safeAreaInset(edge: .trailing, spacing: 0) {
+                if showsFilesPanel {
+                    HStack(spacing: 0) {
+                        Divider()
+                        NavigationStack {
+                            FileBrowserView(
+                                files: workspaceFiles,
+                                search: viewModel.workspaceFileSearch,
+                                onAPIError: onAPIError,
+                                onAddToPrompt: reviewCommentHook,
+                                onOpenFile: openFileInFilesPanel
+                            )
+                        }
+                        .frame(width: filesPanelFile == nil ? 380 : 300)
+
+                        if let filesPanelFile {
+                            Divider()
+                            NavigationStack {
+                                FilePreviewView(
+                                    files: workspaceFiles,
+                                    entry: filesPanelFile.entry,
+                                    prefetchedFile: filesPanelFilePrefetch,
+                                    onAPIError: onAPIError,
+                                    onAddToPrompt: reviewCommentHook
+                                )
+                                .toolbar {
+                                    ToolbarItem(placement: .topBarLeading) {
+                                        Button(action: closeFilesPanelFile) {
+                                            Image(systemName: "xmark")
+                                        }
+                                        .keyboardShortcut(.cancelAction)
+                                        .accessibilityLabel("Close")
+                                    }
+                                }
+                            }
+                            .id(filesPanelFile.path)
+                            .frame(width: 560)
+                        }
+                    }
+                    .onChange(of: workspaceFiles?.scope) { closeFilesPanelFile() }
+                }
+            }
             .fullScreenCover(item: $attachmentImageGallery) { gallery in
                 ImageLightboxPager(gallery: gallery) { item, page in
                     ChatAttachmentImageLightbox(
@@ -2070,15 +2138,26 @@ struct ChatView: View {
     }
 
     private var filesLink: some View {
-        NavigationLink {
-            FileBrowserView(
-                files: workspaceFiles,
-                search: viewModel.workspaceFileSearch,
-                onAPIError: onAPIError,
-                onAddToPrompt: reviewCommentHook
-            )
-        } label: {
-            Label("Files", systemImage: "folder")
+        Group {
+            if opensFilesAsPanel {
+                Button {
+                    showsFilesPanel.toggle()
+                    if !showsFilesPanel { closeFilesPanelFile() }
+                } label: {
+                    Label("Files", systemImage: "folder")
+                }
+            } else {
+                NavigationLink {
+                    FileBrowserView(
+                        files: workspaceFiles,
+                        search: viewModel.workspaceFileSearch,
+                        onAPIError: onAPIError,
+                        onAddToPrompt: reviewCommentHook
+                    )
+                } label: {
+                    Label("Files", systemImage: "folder")
+                }
+            }
         }
         .disabled(viewModel.isViewingCachedData || isHermesSession && browsableHermesWorkspace == nil)
         .accessibilityLabel("Files")

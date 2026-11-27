@@ -115,6 +115,9 @@ struct ChatScrollObserver: UIViewRepresentable {
         private var hasScheduledMetricDelivery = false
         private var isUserScrollSessionActive = false
         private var settleWorkItem: DispatchWorkItem?
+        private let infersScrollSessionFromOffset = ProcessInfo.processInfo.isiOSAppOnMac
+        private var lastObservedOffsetY: CGFloat?
+        private var lastOffsetChangeTime = CACurrentMediaTime()
         var scrollPositionController: ChatScrollPositionController? {
             didSet {
                 guard oldValue !== scrollPositionController else { return }
@@ -162,8 +165,11 @@ struct ChatScrollObserver: UIViewRepresentable {
             scrollPositionController?.attach(to: scrollView, contentView: view)
 
             observedPanGesture?.removeTarget(self, action: nil)
-            scrollView.panGestureRecognizer.addTarget(self, action: #selector(handlePanGesture(_:)))
-            observedPanGesture = scrollView.panGestureRecognizer
+            observedPanGesture = nil
+            if !infersScrollSessionFromOffset {
+                scrollView.panGestureRecognizer.addTarget(self, action: #selector(handlePanGesture(_:)))
+                observedPanGesture = scrollView.panGestureRecognizer
+            }
 
             observations = [
                 scrollView.observe(\.contentOffset, options: [.new]) { [weak self] _, _ in
@@ -194,11 +200,10 @@ struct ChatScrollObserver: UIViewRepresentable {
         @objc private func handlePanGesture(_ gesture: UIPanGestureRecognizer) {
             switch gesture.state {
             case .began:
-                cancelSettle()
-                isUserScrollSessionActive = true
-                onFollowEvent(.userScrollBegin)
+                beginUserScrollSession(source: "pan")
             case .ended, .cancelled, .failed:
                 guard isUserScrollSessionActive, let scrollView else { return }
+                MacGestureBreadcrumbs.transition("transcript", "pan-released")
                 let releaseIsAtBottom = isAtBottom(scrollView)
                 scheduleSettle(after: ChatScrollPolicy.dragSettleDelay) { [weak self] in
                     guard let self, let scrollView = self.scrollView else { return }
@@ -207,6 +212,25 @@ struct ChatScrollObserver: UIViewRepresentable {
                 }
             default:
                 break
+            }
+        }
+
+        private func beginUserScrollSession(source: StaticString) {
+            cancelSettle()
+            isUserScrollSessionActive = true
+            MacGestureBreadcrumbs.transition("transcript", "scroll-began", detail: "\(source)")
+            onFollowEvent(.userScrollBegin)
+        }
+
+        private func trackInferredScrollSession(_ scrollView: UIScrollView) {
+            let isDragging = scrollView.isDragging || scrollView.isTracking
+            guard isDragging else { return }
+            guard isUserScrollSessionActive else {
+                beginUserScrollSession(source: "offset")
+                return
+            }
+            scheduleSettle(after: ChatScrollPolicy.dragSettleDelay) { [weak self] in
+                self?.finishUserScrollSessionIfSettled()
             }
         }
 
@@ -233,7 +257,19 @@ struct ChatScrollObserver: UIViewRepresentable {
             cancelSettle()
             isUserScrollSessionActive = false
             scrollPositionController?.readerSettled()
+            MacGestureBreadcrumbs.transition("transcript", "scroll-ended", detail: scrollEndedBreadcrumbDetail(isAtBottom: isAtBottom))
             onFollowEvent(.userScrollEnd(isAtBottom: isAtBottom))
+        }
+
+        private func scrollEndedBreadcrumbDetail(isAtBottom: Bool) -> String {
+            let sinceOffsetChangeMs = Int((CACurrentMediaTime() - lastOffsetChangeTime) * 1000)
+            return "atBottom=\(isAtBottom) dragging=\(scrollView?.isDragging ?? false) tracking=\(scrollView?.isTracking ?? false) decelerating=\(scrollView?.isDecelerating ?? false) sinceOffsetChangeMs=\(sinceOffsetChangeMs)"
+        }
+
+        private func noteOffsetChange(_ offsetY: CGFloat) {
+            guard MacGestureBreadcrumbs.isEnabled, offsetY != lastObservedOffsetY else { return }
+            lastObservedOffsetY = offsetY
+            lastOffsetChangeTime = CACurrentMediaTime()
         }
 
         private func endUserScrollSessionSilently() {
@@ -278,9 +314,13 @@ struct ChatScrollObserver: UIViewRepresentable {
 
         func reportMetrics(delivery: MetricDelivery) {
             guard let scrollView else { return }
+            if infersScrollSessionFromOffset {
+                trackInferredScrollSession(scrollView)
+            }
             trackMomentum(scrollView)
 
             guard let geometry = geometry(of: scrollView) else { return }
+            noteOffsetChange(geometry.offsetY)
             let isUserInteracting = scrollView.isDragging || scrollView.isTracking || scrollView.isDecelerating
             let isPinned = scrollPositionController?.isHoldingPosition == true
             let metrics = ChatScrollMetrics(
@@ -933,10 +973,27 @@ final class ChatVerticalScrollAxisGuardView: UIView {
         )
         guard abs(scrollView.contentOffset.x - pinnedX) > 0.5 else { return }
 
+        if Self.defersResetWhileScrolling, scrollView.isDragging || scrollView.isTracking || scrollView.isDecelerating {
+            pendingClamp?.cancel()
+            let work = DispatchWorkItem { [weak self] in self?.clampHorizontalOffset() }
+            pendingClamp = work
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
+            return
+        }
+
+        MacGestureBreadcrumbs.transition(
+            "axis-guard",
+            "reset",
+            detail: "dx=\(String(format: "%.1f", scrollView.contentOffset.x - pinnedX)) contentW=\(Int(scrollView.contentSize.width)) boundsW=\(Int(scrollView.bounds.width))"
+        )
         var offset = scrollView.contentOffset
         offset.x = pinnedX
         scrollView.setContentOffset(offset, animated: false)
     }
+
+    private var pendingClamp: DispatchWorkItem?
+    private static let defersResetWhileScrolling = ProcessInfo.processInfo.isiOSAppOnMac
+        && !UserDefaults.standard.bool(forKey: "HXMacAxisGuardImmediate")
 
     nonisolated static func pinnedHorizontalOffsetX(
         isRightToLeft: Bool,

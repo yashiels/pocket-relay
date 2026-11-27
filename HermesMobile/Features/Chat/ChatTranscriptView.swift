@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 enum ChatReadingWidth {
-    static let maximum: CGFloat = 768
+    static let maximum: CGFloat = ProcessInfo.processInfo.isiOSAppOnMac ? .infinity : 768
 
     static func contentWidth(viewportWidth: CGFloat, horizontalPadding: CGFloat) -> CGFloat {
         min(max(0, viewportWidth - 2 * horizontalPadding), maximum)
@@ -214,7 +214,7 @@ struct ChatTranscriptView: View {
                         for: .sizeChanges
                     )
                     .frame(width: viewportWidth)
-                    .refreshable {
+                    .transcriptPullToRefresh {
                         if hasOlderMessages {
                             await loadOlderMessagesPreservingPosition(proxy: proxy)
                         } else {
@@ -231,7 +231,8 @@ struct ChatTranscriptView: View {
                     .simultaneousGesture(
                         TapGesture().onEnded {
                             onDismissKeyboard()
-                        }
+                        },
+                        including: ProcessInfo.processInfo.isiOSAppOnMac ? .subviews : .all
                     )
 
                     if showsScrollToBottomButton {
@@ -1191,5 +1192,14 @@ private extension View {
             controller.rowFrameChanged(id: id, frame: frame, layout: layout, isFollowing: isFollowing)
         }
         .onDisappear { controller.forgetRow(id: id) }
+    }
+
+    @ViewBuilder
+    func transcriptPullToRefresh(action: @escaping @Sendable () async -> Void) -> some View {
+        if ProcessInfo.processInfo.isiOSAppOnMac {
+            self
+        } else {
+            refreshable(action: action)
+        }
     }
 }

@@ -1,6 +1,21 @@
 import CoreGraphics
 import Foundation
+import OSLog
 import SwiftUI
+
+enum MacGestureBreadcrumbs {
+    static let isEnabled = ProcessInfo.processInfo.isiOSAppOnMac
+    private static let logger = Logger(
+        subsystem: Bundle.main.bundleIdentifier ?? "Hermex",
+        category: "mac-gestures"
+    )
+
+    static func transition(_ view: StaticString, _ state: StaticString, detail: @autoclosure () -> String = "") {
+        guard isEnabled else { return }
+        let detail = detail()
+        logger.info("\(view, privacy: .public) \(state, privacy: .public) \(detail, privacy: .public)")
+    }
+}
 
 enum ChatScrollPolicy {
     static let initialTranscriptAnchor = UnitPoint.bottom
@@ -18,9 +33,15 @@ enum ChatScrollPolicy {
 
     static let followReArmThreshold: CGFloat = 12
 
-    static let dragSettleDelay: TimeInterval = 0.16
+    static let dragSettleDelay: TimeInterval = macSettleDelay(key: "HXMacDragSettle", mac: 0.35, phone: 0.16)
 
-    static let momentumSettleDelay: TimeInterval = 0.05
+    static let momentumSettleDelay: TimeInterval = macSettleDelay(key: "HXMacMomentumSettle", mac: 0.15, phone: 0.05)
+
+    private static func macSettleDelay(key: String, mac: TimeInterval, phone: TimeInterval) -> TimeInterval {
+        guard ProcessInfo.processInfo.isiOSAppOnMac else { return phone }
+        let stored = UserDefaults.standard.double(forKey: key)
+        return stored > 0 ? stored : mac
+    }
 
     static let disclosureAnchorSuspension: TimeInterval = 0.25
 

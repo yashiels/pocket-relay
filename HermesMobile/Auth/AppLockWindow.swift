@@ -12,6 +12,10 @@ import UIKit
         guard let windowScene = scene as? UIWindowScene, session.role == .windowApplication else { return }
         AppTextSize.applyStoredSize(to: windowScene)
         AppAppearanceSettings.applyStored(to: windowScene)
+        if ProcessInfo.processInfo.isiOSAppOnMac {
+            windowScene.sizeRestrictions?.minimumSize = CGSize(width: 960, height: 600)
+            windowScene.traitOverrides.activeAppearance = .active
+        }
         let window = UIWindow(windowScene: windowScene)
         window.windowLevel = .alert + 1
         let host = UIHostingController(rootView: AppLockView(lock: lock, icon: .current))

@@ -55,7 +55,7 @@ struct BotPendingRequestCard: View {
             }
         }
         .padding(16)
-        .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: PendingRequestCardWidth.maximum, alignment: .leading)
         .pendingRequestCardSurface(cornerRadius: Self.cornerRadius)
         .accessibilityElement(children: .contain)
         .onChange(of: request.requestID, initial: true) { announce() }
@@ -129,6 +129,7 @@ private struct BotApprovalRequestBody: View {
                         }
                         .buttonStyle(.chatDecision(Self.emphasis(for: choice)))
                         .disabled(!isEnabled || isAnswering)
+                        .pendingRequestSubmitShortcut(isPrimary: choice == .once)
                     }
                 }
             }
@@ -233,6 +234,7 @@ private struct BotQuestionRequestBody: View {
                 }
                 .buttonStyle(.chatDecision(.primary))
                 .disabled(!canSubmit)
+                .pendingRequestSubmitShortcut()
 
                 Button(action: onSkip) {
                     Text("Skip").frame(maxWidth: .infinity)
@@ -288,9 +290,11 @@ private struct BotQuestionRequestBody: View {
                 .tint(PendingRequestSubmitButton.fill(canSubmit: canSubmit, colorScheme: colorScheme))
                 .pendingRequestFieldSurface()
                 .disabled(!isEnabled || isAnswering)
+                .pendingRequestReturnSubmits(sendIfReady)
 
             if submitsOnTap {
-                PendingRequestSubmitButton(isBusy: isAnswering, canSubmit: canSubmit) { onAnswer(answers()) }
+                PendingRequestSubmitButton(isBusy: isAnswering, canSubmit: canSubmit, action: sendIfReady)
+                    .pendingRequestSubmitShortcut()
                     .accessibilityLabel("Send answer")
             }
         }
@@ -303,6 +307,11 @@ private struct BotQuestionRequestBody: View {
 
     private func binding(for item: BotQuestionRequest.Question) -> Binding<String> {
         Binding(get: { typed[item.id] ?? "" }, set: { typed[item.id] = $0 })
+    }
+
+    private func sendIfReady() {
+        guard canSubmit else { return }
+        onAnswer(answers())
     }
 
     private func toggle(_ choice: BotQuestionRequest.Choice, in item: BotQuestionRequest.Question) {
@@ -365,6 +374,7 @@ private struct BotCredentialRequestBody: View {
                 .disabled(!canEdit)
 
             PendingRequestSubmitButton(isBusy: isAnswering, canSubmit: canSubmit, action: submit)
+                .pendingRequestSubmitShortcut()
                 .accessibilityLabel(sendLabel)
         }
         Text(credential.handling)
