@@ -579,7 +579,7 @@ extension BotHostStatus {
     }
 
     static let prompt = """
-    Help me connect the Hermex iPhone app to my existing Hermes dashboard for Bots and notifications. Hermex already connects to hermes-webui, but this is a separate direct dashboard connection.
+    Help me connect the Pocket Relay iPhone app to my existing Hermes dashboard for Bots and notifications. Pocket Relay already connects to hermes-webui, but this is a separate direct dashboard connection.
 
     Inspect this machine's Hermes installation and current dashboard/Desktop setup first. Check the installed version's supported setup instructions and whether its dashboard supports username/password sign-in and Bot chats. Reuse the backend and Profile storage already used by my bots; do not start a second backend against the same storage.
 
@@ -587,7 +587,7 @@ extension BotHostStatus {
 
     Tell me whether I should use my existing dashboard password. Do not print secrets, invent credentials or claim to recover a hashed password. If setup or a password reset is needed, explain the exact changes and ask me before changing credentials, starting/restarting services, installing anything, or changing network exposure. Help me set up the supported connection after I approve.
 
-    Finish with the Hermes address and username to enter in Hermex, where to obtain or set the password, and any remaining steps. Do not claim the iPhone can connect until reachability and authenticated dashboard access have been checked.
+    Finish with the Hermes address and username to enter in Pocket Relay, where to obtain or set the password, and any remaining steps. Do not claim the iPhone can connect until reachability and authenticated dashboard access have been checked.
     """
 }
 

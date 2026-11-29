@@ -342,7 +342,7 @@ private struct AgentRunIslandBadge: View {
     var body: some View {
         HStack(spacing: 6) {
             AgentRunLeadingMark(bot: bot, status: status, isStale: false)
-            Text(bot == nil ? "Hermex" : title)
+            Text(bot == nil ? "Pocket Relay" : title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(palette.primaryText)
                 .lineLimit(1)
@@ -408,7 +408,7 @@ private struct AgentRunIslandCompactMark: View {
     private var accessibilityLabel: String {
         let compact = AgentRunCompactPresentation(state: state)
         let stale = AgentRunStaleBotPresentation.presentation(state: state, isBot: isBot)
-        var parts = ["Hermex"]
+        var parts = ["Pocket Relay"]
         if compact == .staleWork {
             parts.append(stale?.lead ?? String(localized: "Latest status shown"))
         } else {
