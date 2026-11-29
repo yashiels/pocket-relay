@@ -72,6 +72,10 @@ enum HermesSessionLinkOutcome: Equatable {
         guard var hit = hits.first else { return .gone }
         guard hits.count == 1 else { return .ambiguous }
         if destination.opensParent {
+            if let child = try? await listRow(hit.row, profile: hit.profile, on: wire), !child.isRoomSession {
+                return .found(child.summary(in: hit.profile))
+            }
+            guard !Task.isCancelled else { throw CancellationError() }
             if let delegator = hit.row.modelConfigText("_delegate_from"), !delegator.isEmpty {
                 guard let row = try await exactRow(delegator, profile: hit.profile, on: wire) else { return .gone }
                 hit.row = row
@@ -104,6 +108,7 @@ enum HermesSessionLinkOutcome: Equatable {
         var top = found
         var hops = 0
         while let parent = top["parent_session_id"].text, !parent.isEmpty,
+              parent != top.modelConfigText("_delegate_from"),
               let row = try await exactRow(parent, profile: profile, on: wire),
               row["end_reason"].text == "compression" {
             guard hops < lineageHopLimit else { return nil }
@@ -121,7 +126,8 @@ enum HermesSessionLinkOutcome: Equatable {
             id: own.id, title: own.title ?? root.title, preview: own.preview, lastActive: own.lastActive,
             startedAt: root.startedAt ?? own.startedAt, pinned: own.pinned, archived: own.archived, unread: own.unread,
             hidden: root.hidden ?? own.hidden, model: own.model, cwd: own.cwd, messageCount: own.messageCount,
-            profile: own.profile, parentSessionID: own.parentSessionID, lineageRootID: root.id
+            profile: own.profile, parentSessionID: own.parentSessionID, lineageRootID: root.id,
+            source: own.source, createdSource: own.createdSource
         )
     }
 }

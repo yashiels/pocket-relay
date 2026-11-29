@@ -2,6 +2,17 @@ import SwiftUI
 import UserNotifications
 
 @MainActor enum PushNotificationRouter {
+    static let subagentPushReceived = Notification.Name("PushNotificationRouter.subagentPushReceived")
+
+    static func noteSubagentPush(userInfo: [AnyHashable: Any], pairings: [URL: PushPairing]) {
+        let payload = PushPayload(userInfo: userInfo)
+        guard userInfo["is_subagent"] as? Bool == true,
+              let sessionID = HermesDeepLink.normalizedSessionID(payload.sessionID) else { return }
+        let info: [String: Any] = ["servers": servers(pairedWith: payload.installHash, in: pairings, activeServer: nil),
+                                   "sessionID": sessionID]
+        NotificationCenter.default.post(name: subagentPushReceived, object: nil, userInfo: info)
+    }
+
     static func link(
         userInfo: [AnyHashable: Any], pairings: [URL: PushPairing], servers: [ServerAccount], activeServer: URL? = nil,
         botConnectionID: @MainActor (URL) -> UUID? = BotDeepLinkRouter.savedConnectionID
@@ -38,7 +49,7 @@ import UserNotifications
     ) -> WebuiPushDestination? {
         let payload = PushPayload(userInfo: userInfo)
         let webuiServers = Set(servers.filter { $0.kind == .webui }.map(\.id))
-        guard payload.source == "webui",
+        guard payload.source == "webui" || userInfo["is_subagent"] as? Bool == true,
               let id = HermesDeepLink.normalizedSessionID(payload.sessionID),
               let server = self.servers(pairedWith: payload.installHash, in: pairings, activeServer: activeServer)
                 .first(where: { webuiServers.contains($0.absoluteString) })

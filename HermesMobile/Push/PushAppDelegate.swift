@@ -51,6 +51,7 @@ final class PushAppDelegate: NSObject, UIApplicationDelegate, UNUserNotification
     ) {
         let userInfo = notification.request.content.userInfo
         Task { @MainActor in
+            PushNotificationRouter.noteSubagentPush(userInfo: userInfo, pairings: Self.configuredPairings() ?? [:])
             completionHandler(PushPresence.presentation(
                 userInfo: userInfo, viewer: PushPresence.shared.viewer, pairings: Self.configuredPairings() ?? [:]))
         }

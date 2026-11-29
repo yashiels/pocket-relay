@@ -3153,7 +3153,7 @@ final class SessionListMutationTests: XCTestCase {
                 {
                   "sessions": [
                     {"session_id": "normal-p1", "title": "Planning", "project_id": "p1", "last_message_at": 40},
-                    {"session_id": "subagent-p1", "title": "Delegated research", "project_id": "p1", "source_tag": "subagent", "read_only": true, "last_message_at": 30},
+                    {"session_id": "subagent-p1", "title": "Delegated research", "project_id": "p1", "source_tag": "subagent", "parent_session_id": "normal-p1", "read_only": true, "last_message_at": 90},
                     {"session_id": "fork-p1", "title": "Ordinary fork", "project_id": "p1", "parent_session_id": "normal-p1", "relationship_type": "fork", "last_message_at": 20},
                     {"session_id": "normal-p2", "title": "Other project", "project_id": "p2", "last_message_at": 10}
                   ]
@@ -3181,7 +3181,7 @@ final class SessionListMutationTests: XCTestCase {
         let shown = AutomatedSessionVisibility(
             showsCron: true,
             showsCli: true,
-            showsSubagents: true
+            showsSubagents: SessionRowDisplaySettings.defaultShowsSubagentSessions
         )
 
         XCTAssertEqual(

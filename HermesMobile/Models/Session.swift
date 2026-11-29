@@ -231,6 +231,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
     let estimatedCost: Double?
     let activeStreamId: String?
     let isStreaming: Bool?
+    let active: Bool?
     let isCliSession: Bool?
     let userMessageCount: Int?
     let hasPendingUserMessage: Bool?
@@ -267,6 +268,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         estimatedCost: Double? = nil,
         activeStreamId: String? = nil,
         isStreaming: Bool? = nil,
+        active: Bool? = nil,
         isCliSession: Bool? = nil,
         userMessageCount: Int? = nil,
         hasPendingUserMessage: Bool? = nil,
@@ -302,6 +304,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         self.estimatedCost = estimatedCost
         self.activeStreamId = activeStreamId
         self.isStreaming = isStreaming
+        self.active = active
         self.isCliSession = isCliSession
         self.userMessageCount = userMessageCount
         self.hasPendingUserMessage = hasPendingUserMessage
@@ -325,9 +328,9 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         case messageCount, createdAt, updatedAt, lastMessageAt
         case pinned, archived, projectId, profile
         case inputTokens, outputTokens, estimatedCost
-        case activeStreamId, isStreaming, isCliSession
+        case activeStreamId, isStreaming, active, isCliSession
         case userMessageCount, hasPendingUserMessage, pendingStartedAt, worktreePath
-        case sourceTag, rawSource, sessionSource, sourceLabel
+        case sourceTag, rawSource, sessionSource, sourceLabel, source
         case parentSessionId, relationshipType, readOnly, isReadOnly, matchType, matchPreview
     }
 
@@ -351,13 +354,15 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         estimatedCost = container.decodeLossyDoubleIfPresent(forKey: .estimatedCost)
         activeStreamId = container.decodeLossyStringIfPresent(forKey: .activeStreamId)
         isStreaming = container.decodeLossyBoolIfPresent(forKey: .isStreaming)
+        active = container.decodeLossyBoolIfPresent(forKey: .active)
         isCliSession = container.decodeLossyBoolIfPresent(forKey: .isCliSession)
         userMessageCount = container.decodeLossyIntIfPresent(forKey: .userMessageCount)
         hasPendingUserMessage = container.decodeLossyBoolIfPresent(forKey: .hasPendingUserMessage)
         pendingStartedAt = container.decodeLossyDoubleIfPresent(forKey: .pendingStartedAt)
         worktreePath = container.decodeLossyStringIfPresent(forKey: .worktreePath)
         sourceTag = container.decodeLossyStringIfPresent(forKey: .sourceTag)
-        rawSource = container.decodeLossyStringIfPresent(forKey: .rawSource)
+        let source = container.decodeLossyStringIfPresent(forKey: .source)
+        rawSource = container.decodeLossyStringIfPresent(forKey: .rawSource) ?? (source == "subagent" ? source : nil)
         sessionSource = container.decodeLossyStringIfPresent(forKey: .sessionSource)
         sourceLabel = container.decodeLossyStringIfPresent(forKey: .sourceLabel)
         parentSessionId = container.decodeLossyStringIfPresent(forKey: .parentSessionId)
@@ -408,6 +413,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         estimatedCost = detail.estimatedCost
         activeStreamId = detail.activeStreamId
         isStreaming = nil
+        active = nil
         isCliSession = detail.isCliSession
         userMessageCount = nil
         if Self.nonEmpty(detail.pendingUserMessage) != nil || detail.pendingAttachments?.isEmpty == false {
@@ -451,6 +457,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
             estimatedCost: imported.estimatedCost ?? estimatedCost,
             activeStreamId: imported.activeStreamId ?? activeStreamId,
             isStreaming: imported.isStreaming ?? isStreaming,
+            active: imported.active ?? active,
             isCliSession: imported.isCliSession ?? isCliSession,
             userMessageCount: imported.userMessageCount ?? userMessageCount,
             hasPendingUserMessage: imported.hasPendingUserMessage ?? hasPendingUserMessage,
@@ -490,6 +497,7 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
             estimatedCost: estimatedCost,
             activeStreamId: activeStreamId,
             isStreaming: isStreaming,
+            active: active,
             isCliSession: isCliSession,
             userMessageCount: userMessageCount,
             hasPendingUserMessage: hasPendingUserMessage,
@@ -763,6 +771,7 @@ struct SessionDetail: Decodable, Equatable, Identifiable {
         case isCliSession
         case sourceTag
         case rawSource
+        case source
         case sessionSource
         case sourceLabel
         case parentSessionId
@@ -813,7 +822,8 @@ struct SessionDetail: Decodable, Equatable, Identifiable {
         lastPromptTokens = container.decodeLossyIntIfPresent(forKey: .lastPromptTokens)
         isCliSession = container.decodeLossyBoolIfPresent(forKey: .isCliSession)
         sourceTag = container.decodeLossyStringIfPresent(forKey: .sourceTag)
-        rawSource = container.decodeLossyStringIfPresent(forKey: .rawSource)
+        let source = container.decodeLossyStringIfPresent(forKey: .source)
+        rawSource = container.decodeLossyStringIfPresent(forKey: .rawSource) ?? (source == "subagent" ? source : nil)
         sessionSource = container.decodeLossyStringIfPresent(forKey: .sessionSource)
         sourceLabel = container.decodeLossyStringIfPresent(forKey: .sourceLabel)
         parentSessionId = container.decodeLossyStringIfPresent(forKey: .parentSessionId)

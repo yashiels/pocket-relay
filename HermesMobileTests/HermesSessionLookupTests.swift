@@ -11,8 +11,8 @@ import XCTest
     }
 
     private func row(_ id: String, _ profile: String, title: String? = "Plan", parent: String? = nil,
-                     endReason: String? = nil, hidden: Bool = false, delegatedFrom: String? = nil) -> BotJSON {
-        .object(["id": .string(id), "source": .string("tui"), "title": title.map(BotJSON.string) ?? .null,
+                     endReason: String? = nil, hidden: Bool = false, delegatedFrom: String? = nil, source: String = "tui") -> BotJSON {
+        .object(["id": .string(id), "source": .string(source), "title": title.map(BotJSON.string) ?? .null,
                  "parent_session_id": parent.map(BotJSON.string) ?? .null, "end_reason": endReason.map(BotJSON.string) ?? .null,
                  "hidden": .bool(hidden), "archived": .bool(false), "profile": .string(profile),
                  "is_default_profile": .bool(profile == "default"),
@@ -149,31 +149,32 @@ import XCTest
         XCTAssertEqual(outcome, .room)
     }
 
-    func testASubagentLinkOpensItsParent() async throws {
+    func testASubagentPushResolvesItsOwnTranscript() async throws {
         let wire = LookupWire()
-        wire.profiles = [("default", true), ("research", false)]
         wire.rows = ["research": [
-            "child": row("child", "research", title: "Subtask", parent: "parent"),
-            "parent": row("parent", "research", title: "Planning", parent: "grandparent"),
-            "orphan": row("orphan", "research", title: "Subtask", parent: "deleted"),
-            "solo": row("solo", "research", title: "Solo")
+            "child": row("child", "research", title: "Subtask", parent: "parent", source: "subagent"),
+            "parent": row("parent", "research", title: "Planning")
         ]]
-        func resolve(_ key: String) async throws -> HermesSessionLookup.Outcome {
-            try await HermesSessionLookup.resolve(
-                HermesSessionDestination(server: server, profile: nil, key: key, opensParent: true), on: wire)
-        }
-
-        let parent = try found(try await resolve("child"))
-        XCTAssertEqual(parent.sessionId, "parent")
-        XCTAssertEqual(parent.title, "Planning")
-        XCTAssertEqual(parent.profile, "research")
-        let solo = try found(try await resolve("solo"))
-        XCTAssertEqual(solo.sessionId, "solo")
-        let gone = try await resolve("orphan")
-        XCTAssertEqual(gone, .gone)
+        let destination = HermesSessionDestination(server: server, profile: "research", key: "child", opensParent: true)
+        let child = try found(try await HermesSessionLookup.resolve(destination, on: wire))
+        XCTAssertEqual(child.sessionId, "child")
+        XCTAssertEqual(child.title, "Subtask")
+        XCTAssertTrue(child.isSessionReadOnly)
     }
 
-    func testACompressedSubagentLinkOpensItsDelegator() async throws {
+    func testASubagentPushFallsBackToItsDelegatorWhenTheChildCannotLoad() async throws {
+        let wire = LookupWire()
+        wire.rows = ["research": [
+            "child": row("child", "research", parent: "broken", delegatedFrom: "parent"),
+            "parent": row("parent", "research", title: "Planning")
+        ]]
+        wire.unavailableKeys = ["broken"]
+        let destination = HermesSessionDestination(server: server, profile: "research", key: "child", opensParent: true)
+        let parent = try found(try await HermesSessionLookup.resolve(destination, on: wire))
+        XCTAssertEqual(parent.sessionId, "parent")
+    }
+
+    func testACompressedSubagentPushKeepsItsOwnTranscript() async throws {
         let wire = LookupWire()
         wire.rows = ["research": [
             "c1": row("c1", "research", title: nil, parent: "c0", delegatedFrom: "p"),
@@ -193,17 +194,17 @@ import XCTest
         }
 
         let delegator = try found(try await resolve("c1"))
-        XCTAssertEqual(delegator.sessionId, "p")
-        XCTAssertEqual(delegator.title, "Planning")
+        XCTAssertEqual(delegator.sessionId, "c1")
+        XCTAssertEqual(delegator.title, "Subtask")
         let unmarkedSegment = try await resolve("old-c1")
-        XCTAssertEqual(unmarkedSegment, .gone)
+        XCTAssertEqual(try found(unmarkedSegment).sessionId, "old-c1")
         let compressedDelegator = try await resolve("kid")
-        XCTAssertEqual(compressedDelegator, .gone, "Never climbs past a delegator that compressed")
+        XCTAssertEqual(try found(compressedDelegator).sessionId, "kid")
         let compressedRootDelegator = try await resolve("root-kid")
-        XCTAssertEqual(compressedRootDelegator, .gone, "Never falls back to the child")
+        XCTAssertEqual(try found(compressedRootDelegator).sessionId, "root-kid")
     }
 
-    func testASubagentPastTheLineageLimitOpensItsDelegatorOnlyWhenMarked() async throws {
+    func testASubagentPastTheLineageLimitStillOpensItsOwnTranscript() async throws {
         func chain(marked: Bool) -> [String: BotJSON] {
             var rows = ["p": row("p", "research", title: "Planning"),
                         "c9": row("c9", "research", title: nil, parent: "c8", delegatedFrom: marked ? "p" : nil)]
@@ -223,10 +224,10 @@ import XCTest
         unmarked.rows = ["research": chain(marked: false)]
 
         let delegator = try found(try await resolve(marked))
-        XCTAssertEqual(delegator.sessionId, "p")
-        XCTAssertEqual(marked.reads, ["research/c9", "research/p"], "The mark names the delegator; no segment is walked")
+        XCTAssertEqual(delegator.sessionId, "c9")
+        XCTAssertEqual(marked.reads.count, 10)
         let exhausted = try await resolve(unmarked)
-        XCTAssertEqual(exhausted, .gone)
+        XCTAssertEqual(try found(exhausted).sessionId, "c9")
     }
 
     func testAProbeThatFailsOpensNothing() async throws {
@@ -261,6 +262,7 @@ import XCTest
     var profiles: [(name: String, isDefault: Bool)] = []
     var rows: [String: [String: BotJSON]] = [:]
     var failures: [String: Error] = [:]
+    var unavailableKeys = Set<String>()
     private(set) var reads: [String] = []
     private(set) var methods: [String] = []
 
@@ -280,6 +282,7 @@ import XCTest
     func sessionRow(key: String, profile: String) async throws -> BotJSON? {
         reads.append("\(profile)/\(key)")
         if let failure = failures[profile] { throw failure }
+        if unavailableKeys.contains(key) { throw BotFailure.transport }
         return rows[profile]?[key]
     }
 }

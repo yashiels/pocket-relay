@@ -1379,8 +1379,14 @@ struct SessionListView: View {
         navigationState.openSessionList()
         persistLastSelectedSession()
         let revision = navigationState.rootRevision
-        let session = await viewModel.loadSessionForDeepLink(
+        var session = await viewModel.loadSessionForDeepLink(
             id: destination.sessionID, modelContext: modelContext, isPush: true)
+        if session == nil, !Task.isCancelled,
+           let parentID = viewModel.sessions.first(where: {
+               $0.sessionId == destination.sessionID && $0.isDelegatedSubagentSession
+           })?.parentSessionId {
+            session = await viewModel.loadSessionForDeepLink(id: parentID, modelContext: modelContext, isPush: true)
+        }
         guard !Task.isCancelled, pendingWebuiPush == destination,
               authManager.state == .loggedIn(server: server) else { return }
         guard navigationState.rootRevision == revision else {

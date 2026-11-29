@@ -817,10 +817,12 @@ struct SessionListRowsSection: View {
                 .padding(.horizontal, 24)
                 .sessionsScreenListRow()
         } else {
+            let displayedSessionIDs = Set(sessions.compactMap(\.sessionId))
             ForEach(sessions) { session in
                 SessionInteractiveRow(
                     viewModel: viewModel,
                     session: session,
+                    parentIsDisplayed: session.parentSessionId.map(displayedSessionIDs.contains) ?? false,
                     showsMessageCount: showsMessageCount,
                     showsWorkspace: showsWorkspace,
                     selectedSessionID: selectedSessionID,
@@ -914,6 +916,7 @@ struct SessionInteractiveRow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let viewModel: SessionListViewModel
     let session: SessionSummary
+    var parentIsDisplayed = false
     let showsMessageCount: Bool
     let showsWorkspace: Bool
     let selectedSessionID: String?
@@ -937,6 +940,7 @@ struct SessionInteractiveRow: View {
                 labelsArchived: true,
                 profileTag: viewModel.hermesShowsAllProfiles ? session.profile : nil
             )
+            .padding(.leading, session.isDelegatedSubagentSession && parentIsDisplayed ? 16 : 0)
         }
         .buttonStyle(.plain)
         .id(session.id)
@@ -1067,10 +1071,12 @@ struct ScheduledSessionsDisclosure: View {
         )
 
         if isExpanded {
+            let displayedSessionIDs = Set(displayedSessions.compactMap(\.sessionId))
             ForEach(displayedSessions) { session in
                 SessionInteractiveRow(
                     viewModel: viewModel,
                     session: session,
+                    parentIsDisplayed: session.parentSessionId.map(displayedSessionIDs.contains) ?? false,
                     showsMessageCount: showsMessageCount,
                     showsWorkspace: showsWorkspace,
                     selectedSessionID: selectedSessionID,
@@ -1129,10 +1135,12 @@ struct NeedsYouSessionsSection: View {
         .accessibilityAddTraits(.isHeader)
         .sessionsScreenListRow()
 
+        let displayedSessionIDs = Set(sessions.compactMap(\.sessionId))
         ForEach(sessions) { session in
             SessionInteractiveRow(
                 viewModel: viewModel,
                 session: session,
+                parentIsDisplayed: session.parentSessionId.map(displayedSessionIDs.contains) ?? false,
                 showsMessageCount: showsMessageCount,
                 showsWorkspace: showsWorkspace,
                 selectedSessionID: selectedSessionID,
@@ -1168,10 +1176,12 @@ struct ScheduledSessionsView: View {
                 .padding(.horizontal, 24)
                 .sessionsScreenListRow()
             } else {
+                let displayedSessionIDs = Set(sessions.compactMap(\.sessionId))
                 ForEach(sessions) { session in
                     SessionInteractiveRow(
                         viewModel: viewModel,
                         session: session,
+                        parentIsDisplayed: session.parentSessionId.map(displayedSessionIDs.contains) ?? false,
                         showsMessageCount: showsMessageCount,
                         showsWorkspace: showsWorkspace,
                         selectedSessionID: selectedSessionID,

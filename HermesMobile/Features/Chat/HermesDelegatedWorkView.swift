@@ -112,6 +112,7 @@ struct HermesDelegatedWorkInlineView: View, Equatable {
 
 @MainActor struct HermesDelegatedWorkView: View {
     let work: HermesDelegatedWork
+    var onOpenSession: ((SessionSummary) -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var interruptAction: HermesDelegatedWork.InterruptAction?
 
@@ -139,14 +140,30 @@ struct HermesDelegatedWorkInlineView: View, Equatable {
                 } else {
                     Section {
                         ForEach(work.workers) { worker in
-                            workerRow(worker)
+                            if case .webui(let session) = worker.source {
+                                Button {
+                                    dismiss()
+                                    onOpenSession?(session)
+                                } label: {
+                                    HStack {
+                                        Label(worker.goal, systemImage: "text.bubble")
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        Text(worker.status)
+                                            .font(AppFont.caption())
+                                            .foregroundStyle(.appSecondary)
+                                    }
+                                }
+                                .accessibilityValue(worker.status)
+                            } else {
+                                workerRow(worker)
+                            }
                         }
                     } header: {
                         Text("Active workers")
                     } appFooter: {
                         if work.omittedWorkerCount > 0 {
                             Text("Showing the first \(HermesDelegatedWork.maximumWorkers) workers. \(work.omittedWorkerCount) more are active.")
-                        } else {
+                        } else if onOpenSession == nil {
                             Text("Tails load only when requested and are limited to 16 KB.")
                         }
                     }
@@ -160,14 +177,16 @@ struct HermesDelegatedWorkInlineView: View, Equatable {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Done") { dismiss() }
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        Task { await work.refresh() }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
+                if onOpenSession == nil {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button {
+                            Task { await work.refresh() }
+                        } label: {
+                            Image(systemName: "arrow.clockwise")
+                        }
+                        .disabled(work.isRefreshing)
+                        .accessibilityLabel("Refresh delegated work")
                     }
-                    .disabled(work.isRefreshing)
-                    .accessibilityLabel("Refresh delegated work")
                 }
             }
             .refreshable { await work.refresh() }

@@ -40,14 +40,22 @@ final class APIClientSessionListTests: APIClientTestCase {
         XCTAssertEqual(response.session?.readOnly, false)
     }
 
+    @MainActor
     func testSessionsDecodesDelegationAndReadOnlyMetadataTolerantly() async throws {
         let client = makeClient { request in
+            if request.url?.path == "/api/session" {
+                return apiTestJSONResponse("""
+                {"session": {"session_id": "source-only-messaging", "source": "telegram"}}
+                """, for: request)
+            }
             XCTAssertEqual(request.url?.path, "/api/sessions")
             return apiTestJSONResponse("""
             {
               "sessions": [
                 {
                   "session_id": "subagent-child",
+                  "title": "Research",
+                  "active": true,
                   "source_tag": "subagent",
                   "raw_source": "subagent",
                   "session_source": "other",
@@ -57,11 +65,28 @@ final class APIClientSessionListTests: APIClientTestCase {
                   "read_only": true
                 },
                 {
+                  "session_id": "finished-child",
+                  "source": "subagent",
+                  "parent_session_id": "parent-1",
+                  "active": false,
+                  "is_read_only": true
+                },
+                {
+                  "session_id": "other-child",
+                  "source_tag": "subagent",
+                  "parent_session_id": "other-parent",
+                  "active": true
+                },
+                {
                   "session_id": "legacy-read-only",
                   "is_read_only": true
                 },
                 {
                   "session_id": "older-server-row"
+                },
+                {
+                  "session_id": "source-only-messaging",
+                  "source": "telegram"
                 }
               ]
             }
@@ -83,12 +108,28 @@ final class APIClientSessionListTests: APIClientTestCase {
         XCTAssertTrue(child.isDelegatedSubagentSession)
         XCTAssertTrue(child.isSessionReadOnly)
 
-        XCTAssertTrue(sessions[1].isSessionReadOnly)
-        XCTAssertNil(sessions[2].sourceTag)
-        XCTAssertNil(sessions[2].parentSessionId)
-        XCTAssertNil(sessions[2].readOnly)
-        XCTAssertFalse(sessions[2].isDelegatedSubagentSession)
-        XCTAssertFalse(sessions[2].isSessionReadOnly)
+        let work = HermesDelegatedWork()
+        work.installWebuiSessions(sessions, parentID: "parent-1")
+        XCTAssertEqual(work.activeCount, 1)
+        let worker = try XCTUnwrap(work.workers.first)
+        guard case .webui(let transcript) = worker.source else { return XCTFail("Expected Web UI transcript") }
+        XCTAssertEqual(transcript.sessionId, "subagent-child")
+        XCTAssertTrue(transcript.isSessionReadOnly)
+        XCTAssertEqual(worker.goal, "Research")
+        XCTAssertFalse(worker.canInterrupt)
+        work.installWebuiSessions(Array(sessions.dropFirst()), parentID: "parent-1")
+        XCTAssertEqual(work.activeCount, 0)
+        XCTAssertTrue(sessions[3].isSessionReadOnly)
+        XCTAssertNil(sessions[4].active)
+        XCTAssertFalse(sessions[4].isSessionReadOnly)
+        XCTAssertEqual(sessions[1].rawSource, "subagent")
+        XCTAssertNil(sessions[5].rawSource)
+        XCTAssertNil(sessions[5].sourceDisplayLabel)
+        XCTAssertFalse(sessions[5].requiresExternalImport)
+        let detailResponse = try await client.session(id: "source-only-messaging")
+        let detail = try XCTUnwrap(detailResponse.session)
+        XCTAssertNil(detail.rawSource)
+        XCTAssertFalse(SessionSummary(from: detail).requiresExternalImport)
     }
     func testSessionListSurvivesOneMalformedRow() async throws {
         let client = makeClient { request in
