@@ -2,6 +2,33 @@ import XCTest
 @testable import HermesMobile
 
 final class OnboardingFlowTests: XCTestCase {
+    @MainActor func testConnectLinkUpdatesTheExistingDashboardCredentialsWithoutDuplicatingIt() async throws {
+        defer { HermesHostFixture.reset() }
+        let keychain = InMemoryKeychainStore()
+        let manager = AuthManager(keychain: keychain, headerStore: CustomHeaderStore(),
+                                  serverRegistry: ServerRegistry.inMemory(keychain: keychain),
+                                  hermesConnections: HermesConnections(), preferences: .ephemeral())
+        let address = URL(string: "https://hermes.example")!
+        let original = BotConnection(id: UUID(), name: "Old", address: address, username: "old", password: "old")
+        XCTAssertTrue(manager.addHermesServer(original))
+        let link = ConnectLink(v: 1, name: "Jarvis", dashboard: .init(url: address.absoluteString, username: "", password: "new"),
+                               webui: nil, push: true)
+        let form = OnboardingViewModel(entry: .addServer, hermesConfiguration: { HermesHostFixture.configuration { _ in nil } },
+                                       hermesGateway: .init(socketFactory: { _ in BotScriptedSocket() }))
+
+        let connected = await form.connectDashboard(link, authManager: manager)
+
+        XCTAssertEqual(connected, address, form.errorMessage ?? "")
+        XCTAssertEqual(manager.servers.count, 1)
+        XCTAssertEqual(manager.servers.first?.displayName, "Jarvis")
+        let saved = try XCTUnwrap(BotConnectionStore(keychain: keychain).load(server: address))
+        XCTAssertEqual(saved.id, original.id)
+        XCTAssertEqual(saved.name, "Jarvis")
+        XCTAssertEqual(saved.username, "")
+        XCTAssertEqual(saved.password, "new")
+        XCTAssertEqual(manager.state, .loggedIn(server: address))
+    }
+
     func testCopyReminderOnlyAppliesToAgentPromptPageWithoutCopy() {
         XCTAssertTrue(
             OnboardingFlowPolicy.shouldShowCopyReminder(

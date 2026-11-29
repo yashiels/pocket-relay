@@ -268,10 +268,11 @@ final class AuthManager {
     }
 
     @discardableResult
-    func addHermesServer(_ connection: BotConnection, activating: Bool = true) -> Bool {
+    func addHermesServer(_ connection: BotConnection, activating: Bool = true, updatingExisting: Bool = false) -> Bool {
         lastErrorMessage = nil
         let server = (try? BotConnection.address(connection.address.absoluteString)) ?? connection.address
-        guard !serverRegistry.servers.contains(where: { $0.id == server.absoluteString }) else {
+        guard !serverRegistry.servers.contains(where: { $0.id == server.absoluteString })
+                || (updatingExisting && kind(of: server) == .hermes) else {
             lastErrorMessage = String(localized: "This server is already configured.")
             return false
         }

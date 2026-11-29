@@ -228,6 +228,8 @@ import UserNotifications
 
     func enable() async { await setUp(mayInstall: true) }
 
+    func pairOnly() async { await setUp(mayInstall: false) }
+
     private func setUp(mayInstall: Bool) async {
         guard !isWorking else { return }
         setupRanLast = true
@@ -252,6 +254,8 @@ import UserNotifications
                 step = .pair
                 phase = .enabling(step)
                 paired = configured
+            case .relayUnset where !mayInstall:
+                return fail(Step.pair.title, HermexPushFailure.pairingUnavailable)
             case .relayUnset:
                 try await client.setEnvironmentValue(HermexPushPlugin.relayURLEnvironmentKey,
                                                      HermexPushPlugin.defaultRelayURL.absoluteString)

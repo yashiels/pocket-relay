@@ -26,6 +26,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>$(HERMES_URL_SCHEME)</string>
+				<string>pocketrelay</string>
 			</array>
 		</dict>
 	</array>

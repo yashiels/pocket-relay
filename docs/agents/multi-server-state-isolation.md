@@ -219,6 +219,15 @@ server's content even if the purge fails.
 
 ## Links that name a server
 
+`pocketrelay://connect#<base64url JSON>` enrolls a server after confirmation. The
+v1 payload carries dashboard credentials and optionally a separate webui address
+and password. Enrollment updates an existing dashboard at the same normalized
+URL, keeps its connection UUID, and saves the dashboard connection under the
+webui server too when supplied. Push pairs only with an already configured
+plugin; it never installs the plugin, writes environment values, or restarts the
+host. A failed push registration leaves the saved server available for retry.
+The fragment contains credentials and must never be logged.
+
 A Bot link (`bot?server=…`), a webui push link (`webui-push?server=…`) and a Hermes session
 link (`session?server=…`, #1176) each name their configured server. Each router reads only the
 registry and auth state, and drops a link for an unconfigured server. A link for another

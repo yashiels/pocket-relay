@@ -34,6 +34,10 @@ struct OnboardingWelcomePage: View {
             }
             .buttonStyle(OnboardingPrimaryButtonStyle())
 
+            Text("Or open the Connect link from your server's dashboard.")
+                .font(AppFont.footnote())
+                .foregroundStyle(.white.opacity(0.55))
+
             Button(action: setUp) {
                 Text("I don’t have one yet")
                     .frame(maxWidth: .infinity, minHeight: 44)

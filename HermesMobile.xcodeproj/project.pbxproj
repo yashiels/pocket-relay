@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C09000000000000000000001 /* ConnectLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09000000000000000000002 /* ConnectLink.swift */; };
+		C09000000000000000000003 /* ConnectLinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C09000000000000000000004 /* ConnectLinkSheet.swift */; };
 		A15740000000000000000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A15740000000000000000001 /* AppIcon.icon */; };
 		D14090000000000000000014 /* ProviderLimitsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14090000000000000000003 /* ProviderLimitsWidget.swift */; };
 		D14090000000000000000011 /* ProviderLimitsSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = D14090000000000000000001 /* ProviderLimitsSnapshot.swift */; };
@@ -785,6 +787,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C09000000000000000000002 /* ConnectLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bots/ConnectLink.swift"; sourceTree = "<group>"; };
+		C09000000000000000000004 /* ConnectLinkSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Onboarding/ConnectLinkSheet.swift"; sourceTree = "<group>"; };
 		A15740000000000000000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		D14090000000000000000003 /* ProviderLimitsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderLimitsWidget.swift; sourceTree = "<group>"; };
 		D14090000000000000000001 /* ProviderLimitsSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderLimitsSnapshot.swift; sourceTree = "<group>"; };
@@ -2041,6 +2045,8 @@
 				A8D7065880CB4CA7B1ECB65C /* BotChatSettings.swift */,
 				3AB0C985A0414254947A0C6C /* BotGroupRoom.swift */,
 				75316C058B034AC291F92E76 /* BotDeepLink.swift */,
+				C09000000000000000000002 /* ConnectLink.swift */,
+				C09000000000000000000004 /* ConnectLinkSheet.swift */,
 				4890A0000000000000000010 /* BotLiveActivity.swift */,
 				5D7812D9F0554D6C9D205F6A /* BotRoomReader.swift */,
 				05E3D43A1CB64DED8E67DE4C /* BotRoomCreator.swift */,
@@ -2855,6 +2861,8 @@
 				1FAEC70E0BFD4CA7AAAFC9B4 /* BotChatSettings.swift in Sources */,
 				1887ACCCA7594CEA88195FCD /* BotGroupRoom.swift in Sources */,
 				3C0CCE7773554B87B7E32D74 /* BotDeepLink.swift in Sources */,
+				C09000000000000000000001 /* ConnectLink.swift in Sources */,
+				C09000000000000000000003 /* ConnectLinkSheet.swift in Sources */,
 				4890A0000000000000000001 /* BotLiveActivity.swift in Sources */,
 				FB790728981341218BFA1099 /* BotRoomReader.swift in Sources */,
 				7E6FEEC60114433F96B49C58 /* BotRoomCreator.swift in Sources */,
