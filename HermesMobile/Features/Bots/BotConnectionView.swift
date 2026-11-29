@@ -7,6 +7,7 @@ import Observation
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @State private var provisioner: HermexPushProvisioner?
     @State private var setup: BotConnectionSetup
     @State private var operation: Task<Void, Never>?
     @State private var confirmingRemoval = false
@@ -96,17 +97,20 @@ import Observation
             }
             .disabled(setup.isConnecting)
             headersSection
+            if let provisioner {
+                Section { OnboardingNotificationsView(provisioner: provisioner, finish: finishSignIn) }
+            }
             Section {
                 Button(connectTitle) {
-                    operation = Task { if await setup.connect(browser: browser) { onSaved(); if !Task.isCancelled { dismiss() } } }
+                    operation = Task { if await setup.connect(browser: browser) { await pairNotifications() } }
                 }
                 .frame(maxWidth: .infinity)
-                .disabled(!setup.canConnect)
+                .disabled(!setup.canConnect || provisioner != nil)
                 .accessibilityIdentifier("hermes-connection-connect")
                 if setup.offersHostReplacement {
                     Button("Connect to this host instead", role: .destructive) {
                         operation = Task {
-                            if await setup.connect(replacingHost: true, browser: browser) { onSaved(); if !Task.isCancelled { dismiss() } }
+                            if await setup.connect(replacingHost: true, browser: browser) { await pairNotifications() }
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -166,6 +170,23 @@ import Observation
         } message: {
             Text("Saved sign-in details, this connection’s drafts and its notification keys will be deleted. This iPhone stops receiving this host’s notifications. Bots and their work remain on the host.")
         }
+    }
+
+    private func pairNotifications() async {
+        guard let connection = setup.saved, !Task.isCancelled else { return }
+        setup.username = ""
+        setup.password = ""
+        setup.headers = []
+        let pending = HermexPushProvisioner(server: setup.server, connection: connection)
+        provisioner = pending
+        await pending.pairAfterSignIn()
+        if pending.signInPairingSucceeded { finishSignIn() }
+    }
+
+    private func finishSignIn() {
+        guard !Task.isCancelled else { return }
+        onSaved()
+        dismiss()
     }
 
     private var connectTitle: String {

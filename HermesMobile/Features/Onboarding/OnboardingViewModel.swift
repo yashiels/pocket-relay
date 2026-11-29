@@ -32,6 +32,25 @@ final class OnboardingViewModel {
     var customHeaders: [CustomHeader] = [] {
         didSet { invalidateProbedAuthStatusIfNeeded() }
     }
+    var notificationDashboardURL = ""
+    var notificationUsername = ""
+    var notificationPassword = ""
+    private(set) var notificationsProvisioner: HermexPushProvisioner?
+    private(set) var notificationConnectionError: String?
+    private(set) var isConnectingNotifications = false
+    @ObservationIgnored private let makeProvisioner: @MainActor (URL, BotConnection) -> HermexPushProvisioner
+
+    var wantsWebUINotifications: Bool {
+        !notificationUsername.isEmpty || !notificationPassword.isEmpty
+    }
+
+    var suggestedDashboardURL: String {
+        guard var parts = URLComponents(string: serverURLString), parts.port == 8787,
+              parts.path.isEmpty || parts.path == "/" else { return "" }
+        parts.port = 9119
+        return parts.url?.absoluteString ?? ""
+    }
+
     var authStatus: AuthStatusResponse?
     private(set) var detectedKind: ServerKind?
     private(set) var savedSignIns: [AuthManager.SavedHermesSignIn] = []
@@ -64,8 +83,12 @@ final class OnboardingViewModel {
         savedHeaders: [CustomHeader] = [],
         initialErrorMessage: String? = nil,
         hermesConfiguration: @escaping () -> URLSessionConfiguration = { .ephemeral },
-        hermesGateway: HermesGateway.Options = HermesGateway.Options()
+        hermesGateway: HermesGateway.Options = HermesGateway.Options(),
+        makeProvisioner: @escaping @MainActor (URL, BotConnection) -> HermexPushProvisioner = {
+            HermexPushProvisioner(server: $0, connection: $1)
+        }
     ) {
+        self.makeProvisioner = makeProvisioner
         self.entry = entry
         self.moveSource = moveSource
         self.hermesConfiguration = hermesConfiguration
@@ -374,6 +397,71 @@ final class OnboardingViewModel {
         }
     }
 
+    func connectWithNotifications(authManager: AuthManager, replacingWebuiServer: Bool = false,
+                                  browser: HermesBrowserSignIn.Presenter = .unavailable) async -> URL? {
+        guard let server = await connect(authManager: authManager, replacingWebuiServer: replacingWebuiServer,
+                                         browser: browser), !Task.isCancelled else { return nil }
+        isWorking = true
+        isConnectionLocked = true
+        defer { isWorking = false; isConnectionLocked = false }
+        if detectedKind == .hermes {
+            await pairNotifications(server: server, authManager: authManager)
+        } else if wantsWebUINotifications {
+            await connectNotificationDashboard(server: server, authManager: authManager)
+        }
+        return server
+    }
+
+    func connectNotificationDashboard(server: URL, authManager: AuthManager) async {
+        notificationConnectionError = nil
+        isConnectingNotifications = true
+        defer { isConnectingNotifications = false }
+        let setup = BotConnectionSetup(server: server, isServerSignIn: false,
+                                       store: BotConnectionStore(keychain: authManager.keychain),
+                                       makeWire: { BotClient(http: HermesConnection(connection: $0,
+                                           configuration: self.hermesConfiguration(), gateway: self.hermesGateway)) },
+                                       hermesConfiguration: hermesConfiguration)
+        setup.load()
+        setup.address = notificationDashboardURL
+        setup.username = notificationUsername
+        setup.password = notificationPassword
+        guard await setup.connect() else {
+            notificationConnectionError = setup.errorMessage
+            return
+        }
+        clearNotificationFields()
+        await pairNotifications(server: server, authManager: authManager)
+    }
+
+    private func clearNotificationFields() {
+        notificationPassword = ""
+        notificationUsername = ""
+        notificationDashboardURL = ""
+    }
+
+    private func clearSavedSignInFields() {
+        probedConnectionIdentity = nil
+        lastAttempt = nil
+        reusedSignIn = nil
+        savedSignIns = []
+        username = ""
+        password = ""
+        customHeaders = []
+    }
+
+    func pairNotifications(server: URL, authManager: AuthManager) async {
+        guard !Task.isCancelled else { return }
+        notificationConnectionError = nil
+        notificationsProvisioner = nil
+        guard let connection = try? BotConnectionStore(keychain: authManager.keychain).load(server: server) else {
+            notificationConnectionError = String(localized: "Couldn’t load this server’s dashboard sign-in to set up notifications.")
+            return
+        }
+        let provisioner = makeProvisioner(server, connection)
+        notificationsProvisioner = provisioner
+        await provisioner.pairAfterSignIn()
+    }
+
     func connectDashboard(_ link: ConnectLink, authManager: AuthManager) async -> URL? {
         guard !isConnectionLocked else { return nil }
         serverURLString = link.dashboardURL.absoluteString
@@ -456,6 +544,8 @@ final class OnboardingViewModel {
             errorMessage = authManager.lastErrorMessage
             return nil
         }
+        clearSavedSignInFields()
+        clearNotificationFields()
         if let enrollmentName {
             authManager.moveOffer = nil
             if let account = authManager.servers.first(where: { $0.id == address.absoluteString }) {
@@ -506,6 +596,7 @@ final class OnboardingViewModel {
         guard configureIdentity == currentConnectionIdentity() else { return nil }
         errorMessage = authManager.lastErrorMessage
         guard errorMessage == nil, case .loggedIn(let server) = authManager.state else { return nil }
+        clearSavedSignInFields()
         return server
     }
 
@@ -528,6 +619,7 @@ final class OnboardingViewModel {
             if serverAnswered { lastAttempt = nil }
             return nil
         case .added(let url):
+            clearSavedSignInFields()
             return url
         }
     }

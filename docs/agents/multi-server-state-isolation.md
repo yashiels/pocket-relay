@@ -223,9 +223,11 @@ server's content even if the purge fails.
 v1 payload carries dashboard credentials and optionally a separate webui address
 and password. Enrollment updates an existing dashboard at the same normalized
 URL, keeps its connection UUID, and saves the dashboard connection under the
-webui server too when supplied. Push pairs only with an already configured
-plugin; it never installs the plugin, writes environment values, or restarts the
-host. A failed push registration leaves the saved server available for retry.
+webui server too when supplied. Push pairs automatically after dashboard sign-in, including manual and repeat
+sign-ins. A missing plugin or relay address offers inline confirmation before
+writing host configuration or restarting the gateway. Webui-only sign-in can
+optionally save a dashboard connection under the webui server for the same flow.
+A failed push registration leaves the saved server available for retry.
 The fragment contains credentials and must never be logged.
 
 A Bot link (`bot?server=…`), a webui push link (`webui-push?server=…`) and a Hermes session

@@ -8,13 +8,11 @@ struct OnboardingView: View {
     @State private var isAddingServer: Bool
     @State private var isShowingSetup = false
     @State private var currentPage = 0
-    @State private var shownSetupPrompt = OnboardingFlowPolicy.initialSetupPrompt
-    @State private var copiedSetupPrompts: Set<OnboardingSetupPrompt> = []
-    @State private var bypassedSetupPrompts: Set<OnboardingSetupPrompt> = []
-    @State private var isShowingCopyReminder = false
+    let pasteLink: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(authManager: AuthManager, savedServer: URL? = nil) {
+    init(authManager: AuthManager, savedServer: URL? = nil, pasteLink: @escaping () -> Void = {}) {
+        self.pasteLink = pasteLink
         self.authManager = authManager
         self.savedServer = savedServer
         _isAddingServer = State(initialValue: savedServer != nil)
@@ -39,8 +37,8 @@ struct OnboardingView: View {
             VStack(spacing: 0) {
                 TabView(selection: $currentPage) {
                     OnboardingAgentPromptPage(
-                        shownPrompt: $shownSetupPrompt,
-                        copiedPrompts: $copiedSetupPrompts
+                        pasteLink: pasteLink,
+                        signInManually: { isAddingServer = true }
                     )
                     .tag(OnboardingFlowPolicy.agentPromptPageIndex)
 
@@ -49,20 +47,13 @@ struct OnboardingView: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
 
-                bottomBar
+                if currentPage == OnboardingFlowPolicy.agentPromptPageIndex {
+                    OnboardingPageIndicator(pageCount: OnboardingFlowPolicy.setupPageCount, currentPage: currentPage)
+                        .padding(.bottom, 12)
+                } else {
+                    bottomBar
+                }
             }
-        }
-        .onChange(of: currentPage) { oldPage, newPage in
-            handlePageChange(from: oldPage, to: newPage)
-        }
-        .alert("Copy the setup prompt first", isPresented: $isShowingCopyReminder) {
-            Button("Stay Here", role: .cancel) {}
-            Button("Continue Anyway") {
-                bypassedSetupPrompts.insert(shownSetupPrompt)
-                advance()
-            }
-        } message: {
-            Text(shownSetupPrompt.copyReminderMessage)
         }
     }
 
@@ -73,13 +64,13 @@ struct OnboardingView: View {
                 currentPage: currentPage
             )
 
-            Button(action: handlePrimaryAction) {
+            Button(action: advance) {
                 Text("Continue")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(OnboardingPrimaryButtonStyle())
 
-            Button("Already have a server?") {
+            Button("Sign in manually") {
                 isAddingServer = true
             }
             .font(AppFont.footnote(weight: .medium))
@@ -101,34 +92,6 @@ struct OnboardingView: View {
             .allowsHitTesting(false),
             alignment: .top
         )
-    }
-
-    private func handlePrimaryAction() {
-        if OnboardingFlowPolicy.shouldShowCopyReminder(
-            page: currentPage,
-            shownPrompt: shownSetupPrompt,
-            copiedPrompts: copiedSetupPrompts,
-            bypassedPrompts: bypassedSetupPrompts
-        ) {
-            isShowingCopyReminder = true
-            return
-        }
-        advance()
-    }
-
-    private func handlePageChange(from oldPage: Int, to newPage: Int) {
-        guard OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-            from: oldPage,
-            to: newPage,
-            shownPrompt: shownSetupPrompt,
-            copiedPrompts: copiedSetupPrompts,
-            bypassedPrompts: bypassedSetupPrompts
-        ) else {
-            return
-        }
-
-        isShowingCopyReminder = true
-        currentPage = oldPage
     }
 
     private func advance() {

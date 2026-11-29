@@ -39,7 +39,7 @@ struct OnboardingWelcomePage: View {
                 .foregroundStyle(.white.opacity(0.55))
 
             Button(action: setUp) {
-                Text("I don’t have one yet")
+                Text("Connect with your agent")
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
             }
