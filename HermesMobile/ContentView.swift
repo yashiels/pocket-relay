@@ -16,7 +16,7 @@ struct ContentView: View {
             .moveToHermesNotices(authManager)
             .onOpenURL(perform: handleOpenURL)
             .sheet(item: $connectLink) { presentation in
-                ConnectLinkSheet(link: presentation.link, authManager: authManager)
+                ConnectLinkSheet(presentation: presentation, authManager: authManager)
                     .id(presentation.id)
             }
             .task {

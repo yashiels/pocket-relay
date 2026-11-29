@@ -174,6 +174,9 @@ import Observation
 
     private func pairNotifications() async {
         guard let connection = setup.saved, !Task.isCancelled else { return }
+        setup.username = ""
+        setup.password = ""
+        setup.headers = []
         let pending = HermexPushProvisioner(server: setup.server, connection: connection)
         provisioner = pending
         await pending.pairAfterSignIn()

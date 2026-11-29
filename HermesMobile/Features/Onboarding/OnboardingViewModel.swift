@@ -418,6 +418,8 @@ final class OnboardingViewModel {
         defer { isConnectingNotifications = false }
         let setup = BotConnectionSetup(server: server, isServerSignIn: false,
                                        store: BotConnectionStore(keychain: authManager.keychain),
+                                       makeWire: { BotClient(http: HermesConnection(connection: $0,
+                                           configuration: self.hermesConfiguration(), gateway: self.hermesGateway)) },
                                        hermesConfiguration: hermesConfiguration)
         setup.load()
         setup.address = notificationDashboardURL
@@ -427,12 +429,34 @@ final class OnboardingViewModel {
             notificationConnectionError = setup.errorMessage
             return
         }
+        clearNotificationFields()
         await pairNotifications(server: server, authManager: authManager)
     }
 
+    private func clearNotificationFields() {
+        notificationPassword = ""
+        notificationUsername = ""
+        notificationDashboardURL = ""
+    }
+
+    private func clearSavedSignInFields() {
+        probedConnectionIdentity = nil
+        lastAttempt = nil
+        reusedSignIn = nil
+        savedSignIns = []
+        username = ""
+        password = ""
+        customHeaders = []
+    }
+
     func pairNotifications(server: URL, authManager: AuthManager) async {
-        guard let connection = try? BotConnectionStore(keychain: authManager.keychain).load(server: server),
-              !Task.isCancelled else { return }
+        guard !Task.isCancelled else { return }
+        notificationConnectionError = nil
+        notificationsProvisioner = nil
+        guard let connection = try? BotConnectionStore(keychain: authManager.keychain).load(server: server) else {
+            notificationConnectionError = String(localized: "Couldn’t load this server’s dashboard sign-in to set up notifications.")
+            return
+        }
         let provisioner = makeProvisioner(server, connection)
         notificationsProvisioner = provisioner
         await provisioner.pairAfterSignIn()
@@ -520,6 +544,8 @@ final class OnboardingViewModel {
             errorMessage = authManager.lastErrorMessage
             return nil
         }
+        clearSavedSignInFields()
+        clearNotificationFields()
         if let enrollmentName {
             authManager.moveOffer = nil
             if let account = authManager.servers.first(where: { $0.id == address.absoluteString }) {
@@ -570,6 +596,7 @@ final class OnboardingViewModel {
         guard configureIdentity == currentConnectionIdentity() else { return nil }
         errorMessage = authManager.lastErrorMessage
         guard errorMessage == nil, case .loggedIn(let server) = authManager.state else { return nil }
+        clearSavedSignInFields()
         return server
     }
 
@@ -592,6 +619,7 @@ final class OnboardingViewModel {
             if serverAnswered { lastAttempt = nil }
             return nil
         case .added(let url):
+            clearSavedSignInFields()
             return url
         }
     }

@@ -95,7 +95,11 @@ struct AddServerView: View {
                         Text(error).foregroundStyle(.secondary)
                         Button("Retry") {
                             operation = Task {
-                                await form.connectNotificationDashboard(server: savedURL, authManager: authManager)
+                                if form.wantsWebUINotifications {
+                                    await form.connectNotificationDashboard(server: savedURL, authManager: authManager)
+                                } else {
+                                    await form.pairNotifications(server: savedURL, authManager: authManager)
+                                }
                                 if form.notificationsProvisioner?.signInPairingSucceeded == true { finish() }
                             }
                         }
