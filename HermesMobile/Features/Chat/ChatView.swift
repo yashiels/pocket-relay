@@ -416,6 +416,8 @@ struct ChatView: View {
     @State private var responseCompletionNotificationTracker = ResponseCompletionNotificationTracker()
     @State private var pendingNotificationOffer: NotificationOffer.Offer?
     @State private var isOnScreen = false
+    @State private var webuiDelegatedWork = HermesDelegatedWork()
+    @State private var webuiWorkersRevision = 0
     @State private var responseCompletionBackgroundTask: UIBackgroundTaskIdentifier = .invalid
     @State private var activeStreamStatusRefreshTask: Task<Void, Never>?
     @State private var appearanceTask: Task<Void, Never>?
@@ -1055,6 +1057,12 @@ struct ChatView: View {
                 guard let skipped = shareNotice?.take(), let toast = ActionToast(sharedSkips: skipped) else { return }
                 toastState.show(toast)
             }
+            .task(id: "\(isOnScreen)-\(scenePhase)-\(webuiWorkersRevision)") {
+                await pollWebuiWorkers()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: PushNotificationRouter.subagentPushReceived)) { notification in
+                Task { await seedWebuiWorkers(for: notification) }
+            }
             .onChange(of: scenePhase) {
                 handleScenePhaseChange(scenePhase)
             }
@@ -1342,8 +1350,8 @@ struct ChatView: View {
                 if isClosed { showsBtwFullScreen = false }
             }
             .sheet(isPresented: $showsDelegatedWork) {
-                if let work = viewModel.hermesActivity?.delegatedWork {
-                    HermesDelegatedWorkView(work: work)
+                if let work = delegatedWork {
+                    HermesDelegatedWorkView(work: work, onOpenSession: isHermesSession ? nil : { pushedSession = $0 })
                         .themedPageBackground()
                         .presentationDetents([.medium, .large])
                         .presentationDragIndicator(.visible)
@@ -2113,7 +2121,35 @@ struct ChatView: View {
     }
 
     private var delegatedWork: HermesDelegatedWork? {
-        viewModel.isViewingCachedData ? nil : viewModel.hermesActivity?.delegatedWork
+        viewModel.isViewingCachedData ? nil : (isHermesSession ? viewModel.hermesActivity?.delegatedWork : webuiDelegatedWork)
+    }
+
+    private func pollWebuiWorkers() async {
+        guard !isHermesSession, isOnScreen, scenePhase == .active,
+              let parentID = session.sessionId else { return }
+        var errors = 0
+        repeat {
+            do {
+                let response = try await viewModel.client.sessions()
+                guard !Task.isCancelled, isOnScreen, scenePhase == .active else { return }
+                webuiDelegatedWork.installWebuiSessions(response.sessions ?? [], parentID: parentID)
+                errors = 0
+            } catch {
+                guard !Task.isCancelled else { return }
+                errors += 1
+            }
+            guard webuiDelegatedWork.activeCount > 0 else { return }
+            do { try await Task.sleep(for: .seconds(errors >= 3 ? 15 : 5)) } catch { return }
+        } while !Task.isCancelled && isOnScreen && scenePhase == .active
+    }
+
+    private func seedWebuiWorkers(for notification: Notification) async {
+        guard !isHermesSession, isOnScreen, scenePhase == .active,
+              let servers = notification.userInfo?["servers"] as? [URL], servers.contains(server),
+              let childID = notification.userInfo?["sessionID"] as? String else { return }
+        let parentID = try? await viewModel.client.session(id: childID, includeMessages: false).session?.parentSessionId
+        guard parentID == session.sessionId, isOnScreen, scenePhase == .active else { return }
+        webuiWorkersRevision += 1
     }
 
     private var showsBotChatSettingsButton: Bool { viewModel.hermesBotChat != nil }

@@ -330,6 +330,7 @@ extension SessionSummary {
         estimatedCost = cachedSession.estimatedCost
         activeStreamId = cachedSession.activeStreamId
         isStreaming = cachedSession.isStreaming
+        active = nil
         isCliSession = cachedSession.isCliSession
         userMessageCount = cachedSession.userMessageCount
         hasPendingUserMessage = cachedSession.hasPendingUserMessage

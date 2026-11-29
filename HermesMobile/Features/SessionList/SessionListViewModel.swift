@@ -1505,13 +1505,29 @@ final class SessionListViewModel {
     }
 
     private static func sortedSessions(_ sessions: [SessionSummary]) -> [SessionSummary] {
-        sessions.sorted { left, right in
+        let sorted = sessions.sorted { left, right in
             if (left.pinned == true) != (right.pinned == true) {
                 return left.pinned == true
             }
 
             return timestamp(for: left) > timestamp(for: right)
         }
+        let ids = Set(sorted.compactMap(\.sessionId))
+        let children = Dictionary(grouping: sorted.filter {
+            $0.isDelegatedSubagentSession && $0.parentSessionId.map(ids.contains) == true
+        }, by: { $0.parentSessionId! })
+        var ordered: [SessionSummary] = []
+        var visited = Set<String>()
+        func append(_ session: SessionSummary) {
+            guard visited.insert(session.id).inserted else { return }
+            ordered.append(session)
+            for child in children[session.sessionId ?? ""] ?? [] { append(child) }
+        }
+        for session in sorted where !session.isDelegatedSubagentSession || session.parentSessionId.map(ids.contains) != true {
+            append(session)
+        }
+        for session in sorted { append(session) }
+        return ordered
     }
 
     private static func timestamp(for session: SessionSummary) -> Double {

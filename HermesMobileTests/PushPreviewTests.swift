@@ -167,6 +167,8 @@ import XCTest
         XCTAssertNil(tap(source: "bot", kind: .webui, profile: nil))
         XCTAssertNil(tap(source: "bot", kind: .webui, profile: "inbox-triage", botConnection: nil))
         XCTAssertNil(tap(source: "other", kind: .webui, profile: "inbox-triage"))
+        XCTAssertEqual(tap(source: "bot", kind: .webui, profile: "inbox-triage", isSubagent: true),
+                       WebuiPushDestination(server: server, sessionID: "s1", opensOnSource: true).url)
     }
 
     func testAHermesTapWithoutASessionOrServerOpensNothing() {

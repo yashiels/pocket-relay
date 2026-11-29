@@ -937,6 +937,7 @@ struct SessionInteractiveRow: View {
                 labelsArchived: true,
                 profileTag: viewModel.hermesShowsAllProfiles ? session.profile : nil
             )
+            .padding(.leading, session.isDelegatedSubagentSession && session.parentSessionId != nil ? 16 : 0)
         }
         .buttonStyle(.plain)
         .id(session.id)

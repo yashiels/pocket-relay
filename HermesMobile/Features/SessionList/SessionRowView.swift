@@ -566,7 +566,7 @@ enum SessionRowDisplaySettings {
     static let showWorkspaceKey = "sessionRow.showWorkspace"
     static let showCronSessionsKey = "sessionRow.showCronSessions"
     static let showSubagentSessionsKey = "sessionRow.showSubagentSessions"
-    static let defaultShowsSubagentSessions = false
+    static let defaultShowsSubagentSessions = true
     static let showCliSessionsKey = "sessionRow.showCliSessions"
     static let showClaudeCodeSessionsKey = "sessionRow.showClaudeCodeSessions"
 

@@ -8,6 +8,12 @@ struct HermesDelegatedWorker: Identifiable, Equatable, Sendable {
         let delegationID: String?
     }
 
+    enum Source: Equatable, Sendable {
+        case gateway
+        case webui(SessionSummary)
+    }
+
+    let source: Source
     let subagentID: String
     let parentID: String?
     let depth: Int
@@ -22,11 +28,26 @@ struct HermesDelegatedWorker: Identifiable, Equatable, Sendable {
     var id: Identity { identity }
     var identity: Identity { Identity(subagentID: subagentID, startedAt: startedAt, delegationID: delegationID) }
 
-    var canInterrupt: Bool { startedAt != nil }
+    var canInterrupt: Bool { source == .gateway && startedAt != nil }
+
+    init(session: SessionSummary) {
+        source = .webui(session)
+        subagentID = session.sessionId ?? session.id
+        parentID = session.parentSessionId
+        depth = 0
+        goal = SessionRowView.displayTitle(for: session)
+        delegationID = nil
+        model = session.model
+        startedAt = session.createdAt
+        status = String(localized: "Working")
+        toolCount = nil
+        lastTool = nil
+    }
 
     init?(_ value: BotJSON) {
         guard let subagentID = value["subagent_id"].text?.trimmingCharacters(in: .whitespacesAndNewlines),
               !subagentID.isEmpty else { return nil }
+        source = .gateway
         self.subagentID = subagentID
         parentID = value["parent_id"].text.flatMap { $0.isEmpty ? nil : $0 }
         depth = max(0, value["depth"].integer ?? 0)
@@ -134,7 +155,7 @@ struct HermesDelegationCompletion: Identifiable, Equatable, Sendable {
     private(set) var interruptedWorker: HermesDelegatedWorker.Identity?
     private(set) var errorMessage: String?
 
-    @ObservationIgnored private let wire: any BotTransport
+    @ObservationIgnored private let wire: (any BotTransport)?
     @ObservationIgnored var onWorkersChanged: (() -> Void)?
     @ObservationIgnored private var context: Context?
     @ObservationIgnored private var listRequestID = UUID()
@@ -142,8 +163,15 @@ struct HermesDelegationCompletion: Identifiable, Equatable, Sendable {
     @ObservationIgnored private var eventRefreshTask: Task<Void, Never>?
     @ObservationIgnored private var eventRefreshPending = false
 
-    init(wire: any BotTransport) {
+    init(wire: (any BotTransport)? = nil) {
         self.wire = wire
+    }
+
+    func installWebuiSessions(_ sessions: [SessionSummary], parentID: String) {
+        install(sessions.filter {
+            $0.parentSessionId == parentID && $0.isDelegatedSubagentSession && $0.active == true
+        }.map { HermesDelegatedWorker(session: $0) })
+        availability = .supported
     }
 
     func connect(_ next: Context) async {
@@ -216,7 +244,7 @@ struct HermesDelegationCompletion: Identifiable, Equatable, Sendable {
     }
 
     func loadTail(for worker: HermesDelegatedWorker) async {
-        guard let owner = context, current(worker.identity) != nil else { return }
+        guard let owner = context, let wire, current(worker.identity) != nil else { return }
         let requestID = UUID()
         tailRequestID = requestID
         loadingTail = worker.identity
@@ -256,7 +284,7 @@ struct HermesDelegationCompletion: Identifiable, Equatable, Sendable {
     }
 
     func interrupt(_ action: InterruptAction) async {
-        guard owns(action.context), current(action.worker) != nil, interruptingWorker == nil else { return }
+        guard let wire, owns(action.context), current(action.worker) != nil, interruptingWorker == nil else { return }
         interruptingWorker = action.worker
         interruptedWorker = nil
         errorMessage = nil
@@ -294,7 +322,7 @@ struct HermesDelegationCompletion: Identifiable, Equatable, Sendable {
     }
 
     private func fetchWorkers(_ owner: Context) async throws -> [HermesDelegatedWorker] {
-        guard owns(owner) else { throw BotFailure.stale }
+        guard let wire, owns(owner) else { throw BotFailure.stale }
         let reply = try await wire.call(.subagentList(sessionID: owner.runtime)) { [weak self] in
             guard let self, self.owns(owner) else { throw BotFailure.stale }
         }

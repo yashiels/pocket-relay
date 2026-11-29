@@ -40,6 +40,7 @@ final class APIClientSessionListTests: APIClientTestCase {
         XCTAssertEqual(response.session?.readOnly, false)
     }
 
+    @MainActor
     func testSessionsDecodesDelegationAndReadOnlyMetadataTolerantly() async throws {
         let client = makeClient { request in
             XCTAssertEqual(request.url?.path, "/api/sessions")
@@ -48,6 +49,8 @@ final class APIClientSessionListTests: APIClientTestCase {
               "sessions": [
                 {
                   "session_id": "subagent-child",
+                  "title": "Research",
+                  "active": true,
                   "source_tag": "subagent",
                   "raw_source": "subagent",
                   "session_source": "other",
@@ -55,6 +58,19 @@ final class APIClientSessionListTests: APIClientTestCase {
                   "parent_session_id": "parent-1",
                   "relationship_type": "child_session",
                   "read_only": true
+                },
+                {
+                  "session_id": "finished-child",
+                  "source": "subagent",
+                  "parent_session_id": "parent-1",
+                  "active": false,
+                  "is_read_only": true
+                },
+                {
+                  "session_id": "other-child",
+                  "source_tag": "subagent",
+                  "parent_session_id": "other-parent",
+                  "active": true
                 },
                 {
                   "session_id": "legacy-read-only",
@@ -83,12 +99,20 @@ final class APIClientSessionListTests: APIClientTestCase {
         XCTAssertTrue(child.isDelegatedSubagentSession)
         XCTAssertTrue(child.isSessionReadOnly)
 
-        XCTAssertTrue(sessions[1].isSessionReadOnly)
-        XCTAssertNil(sessions[2].sourceTag)
-        XCTAssertNil(sessions[2].parentSessionId)
-        XCTAssertNil(sessions[2].readOnly)
-        XCTAssertFalse(sessions[2].isDelegatedSubagentSession)
-        XCTAssertFalse(sessions[2].isSessionReadOnly)
+        let work = HermesDelegatedWork()
+        work.installWebuiSessions(sessions, parentID: "parent-1")
+        XCTAssertEqual(work.activeCount, 1)
+        let worker = try XCTUnwrap(work.workers.first)
+        guard case .webui(let transcript) = worker.source else { return XCTFail("Expected Web UI transcript") }
+        XCTAssertEqual(transcript.sessionId, "subagent-child")
+        XCTAssertTrue(transcript.isSessionReadOnly)
+        XCTAssertEqual(worker.goal, "Research")
+        XCTAssertFalse(worker.canInterrupt)
+        work.installWebuiSessions(Array(sessions.dropFirst()), parentID: "parent-1")
+        XCTAssertEqual(work.activeCount, 0)
+        XCTAssertTrue(sessions[3].isSessionReadOnly)
+        XCTAssertNil(sessions[4].active)
+        XCTAssertFalse(sessions[4].isSessionReadOnly)
     }
     func testSessionListSurvivesOneMalformedRow() async throws {
         let client = makeClient { request in
