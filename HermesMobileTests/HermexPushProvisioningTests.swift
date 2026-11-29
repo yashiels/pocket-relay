@@ -1145,7 +1145,7 @@ import XCTest
         await provisioner.enable()
         XCTAssertEqual(provisioner.failure, HermexPushProvisioner.Failure(
             title: HermexPushProvisioner.Step.pair.title,
-            message: "This Hermes host returned pairing keys Hermex cannot use. Update the hermex-push plugin.",
+            message: "This Hermes host returned pairing keys Pocket Relay cannot use. Update the Pocket Relay plugin.",
             remedy: .updatePlugin))
 
         await provisioner.updatePlugin()

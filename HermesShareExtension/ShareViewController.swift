@@ -36,7 +36,7 @@ final class ShareViewController: UIViewController {
         view.backgroundColor = .clear
         view.isOpaque = false
 
-        statusLabel.text = "Opening Hermex..."
+        statusLabel.text = "Opening Pocket Relay..."
         statusLabel.font = .preferredFont(forTextStyle: .headline)
         statusLabel.textAlignment = .center
         statusLabel.textColor = .secondaryLabel
@@ -64,7 +64,7 @@ final class ShareViewController: UIViewController {
         }
 
         guard let directory = HermesShareDraft.containerURL() else {
-            showStatus("Could not access Hermex storage.")
+            showStatus("Could not access Pocket Relay storage.")
             completeRequest(after: 0.8)
             return
         }
@@ -86,7 +86,7 @@ final class ShareViewController: UIViewController {
     }
 
     private func showNothingAdded(skipped: [SharedSkippedItem]) {
-        let message = [Self.reason(for: skipped), "Hermex accepts text, URLs, images, PDFs, and files up to 20 MB."]
+        let message = [Self.reason(for: skipped), "Pocket Relay accepts text, URLs, images, PDFs, and files up to 20 MB."]
             .compactMap { $0 }
             .joined(separator: "\n\n")
         let alert = UIAlertController(title: "Nothing was added", message: message, preferredStyle: .alert)
@@ -105,7 +105,7 @@ final class ShareViewController: UIViewController {
         let name = first.filename ?? "The item"
         let reason = switch first.reason {
         case .tooLarge: "\(name) is over 20 MB."
-        case .unsupported: "Hermex can’t attach \(name)."
+        case .unsupported: "Pocket Relay can’t attach \(name)."
         case .unreadable, .overLimit, nil: "\(name) couldn’t be read."
         }
         let rest = skipped.count - 1
@@ -145,7 +145,7 @@ final class ShareViewController: UIViewController {
             return
         }
 
-        showStatus("Shared content saved. Open Hermex manually.")
+        showStatus("Shared content saved. Open Pocket Relay manually.")
         completeRequest(after: 1.5)
     }
 
