@@ -12,7 +12,7 @@ struct BotConnection: Codable, Equatable, Identifiable {
     var headers: [CustomHeader]?
     var oauth: HermesOAuth?
 
-    var hasNoCredentials: Bool { username.isEmpty && oauth == nil }
+    var hasNoCredentials: Bool { username.isEmpty && password.isEmpty && oauth == nil }
 
     static func installID(in status: BotJSON) -> String? {
         guard let value = status["install_id"].text, !value.isEmpty else { return nil }

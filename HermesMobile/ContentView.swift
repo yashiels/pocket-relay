@@ -6,6 +6,7 @@ struct ContentView: View {
     @AppStorage(ResponseCompletionNotifications.isEnabledKey) private var isResponseCompletionNotificationsEnabled = false
     @State private var shares = SharedImportQueue()
     @State private var pendingLinks = PendingLinks()
+    @State private var connectLink: ConnectLinkPresentation?
     @State private var didCheckInitialPendingShare = false
     @State private var intentRouter = AppIntentRouter.shared
     @AppStorage(BotModeGate.isEnabledKey) private var isBotModeEnabled = false
@@ -14,6 +15,10 @@ struct ContentView: View {
         content
             .moveToHermesNotices(authManager)
             .onOpenURL(perform: handleOpenURL)
+            .sheet(item: $connectLink) { presentation in
+                ConnectLinkSheet(link: presentation.link, authManager: authManager)
+                    .id(presentation.id)
+            }
             .task {
                 guard !didCheckInitialPendingShare else { return }
                 didCheckInitialPendingShare = true
@@ -122,6 +127,11 @@ struct ContentView: View {
     }
 
     private func handleOpenURL(_ url: URL) {
+        if ConnectLink.matches(url) {
+            pendingLinks = PendingLinks()
+            connectLink = ConnectLinkPresentation(link: ConnectLink.parse(url))
+            return
+        }
         Task { await AgentLiveActivityManager.shared.dismissFinishedActivity(from: url) }
         pendingLinks.webuiPush = nil
         pendingLinks.hermesSession = nil

@@ -374,8 +374,34 @@ final class OnboardingViewModel {
         }
     }
 
+    func connectDashboard(_ link: ConnectLink, authManager: AuthManager) async -> URL? {
+        guard !isConnectionLocked else { return nil }
+        serverURLString = link.dashboardURL.absoluteString
+        errorMessage = nil
+        isWorking = true
+        isConnectionLocked = true
+        let token = beginOperation()
+        defer { isWorking = false; isConnectionLocked = false }
+        let detection = await detectHermes()
+        guard !Task.isCancelled else { return nil }
+        switch detection {
+        case .hermes(let address, let methods, let version):
+            foundHermes(at: address, signInMethods: methods, version: version, authManager: authManager)
+            signInMethod = methods == [.open] ? .open : .password
+            username = link.dashboard.username
+            password = link.dashboard.password
+            return await addHermesServer(authManager: authManager, token: token, replacingWebuiServer: false,
+                                         browser: .unavailable, enrollmentName: link.name)
+        case .refused(let advice, _):
+            errorMessage = advice
+        case .notHermes:
+            errorMessage = String(localized: "Couldn’t connect to the dashboard. Check the address and your network, then retry.")
+        }
+        return nil
+    }
+
     private func addHermesServer(authManager: AuthManager, token: Int, replacingWebuiServer: Bool,
-                                 browser: HermesBrowserSignIn.Presenter) async -> URL? {
+                                 browser: HermesBrowserSignIn.Presenter, enrollmentName: String? = nil) async -> URL? {
         let identity = currentConnectionIdentity()
         let address: URL
         let headers: [CustomHeader]
@@ -387,7 +413,8 @@ final class OnboardingViewModel {
             return nil
         }
         let saved = authManager.servers.first { $0.id == address.absoluteString }
-        if let saved, !(replacingWebuiServer && saved.kind == .webui) {
+        if let saved, !(replacingWebuiServer && saved.kind == .webui),
+           !(enrollmentName != nil && saved.kind == .hermes) {
             offersWebuiReplace = saved.kind == .webui && moveSource == nil
             errorMessage = offersWebuiReplace
                 ? String(localized: "A webui server is saved at this address.")
@@ -396,7 +423,8 @@ final class OnboardingViewModel {
         }
         let isOpen = signInMethod == .open
         let candidate = BotConnection(
-            id: UUID(), name: address.host ?? "Hermes", address: address,
+            id: enrollmentName == nil ? UUID() : ((try? BotConnectionStore(keychain: authManager.keychain).load(server: address))?.id ?? UUID()),
+            name: enrollmentName ?? address.host ?? "Hermes", address: address,
             username: isOpen ? "" : username.trimmingCharacters(in: .whitespacesAndNewlines), password: isOpen ? "" : password,
             installID: reusedSignIn?.connection.installID, headers: headers.isEmpty ? nil : headers
         )
@@ -421,12 +449,19 @@ final class OnboardingViewModel {
         var record = http.connection
         record.hermesVersion = http.serverVersion
         record.installID = http.serverInstallID ?? candidate.installID
-        let added = saved == nil
-            ? authManager.addHermesServer(record, activating: moveSource == nil)
+        let added = saved == nil || (enrollmentName != nil && saved?.kind == .hermes)
+            ? authManager.addHermesServer(record, activating: moveSource == nil, updatingExisting: enrollmentName != nil)
             : await authManager.replaceWebuiServer(with: record)
         guard added else {
             errorMessage = authManager.lastErrorMessage
             return nil
+        }
+        if let enrollmentName {
+            authManager.moveOffer = nil
+            if let account = authManager.servers.first(where: { $0.id == address.absoluteString }) {
+                authManager.updateServerIdentity(account, displayName: enrollmentName, initials: account.initials,
+                                                 headerLogoColorHex: account.headerLogoColorHex)
+            }
         }
         return address
     }

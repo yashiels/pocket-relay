@@ -11,6 +11,27 @@ import XCTest
         super.tearDown()
     }
 
+    func testPairOnlyNeverWritesHostConfigurationOrInstallsOrRestarts() async throws {
+        for response in [200, 409, 404] {
+            PushHTTPFixture.reset()
+            PushHTTPFixture.handler = { request in
+                guard request.url?.path == "/api/plugins/hermex-push/pairing" else { return nil }
+                return response == 200 ? (200, PushHTTPFixture.pairingBody(version: "0.5.0"))
+                    : (response, .object(["detail": .string("Plugin not found")]))
+            }
+            let registrar = FakePushRegistrar()
+            let provisioner = makeProvisioner(server: serverA, registrar: registrar)
+
+            await provisioner.pairOnly()
+
+            XCTAssertFalse(PushHTTPFixture.calls.contains { $0.hasPrefix("PUT ") })
+            XCTAssertEqual(PushHTTPFixture.calls.filter { $0.hasPrefix("POST ") },
+                           ["POST https://a.example.com/auth/password-login"])
+            XCTAssertEqual(registrar.actions, response == 200 ? ["enable a.example.com"] : [])
+            XCTAssertEqual(provisioner.completed.contains(.device), response == 200)
+        }
+    }
+
     func testEnableConfiguresTheHostThenPairsItThroughTheRegistrar() async throws {
         let registrar = FakePushRegistrar()
         PushHTTPFixture.handler = { _ in nil }

@@ -6,6 +6,58 @@ import XCTest
     private let serverB = URL(string: "https://b.example")!
     private let connectionID = UUID()
 
+    func testConnectLinkImportsCredentialsAndOptionalWebUI() throws {
+        let link = try XCTUnwrap(ConnectLink.parse(connectURL([
+            "v": 1, "name": "Jarvis", "dashboard": ["url": "https://jarvis.example/", "username": "", "password": "secret"],
+            "webui": ["url": "https://jarvis.example:8443", "password": ""], "push": true
+        ])))
+        XCTAssertEqual(link.dashboardURL.absoluteString, "https://jarvis.example")
+        XCTAssertEqual(link.dashboard.username, "")
+        XCTAssertEqual(link.dashboard.password, "secret")
+        XCTAssertEqual(link.webuiURL?.port, 8443)
+        XCTAssertTrue(link.push)
+        XCTAssertNotNil(ConnectLink.parse(try connectURL(validConnectPayload)))
+    }
+
+    func testConnectLinkRejectsUnsupportedVersionsUnsafeURLsAndMissingFields() throws {
+        for version in [0, 2] {
+            var payload = validConnectPayload
+            payload["v"] = version
+            XCTAssertNil(ConnectLink.parse(try connectURL(payload)))
+        }
+        for address in ["ftp://host.example", "host.example", "https://user:secret@host.example", "https://user@host.example", "https://"] {
+            var payload = validConnectPayload
+            payload["dashboard"] = ["url": address, "username": "", "password": "secret"]
+            XCTAssertNil(ConnectLink.parse(try connectURL(payload)))
+            payload = validConnectPayload
+            payload["webui"] = ["url": address, "password": ""]
+            XCTAssertNil(ConnectLink.parse(try connectURL(payload)))
+        }
+        for field in ["v", "dashboard", "name", "push"] {
+            var payload = validConnectPayload
+            payload.removeValue(forKey: field)
+            XCTAssertNil(ConnectLink.parse(try connectURL(payload)))
+        }
+        for field in ["url", "username", "password"] {
+            var payload = validConnectPayload
+            var dashboard = try XCTUnwrap(payload["dashboard"] as? [String: String])
+            dashboard.removeValue(forKey: field)
+            payload["dashboard"] = dashboard
+            XCTAssertNil(ConnectLink.parse(try connectURL(payload)))
+        }
+        XCTAssertNil(ConnectLink.parse(URL(string: "pocketrelay://connect#not-json")!))
+    }
+
+    private var validConnectPayload: [String: Any] {
+        ["v": 1, "name": "Jarvis", "dashboard": ["url": "https://jarvis.example", "username": "owner", "password": "secret"], "push": true]
+    }
+
+    private func connectURL(_ payload: [String: Any]) throws -> URL {
+        let encoded = try JSONSerialization.data(withJSONObject: payload).base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        return try XCTUnwrap(URL(string: "pocketrelay://connect#" + encoded))
+    }
+
     private func destination(
         server: URL? = nil,
         connectionID: UUID? = nil,
