@@ -1057,7 +1057,7 @@ struct ChatView: View {
                 guard let skipped = shareNotice?.take(), let toast = ActionToast(sharedSkips: skipped) else { return }
                 toastState.show(toast)
             }
-            .task(id: "\(isOnScreen)-\(scenePhase)-\(webuiWorkersRevision)") {
+            .task(id: "\(isOnScreen)-\(scenePhase)-\(webuiWorkersRevision)-\(viewModel.activeStreamID != nil)") {
                 await pollWebuiWorkers()
             }
             .onReceive(NotificationCenter.default.publisher(for: PushNotificationRouter.subagentPushReceived)) { notification in
@@ -2138,8 +2138,9 @@ struct ChatView: View {
                 guard !Task.isCancelled else { return }
                 errors += 1
             }
-            guard webuiDelegatedWork.activeCount > 0 else { return }
-            do { try await Task.sleep(for: .seconds(errors >= 3 ? 15 : 5)) } catch { return }
+            let isWorking = webuiDelegatedWork.activeCount > 0 || viewModel.activeStreamID != nil
+            let interval = errors >= 3 ? 30 : (isWorking ? 5 : 20)
+            do { try await Task.sleep(for: .seconds(interval)) } catch { return }
         } while !Task.isCancelled && isOnScreen && scenePhase == .active
     }
 

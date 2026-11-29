@@ -43,6 +43,11 @@ final class APIClientSessionListTests: APIClientTestCase {
     @MainActor
     func testSessionsDecodesDelegationAndReadOnlyMetadataTolerantly() async throws {
         let client = makeClient { request in
+            if request.url?.path == "/api/session" {
+                return apiTestJSONResponse("""
+                {"session": {"session_id": "source-only-messaging", "source": "telegram"}}
+                """, for: request)
+            }
             XCTAssertEqual(request.url?.path, "/api/sessions")
             return apiTestJSONResponse("""
             {
@@ -78,6 +83,10 @@ final class APIClientSessionListTests: APIClientTestCase {
                 },
                 {
                   "session_id": "older-server-row"
+                },
+                {
+                  "session_id": "source-only-messaging",
+                  "source": "telegram"
                 }
               ]
             }
@@ -113,6 +122,14 @@ final class APIClientSessionListTests: APIClientTestCase {
         XCTAssertTrue(sessions[3].isSessionReadOnly)
         XCTAssertNil(sessions[4].active)
         XCTAssertFalse(sessions[4].isSessionReadOnly)
+        XCTAssertEqual(sessions[1].rawSource, "subagent")
+        XCTAssertNil(sessions[5].rawSource)
+        XCTAssertNil(sessions[5].sourceDisplayLabel)
+        XCTAssertFalse(sessions[5].requiresExternalImport)
+        let detailResponse = try await client.session(id: "source-only-messaging")
+        let detail = try XCTUnwrap(detailResponse.session)
+        XCTAssertNil(detail.rawSource)
+        XCTAssertFalse(SessionSummary(from: detail).requiresExternalImport)
     }
     func testSessionListSurvivesOneMalformedRow() async throws {
         let client = makeClient { request in
