@@ -16,7 +16,7 @@ struct SupportReport {
 
     var text: String {
         var lines = [
-            "Hermex support details",
+            "Pocket Relay support details",
             "App version: \(appVersion ?? "unknown") (\(build ?? "unknown"))",
             "Channel: \(channel.rawValue)",
             "iOS: \(iOSVersion)",
@@ -38,7 +38,7 @@ struct SupportReport {
 
     var troubleshootingPrompt: String {
         """
-        I'm having a problem with Hermex, the iPhone app I use to reach you. Fetch
+        I'm having a problem with Pocket Relay, the iPhone app I use to reach you. Fetch
         \(AppConfig.triagePlaybookURL.absoluteString)
         and follow it to help me triage it.
 

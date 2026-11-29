@@ -91,7 +91,7 @@ struct SettingsView: View {
                     SettingsLabel(title: String(localized: "General"), systemImage: "gearshape")
                 }
             } header: {
-                Text(verbatim: "Hermex")
+                Text(verbatim: "Pocket Relay")
             } appFooter: {
                 Text("Applies on this iPhone to every server.")
             }
