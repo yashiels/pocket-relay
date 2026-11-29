@@ -22,18 +22,21 @@ struct ConnectLinkSheet: View {
                 if let link {
                     Text("Add \(link.name)?").font(.headline)
                     Text(link.dashboardURL.host ?? "").foregroundStyle(.secondary)
-                    if isWorking {
-                        ProgressView(server == nil ? String(localized: "Signing in…") : String(localized: "Pairing push…"))
+                    if isWorking && provisioner == nil {
+                        ProgressView(server == nil ? String(localized: "Signing in…") : String(localized: "Turning on notifications…"))
                     }
                     if let errorMessage {
-                        if server != nil && link.push { Text("Push not set up").font(.headline) }
                         Text(errorMessage).foregroundStyle(.secondary)
                     }
-                    Button(errorMessage == nil ? String(localized: "Connect") : String(localized: "Retry")) {
-                        operation = Task { await connect(link) }
+                    if let provisioner, server != nil {
+                        OnboardingNotificationsView(provisioner: provisioner, finish: { dismiss() })
+                    } else {
+                        Button(errorMessage == nil ? String(localized: "Connect") : String(localized: "Retry")) {
+                            operation = Task { await connect(link) }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(isWorking)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .disabled(isWorking)
                 } else {
                     Text("Invalid Connect link").font(.headline)
                     Text("Open a new Connect link from your server’s dashboard.")
@@ -45,7 +48,7 @@ struct ConnectLinkSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium, .large])
         .interactiveDismissDisabled(isWorking)
         .onDisappear { operation?.cancel() }
     }
@@ -93,16 +96,56 @@ struct ConnectLinkSheet: View {
                 return
             }
         }
-        if link.push, let provisioner {
-            await provisioner.pairOnly()
+        if let provisioner {
+            await provisioner.pairAfterSignIn()
             guard !Task.isCancelled else { return }
-            guard provisioner.completed.contains(.device), !provisioner.notificationsOff,
-                  provisioner.failure == nil else {
-                errorMessage = provisioner.failure?.message ?? String(localized: "Allow notifications and check the push plugin on your server, then retry.")
-                return
-            }
+            guard provisioner.signInPairingSucceeded else { return }
         }
         guard !Task.isCancelled else { return }
         dismiss()
+    }
+}
+
+struct OnboardingNotificationsView: View {
+    let provisioner: HermexPushProvisioner
+    let finish: () -> Void
+    @State private var operation: Task<Void, Never>?
+    @State private var deferred = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if provisioner.isWorking {
+                ProgressView("Turning on notifications…")
+            } else if !provisioner.signInPairingSucceeded {
+                Text("Notifications not set up").font(.headline)
+                if provisioner.needsSetupConfirmation {
+                    Button("Turn on notifications") { run(confirmed: true) }
+                        .buttonStyle(.borderedProminent)
+                    Text("If this host is not set up yet, Pocket Relay installs the hermex-push plugin on it and restarts its gateway, interrupting work running there. A host that is already set up is only paired. Nothing happens until you tap this.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    if deferred {
+                        Button("Done", action: finish)
+                    } else {
+                        Button("Not now") { deferred = true }
+                    }
+                } else {
+                    if let failure = provisioner.failure { Text(failure.message).foregroundStyle(.secondary) }
+                    if provisioner.notificationsOff {
+                        Text("Allow notifications for Pocket Relay in iOS Settings, then retry.")
+                            .foregroundStyle(.secondary)
+                    }
+                    Button("Retry") { run(confirmed: false) }
+                    Button("Not now", action: finish)
+                }
+            }
+        }
+        .onDisappear { operation?.cancel() }
+    }
+
+    private func run(confirmed: Bool) {
+        operation = Task {
+            if confirmed { await provisioner.enable() } else { await provisioner.pairAfterSignIn() }
+            if !Task.isCancelled, provisioner.signInPairingSucceeded { finish() }
+        }
     }
 }

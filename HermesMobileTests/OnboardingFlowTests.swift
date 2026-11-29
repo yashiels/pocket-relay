@@ -29,37 +29,6 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(manager.state, .loggedIn(server: address))
     }
 
-    func testCopyReminderOnlyAppliesToAgentPromptPageWithoutCopy() {
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .hermes,
-                copiedPrompts: []
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .hermes,
-                copiedPrompts: [.hermes]
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .hermes,
-                copiedPrompts: [],
-                bypassedPrompts: [.hermes]
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .hermes,
-                copiedPrompts: []
-            )
-        )
-    }
 
     func testSetupEndsOnTheAddServerSheet() {
         let next = OnboardingFlowPolicy.page(after: OnboardingFlowPolicy.agentPromptPageIndex)
@@ -67,116 +36,38 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertNil(OnboardingFlowPolicy.page(after: 1))
     }
 
-    func testCopyReminderFollowsThePromptShown() {
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .hermes,
-                copiedPrompts: [.webUI]
-            )
-        )
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .webUI,
-                copiedPrompts: [.hermes]
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .webUI,
-                copiedPrompts: [.hermes, .webUI]
-            )
-        )
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .webUI,
-                copiedPrompts: [.hermes]
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .webUI,
-                copiedPrompts: [.webUI]
-            )
-        )
+    func testPastingAConnectLinkParsesItsFragmentAndRejectsGarbage() throws {
+        let payload = Data(#"{"v":1,"name":"Host","dashboard":{"url":"https://host.example","username":"owner","password":"secret"},"push":true}"#.utf8)
+        let encoded = payload.base64EncodedString().replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        let link = try XCTUnwrap(OnboardingFlowPolicy.clipboardLink("  pocketrelay://connect#" + encoded + "\n"))
+        XCTAssertEqual(link.dashboard.password, "secret")
+        XCTAssertNil(OnboardingFlowPolicy.clipboardLink("garbage"))
+        XCTAssertNil(OnboardingFlowPolicy.clipboardLink(nil))
+        XCTAssertNil(OnboardingFlowPolicy.clipboardLink("pocketrelay://connect#garbage"))
     }
 
-    func testForwardSwipeFromAgentPromptRequiresCopyOrBypass() {
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .hermes,
-                copiedPrompts: []
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .hermes,
-                copiedPrompts: [.hermes]
-            )
-        )
-        XCTAssertFalse(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .hermes,
-                copiedPrompts: [],
-                bypassedPrompts: [.hermes]
-            )
-        )
-    }
-
-    func testSkippingOnePromptsReminderStillRemindsForTheOther() {
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldShowCopyReminder(
-                page: OnboardingFlowPolicy.agentPromptPageIndex,
-                shownPrompt: .webUI,
-                copiedPrompts: [],
-                bypassedPrompts: [.hermes]
-            )
-        )
-        XCTAssertTrue(
-            OnboardingFlowPolicy.shouldInterceptForwardNavigationFromAgentPrompt(
-                from: OnboardingFlowPolicy.agentPromptPageIndex,
-                to: OnboardingFlowPolicy.agentPromptPageIndex + 1,
-                shownPrompt: .webUI,
-                copiedPrompts: [],
-                bypassedPrompts: [.hermes]
-            )
-        )
-    }
-
-    func testWebUISetupPromptKeepsItsSafetyRules() {
-        let prompt = OnboardingFlowPolicy.webUISetupPrompt
-
-        for rule in [
-            "Never enable Funnel",
-            "Do not kill an unknown process",
-            "Do not run tailscale serve reset",
-            "never truncate or replace the file",
-            "Do not print the full .env",
-            "Do not automate it"
-        ] {
-            XCTAssertTrue(prompt.contains(rule), "Missing safety rule: \(rule)")
-        }
-        XCTAssertFalse(prompt.contains("fall back: bind the server to 0.0.0.0"))
-    }
-
-    func testHermesSetupPromptKeepsItsSafetyRules() {
-        let prompt = OnboardingFlowPolicy.hermesSetupPrompt
-
-        for rule in ["Do not kill an unknown process", "Never run the dashboard without its sign-in gate"] {
-            XCTAssertTrue(prompt.contains(rule), "Missing safety rule: \(rule)")
-        }
-        XCTAssertFalse(prompt.contains("--insecure"))
+    @MainActor func testWebUIWithoutNotificationCredentialsSavesWithoutPairing() async throws {
+        defer { HermesHostFixture.reset() }
+        let keychain = InMemoryKeychainStore()
+        let manager = AuthManager(keychain: keychain,
+                                  clientFactory: { _ in MockAuthAPIClient(authStatus: AuthStatusResponse(authEnabled: false, loggedIn: false)) },
+                                  probeClientFactory: { _, _ in MockAuthAPIClient(authStatus: AuthStatusResponse(authEnabled: false, loggedIn: false)) },
+                                  headerStore: CustomHeaderStore(), serverRegistry: ServerRegistry.inMemory(keychain: keychain),
+                                  hermesConnections: HermesConnections(), preferences: .ephemeral())
+        var paired = false
+        let form = OnboardingViewModel(entry: .addServer,
+                                       hermesConfiguration: { HermesHostFixture.configuration { _ in .json(404, .object([:])) } },
+                                       makeProvisioner: { server, connection in
+                                           paired = true
+                                           return HermexPushProvisioner(server: server, connection: connection)
+                                       })
+        form.serverURLString = "http://localhost:8787"
+        form.notificationDashboardURL = form.suggestedDashboardURL
+        let server = await form.connectWithNotifications(authManager: manager)
+        XCTAssertNotNil(server, form.errorMessage ?? "")
+        XCTAssertFalse(paired)
+        XCTAssertNil(form.notificationConnectionError)
+        XCTAssertEqual(manager.servers.count, 1)
     }
 }

@@ -11,6 +11,65 @@ import XCTest
         super.tearDown()
     }
 
+    func testSignInPairsConfiguredHostsAndRequestsConfirmationBeforeChangingOtherHosts() async throws {
+        for state in [200, 409, 404] {
+            PushHTTPFixture.reset()
+            PushHTTPFixture.handler = { request in
+                guard request.url?.path == "/api/plugins/hermex-push/pairing", !PushHTTPFixture.isSetUp else { return nil }
+                return state == 200 ? (200, PushHTTPFixture.pairingBody(version: "0.5.0"))
+                    : (state, .object(["detail": .string("Plugin not found")]))
+            }
+            let registrar = FakePushRegistrar()
+            let provisioner = makeProvisioner(server: serverA, registrar: registrar)
+            await provisioner.pairAfterSignIn()
+            XCTAssertEqual(provisioner.needsSetupConfirmation, state != 200)
+            XCTAssertEqual(provisioner.signInPairingSucceeded, state == 200)
+            XCTAssertFalse(PushHTTPFixture.calls.contains { $0.hasPrefix("PUT ") || $0.contains("/install") || $0.contains("/restart") })
+            if state != 200 {
+                PushHTTPFixture.handler = nil
+                await provisioner.enable()
+                XCTAssertTrue(provisioner.signInPairingSucceeded)
+                XCTAssertTrue(PushHTTPFixture.calls.contains("POST https://a.example.com/api/gateway/restart"))
+            }
+        }
+    }
+
+    func testManualDashboardSignInPairsAndPushFailureKeepsTheSavedServerForRetry() async throws {
+        defer { HermesHostFixture.reset() }
+        for fails in [false, true] {
+            PushHTTPFixture.reset()
+            PushHTTPFixture.isSetUp = true
+            let keychain = InMemoryKeychainStore()
+            let manager = AuthManager(keychain: keychain, headerStore: CustomHeaderStore(),
+                                      serverRegistry: ServerRegistry.inMemory(keychain: keychain),
+                                      hermesConnections: HermesConnections(), preferences: .ephemeral())
+            let registrar = FakePushRegistrar()
+            if fails { registrar.enableError = PushRegistrarError.tokenUnavailable }
+            let form = OnboardingViewModel(entry: .addServer,
+                                           hermesConfiguration: { HermesHostFixture.configuration { _ in nil } },
+                                           hermesGateway: .init(socketFactory: { _ in BotScriptedSocket() }),
+                                           makeProvisioner: { server, _ in self.makeProvisioner(server: server, registrar: registrar) })
+            form.serverURLString = serverA.absoluteString
+            _ = await form.connect(authManager: manager)
+            form.username = "owner"
+            form.password = "secret"
+            let server = await form.connectWithNotifications(authManager: manager)
+            XCTAssertEqual(server, serverA, form.errorMessage ?? "")
+            XCTAssertEqual(manager.servers.count, 1)
+            XCTAssertNotNil(try BotConnectionStore(keychain: keychain).load(server: serverA))
+            XCTAssertEqual(registrar.actions, ["enable a.example.com"])
+            let provisioner = try XCTUnwrap(form.notificationsProvisioner)
+            XCTAssertEqual(provisioner.signInPairingSucceeded, !fails)
+            XCTAssertEqual(provisioner.failure != nil, fails)
+            if fails {
+                registrar.enableError = nil
+                await provisioner.pairAfterSignIn()
+                XCTAssertTrue(provisioner.signInPairingSucceeded)
+                XCTAssertEqual(manager.servers.count, 1)
+            }
+        }
+    }
+
     func testPairOnlyNeverWritesHostConfigurationOrInstallsOrRestarts() async throws {
         for response in [200, 409, 404] {
             PushHTTPFixture.reset()

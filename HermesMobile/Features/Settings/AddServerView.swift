@@ -11,6 +11,7 @@ struct AddServerView: View {
     @State private var form: OnboardingViewModel
     @State private var operation: Task<Void, Never>?
     @State private var isConfirmingReplace = false
+    @State private var savedURL: URL?
     @State private var displayName = ""
     @State private var initials = ""
     @State private var colorHex = HeaderLogoColor.defaultHex
@@ -55,7 +56,7 @@ struct AddServerView: View {
                         SettingsCard(title: String(localized: "Server")) {
                             addressFields
                         }
-                        .disabled(form.isConnectionLocked)
+                        .disabled(form.isConnectionLocked || savedURL != nil)
 
                         statusLine
                             .padding(.horizontal, 4)
@@ -65,13 +66,46 @@ struct AddServerView: View {
                         SettingsCard(title: String(localized: "Sign In")) {
                             signInFields
                         }
-                        .disabled(form.isConnectionLocked)
+                        .disabled(form.isConnectionLocked || savedURL != nil)
+                    }
+
+                    if !form.showsHermesSignIn {
+                        SettingsCard(title: String(localized: "Notifications")) {
+                            SettingsFootnote(String(localized: "Optional: connect the Hermes dashboard for notifications."))
+                            SettingsTextFieldRow(title: String(localized: "Dashboard URL"), text: $form.notificationDashboardURL,
+                                                 placeholder: "https://hermes.example.com", keyboardType: .URL,
+                                                 autocapitalization: .never)
+                            SettingsTextFieldRow(title: String(localized: "Username"), text: $form.notificationUsername,
+                                                 placeholder: "", autocapitalization: .never)
+                            SettingsTextFieldRow(title: String(localized: "Password"), text: $form.notificationPassword,
+                                                 placeholder: "", autocapitalization: .never, isSecure: true)
+                        }
+                        .disabled(form.isWorking || form.isConnectingNotifications || form.notificationsProvisioner != nil)
+                        .onAppear {
+                            if form.notificationDashboardURL.isEmpty { form.notificationDashboardURL = form.suggestedDashboardURL }
+                        }
+                    }
+
+                    if let provisioner = form.notificationsProvisioner {
+                        OnboardingNotificationsView(provisioner: provisioner, finish: finish)
+                    } else if form.isConnectingNotifications {
+                        ProgressView("Turning on notifications…")
+                    } else if let error = form.notificationConnectionError, let savedURL {
+                        Text("Notifications not set up").font(.headline)
+                        Text(error).foregroundStyle(.secondary)
+                        Button("Retry") {
+                            operation = Task {
+                                await form.connectNotificationDashboard(server: savedURL, authManager: authManager)
+                                if form.notificationsProvisioner?.signInPairingSucceeded == true { finish() }
+                            }
+                        }
+                        Button("Not now", action: finish)
                     }
 
                     SettingsCard {
                         if let source = form.moveSource, !source.headers.isEmpty {
                             moveSourceHeaders(source)
-                                .disabled(form.isConnectionLocked)
+                                .disabled(form.isConnectionLocked || savedURL != nil)
                         }
                         connectionOptionsRow
                     }
@@ -81,7 +115,7 @@ struct AddServerView: View {
                 .padding(.bottom, 24)
             }
             .background(Color(.appCanvas))
-            .safeAreaInset(edge: .bottom, spacing: 0) { submitButton }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if savedURL == nil { submitButton } }
             .themedPageBackground()
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
@@ -96,8 +130,11 @@ struct AddServerView: View {
         } message: {
             Text("Its sign-in, cached chats and drafts are removed from this iPhone. Conversations on the host stay.")
         }
+        .onChange(of: form.serverURLString) {
+            if !form.wantsWebUINotifications { form.notificationDashboardURL = form.suggestedDashboardURL }
+        }
         .adaptiveFormPresentation()
-        .onDisappear { operation?.cancel() }
+        .onDisappear { operation?.cancel(); authManager.signInPresentationState = nil }
     }
 
     @ViewBuilder
@@ -138,7 +175,7 @@ struct AddServerView: View {
 
             if form.offersWebuiReplace {
                 SettingsButton(String(localized: "Replace…")) { isConfirmingReplace = true }
-                    .disabled(form.isConnectionLocked)
+                    .disabled(form.isConnectionLocked || savedURL != nil)
             }
         } else if form.showsHermesSignIn, form.signInMethod == .open {
             Label(HermesSignInMethod.openWarning, systemImage: "exclamationmark.triangle.fill")
@@ -324,14 +361,27 @@ struct AddServerView: View {
     private func submit(replacingWebuiServer: Bool) {
         guard canSubmit, !form.isConnectionLocked else { return }
         let savedServers = Set(authManager.servers.map(\.id))
+        authManager.signInPresentationState = authManager.state
         operation = Task {
-            guard let url = await form.connect(authManager: authManager, replacingWebuiServer: replacingWebuiServer,
-                                               browser: .init(webAuthenticationSession)) else { return }
+            guard let url = await form.connectWithNotifications(authManager: authManager, replacingWebuiServer: replacingWebuiServer,
+                                               browser: .init(webAuthenticationSession)) else {
+                authManager.signInPresentationState = nil
+                return
+            }
+            guard !Task.isCancelled else { return }
+            savedURL = url
             let choseIdentity = !displayName.isEmpty || !initials.isEmpty || colorHex != HeaderLogoColor.defaultHex
             if !savedServers.contains(url.absoluteString) || choseIdentity { applyIdentity(to: url) }
-            if !Task.isCancelled { onAdded(url) }
-            dismiss()
+            if form.notificationsProvisioner == nil && form.notificationConnectionError == nil
+                || form.notificationsProvisioner?.signInPairingSucceeded == true { finish() }
         }
+    }
+
+    private func finish() {
+        guard let savedURL, !Task.isCancelled else { return }
+        onAdded(savedURL)
+        authManager.signInPresentationState = nil
+        dismiss()
     }
 
     private func applyIdentity(to url: URL) {

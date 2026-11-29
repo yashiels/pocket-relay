@@ -79,6 +79,10 @@ struct ContentView: View {
         )
     }
 
+    private func pasteConnectLink() {
+        connectLink = ConnectLinkPresentation(link: OnboardingFlowPolicy.clipboardLink(UIPasteboard.general.string))
+    }
+
     private func hermesRunCheck() -> AgentLiveActivityManager.HermesRunCheck? {
         guard case let .loggedIn(server) = authManager.state, authManager.kind(of: server) == .hermes,
               let connection = try? BotConnectionStore().load(server: server) else { return nil }
@@ -93,9 +97,9 @@ struct ContentView: View {
 
     @ViewBuilder
     private var content: some View {
-        switch authManager.state {
+        switch authManager.signInPresentationState ?? authManager.state {
         case .unconfigured:
-            OnboardingView(authManager: authManager)
+            OnboardingView(authManager: authManager, pasteLink: pasteConnectLink)
         case .loggedOut(let server) where authManager.kind(of: server) == .hermes:
             HermesServerSignIn(authManager: authManager, server: server)
                 .id(server)
@@ -108,7 +112,7 @@ struct ContentView: View {
                              didAbandonShare: { shares.abandon($0) }, shortcutReview: shortcutReview)
                 .id(server)
         case .loggedOut(let server):
-            OnboardingView(authManager: authManager, savedServer: server)
+            OnboardingView(authManager: authManager, savedServer: server, pasteLink: pasteConnectLink)
         case .loggedIn(let server):
             SessionListView(
                 authManager: authManager,

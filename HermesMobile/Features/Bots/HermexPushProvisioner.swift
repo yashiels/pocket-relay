@@ -61,6 +61,8 @@ import UserNotifications
         case failed(Failure)
     }
 
+    private(set) var needsSetupConfirmation = false
+
     let server: URL
     private(set) var pairing: PushPairing?
     private(set) var phase: Phase = .idle
@@ -228,10 +230,17 @@ import UserNotifications
 
     func enable() async { await setUp(mayInstall: true) }
 
+    func pairAfterSignIn() async { await setUp(mayInstall: false, offersSetup: true) }
+
+    var signInPairingSucceeded: Bool {
+        completed.contains(.device) && failure == nil && !notificationsOff
+    }
+
     func pairOnly() async { await setUp(mayInstall: false) }
 
-    private func setUp(mayInstall: Bool) async {
+    private func setUp(mayInstall: Bool, offersSetup: Bool = false) async {
         guard !isWorking else { return }
+        needsSetupConfirmation = false
         setupRanLast = true
         guard let connection else { return fail(Step.relayURL.title, HermexPushFailure.noConnection) }
         completed = []
@@ -254,6 +263,10 @@ import UserNotifications
                 step = .pair
                 phase = .enabling(step)
                 paired = configured
+            case .relayUnset where offersSetup, .notInstalled where offersSetup:
+                needsSetupConfirmation = true
+                phase = .idle
+                return
             case .relayUnset where !mayInstall:
                 return fail(Step.pair.title, HermexPushFailure.pairingUnavailable)
             case .relayUnset:

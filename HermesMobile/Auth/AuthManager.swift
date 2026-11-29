@@ -42,6 +42,7 @@ final class AuthManager {
             dropStaleMoveSheets()
         }
     }
+    var signInPresentationState: State?
     private(set) var lastErrorMessage: String?
 
     private(set) var servers: [ServerAccount] = []
