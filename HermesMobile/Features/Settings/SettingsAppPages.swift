@@ -174,7 +174,7 @@ private struct AppLockSection: View {
             Toggle(isOn: Binding(get: { lock.isEnabled }, set: { isOn in Task { await lock.setEnabled(isOn) } })) {
                 SettingsLabel(title: title(for: capability.method), systemImage: capability.method.systemImage)
             }
-            .disabled(lock.isAuthenticating || (!capability.hasPasscode && !lock.isEnabled))
+            .disabled(lock.isRequired || lock.isAuthenticating || (!capability.hasPasscode && !lock.isEnabled))
             .onAppear { lock.refreshCapability() }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { lock.refreshCapability() }
@@ -182,7 +182,9 @@ private struct AppLockSection: View {
         } header: {
             Text("Privacy")
         } appFooter: {
-            Text(capability.hasPasscode
+            Text(lock.isRequired
+                ? String(localized: "App lock is required while a Pocket Relay host is configured.")
+                : capability.hasPasscode
                 ? String(localized: "Notifications, Live Activities and sharing still show content.")
                 : String(localized: "Set a passcode in iOS Settings to use this."))
         }

@@ -382,7 +382,7 @@ final class UsageReports {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = body
-        _ = try? await session.data(for: request)
+        _ = try? await session.data(for: request, delegate: BotArtifactRedirectGuard())
     }
 
     func preview(now: Date = Date(), asking: Bool = false) async -> UsageReport {

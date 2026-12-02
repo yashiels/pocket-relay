@@ -28,6 +28,7 @@ struct AppLockCapability: Equatable {
         case background
     }
 
+    private(set) var isRequired = false
     private(set) var isEnabled: Bool
     private(set) var isLocked: Bool
     private(set) var isPasscodeMissing = false
@@ -48,10 +49,12 @@ struct AppLockCapability: Equatable {
         now: @escaping () -> ContinuousClock.Instant = { ContinuousClock.now }
     ) {
         let authenticator = authenticator ?? DeviceAppLockAuthenticator()
-        let isEnabled = defaults.bool(forKey: Self.enabledKey)
+        let required = ServerRegistry.shared.servers.contains { URL(string: $0.urlString).map(RelayDeviceKeyProvider.isRelayServer) == true }
+        let isEnabled = required || defaults.bool(forKey: Self.enabledKey)
         self.defaults = defaults
         self.authenticator = authenticator
         self.now = now
+        self.isRequired = required
         self.isEnabled = isEnabled
         isLocked = isEnabled
         capability = isEnabled ? authenticator.capability() : AppLockCapability(method: .passcode, hasPasscode: true)
@@ -108,11 +111,12 @@ struct AppLockCapability: Equatable {
     }
 
     func continueWithoutPasscode() {
-        guard isPasscodeMissing else { return }
+        guard !isRequired, isPasscodeMissing else { return }
         store(enabled: false)
     }
 
     func setEnabled(_ enabled: Bool) async {
+        guard enabled || !isRequired else { return }
         guard enabled != isEnabled, !isAuthenticating else { return }
         refreshCapability()
         guard capability.hasPasscode else {
@@ -123,6 +127,14 @@ struct AppLockCapability: Equatable {
         if await authenticate(reason: reason) {
             store(enabled: enabled)
         }
+    }
+
+    func requireRelayLock(servers: [ServerAccount]) {
+        isRequired = servers.contains { URL(string: $0.urlString).map(RelayDeviceKeyProvider.isRelayServer) == true }
+        guard isRequired, !isEnabled else { return }
+        store(enabled: true)
+        isLocked = true
+        _ = sceneDidBecomeActive()
     }
 
     func refreshCapability() {

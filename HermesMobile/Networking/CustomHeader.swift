@@ -41,7 +41,7 @@ extension CustomHeader {
 
     var isApplicable: Bool {
         let name = sanitizedName
-        guard !name.isEmpty else { return false }
+        guard !name.isEmpty, name.caseInsensitiveCompare(RelayDeviceKeyProvider.headerName) != .orderedSame else { return false }
         guard name.unicodeScalars.allSatisfy({ Self.headerNameAllowed.contains($0) }) else { return false }
         return value.rangeOfCharacter(from: .newlines) == nil
     }
@@ -75,7 +75,7 @@ extension Array where Element == CustomHeader {
     }
 
     func sanitizedForStorage() -> [CustomHeader] {
-        filter { !$0.sanitizedName.isEmpty }
+        filter { !$0.sanitizedName.isEmpty && $0.sanitizedName.caseInsensitiveCompare(RelayDeviceKeyProvider.headerName) != .orderedSame }
     }
 
     func encodedForStorage() -> String? {
@@ -101,7 +101,7 @@ final class CustomHeaderStore: Sendable {
     private let storage: OSAllocatedUnfairLock<[CustomHeader]>
 
     init(headers: [CustomHeader] = []) {
-        storage = OSAllocatedUnfairLock(initialState: headers)
+        storage = OSAllocatedUnfairLock(initialState: headers.sanitizedForStorage())
     }
 
     func snapshot() -> [CustomHeader] {
@@ -109,6 +109,6 @@ final class CustomHeaderStore: Sendable {
     }
 
     func replace(with headers: [CustomHeader]) {
-        storage.withLock { $0 = headers }
+        storage.withLock { $0 = headers.sanitizedForStorage() }
     }
 }

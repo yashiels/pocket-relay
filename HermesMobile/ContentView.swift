@@ -15,6 +15,9 @@ struct ContentView: View {
         content
             .moveToHermesNotices(authManager)
             .onOpenURL(perform: handleOpenURL)
+            .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                if let url = activity.webpageURL { handleOpenURL(url) }
+            }
             .sheet(item: $connectLink) { presentation in
                 ConnectLinkSheet(presentation: presentation, authManager: authManager)
                     .id(presentation.id)

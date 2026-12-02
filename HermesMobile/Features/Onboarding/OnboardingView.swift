@@ -42,8 +42,6 @@ struct OnboardingView: View {
                     )
                     .tag(OnboardingFlowPolicy.agentPromptPageIndex)
 
-                    OnboardingTailscalePage()
-                        .tag(OnboardingFlowPolicy.agentPromptPageIndex + 1)
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
 

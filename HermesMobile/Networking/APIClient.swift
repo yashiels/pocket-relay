@@ -4,6 +4,7 @@ actor APIClient {
     let baseURL: URL
     let session: URLSession
     let publicMediaSession: URLSession
+    private let relayKeys: RelayDeviceKeyProvider
     private let decoder: JSONDecoder
     private let encoder: JSONEncoder
     private let customHeaderProvider: @Sendable () -> [CustomHeader]
@@ -12,9 +13,11 @@ actor APIClient {
         baseURL: URL,
         session: URLSession? = nil,
         publicMediaSession: URLSession? = nil,
+        relayKeys: RelayDeviceKeyProvider = .shared,
         customHeaderProvider: @escaping @Sendable () -> [CustomHeader] = { CustomHeaderStore.shared.snapshot() }
     ) {
         self.baseURL = baseURL
+        self.relayKeys = relayKeys
         self.customHeaderProvider = customHeaderProvider
 
         self.session = session ?? Self.sharedSession
@@ -189,6 +192,7 @@ actor APIClient {
     private func applyCustomHeaders(to request: inout URLRequest) -> CrossOriginHeaderStripper {
         let headers = customHeaderProvider()
         headers.apply(to: &request)
+        relayKeys.apply(to: &request)
         return CrossOriginHeaderStripper(baseURL: baseURL, sentHeaders: headers)
     }
 
@@ -248,6 +252,7 @@ actor APIClient {
         let redirectGuard = Self.isSameOrigin(url, as: baseURL)
             ? applyCustomHeaders(to: &request)
             : CrossOriginHeaderStripper(baseURL: baseURL, sentHeaders: [])
+        relayKeys.apply(to: &request)
         request.setValue("*/*", forHTTPHeaderField: "Accept")
 
         let data: Data
@@ -346,13 +351,20 @@ final class CrossOriginHeaderStripper: NSObject, URLSessionTaskDelegate, @unchec
         newRequest request: URLRequest,
         completionHandler: @escaping (URLRequest?) -> Void
     ) {
+        guard !(task is URLSessionWebSocketTask), task.originalRequest?.url?.scheme != "wss",
+              task.originalRequest?.url?.scheme != "ws" else {
+            completionHandler(nil)
+            return
+        }
         guard let destination = request.url,
-              !APIClient.isSameOrigin(destination, as: baseURL) else {
+              !APIClient.isSameOrigin(destination, as: task.originalRequest?.url ?? baseURL) else {
             completionHandler(request)
             return
         }
 
-        guard ["GET", "HEAD"].contains(request.httpMethod?.uppercased() ?? "GET") else {
+        guard task.originalRequest?.value(forHTTPHeaderField: RelayDeviceKeyProvider.headerName) == nil,
+              request.value(forHTTPHeaderField: RelayDeviceKeyProvider.headerName) == nil,
+              ["GET", "HEAD"].contains(request.httpMethod?.uppercased() ?? "GET") else {
             completionHandler(nil)
             return
         }

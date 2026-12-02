@@ -7,6 +7,39 @@ import UniformTypeIdentifiers
 @testable import HermesMobile
 
 final class APIClientAuthAndErrorTests: APIClientTestCase {
+    func testSignedAppAllowsLoopbackHTTPAndBlocksPublicHTTP() async throws {
+        guard let rawPort = ProcessInfo.processInfo.environment["RELAY_ATS_PORT"],
+              let port = Int(rawPort), (1...65535).contains(port) else {
+            throw XCTSkip("Set RELAY_ATS_PORT to run against the local HTTP fixture.")
+        }
+        print("ATS app process: \(Bundle.main.bundleIdentifier ?? "unknown")")
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.timeoutIntervalForRequest = 10
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        for host in ["127.0.0.1", "localhost"] {
+            let url = try XCTUnwrap(URL(string: "http://\(host):\(port)/"))
+            do {
+                let (data, response) = try await session.data(from: url)
+                XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
+                XCTAssertEqual(String(decoding: data, as: UTF8.self), "relay-loopback-ok\n")
+                print("ATS runtime \(url.absoluteString): HTTP \((response as? HTTPURLResponse)?.statusCode ?? -1)")
+            } catch {
+                print("ATS runtime \(url.absoluteString): \(error as NSError)")
+                throw error
+            }
+        }
+        do {
+            _ = try await session.data(from: URL(string: "http://example.com/")!)
+            XCTFail("Public HTTP must be blocked by ATS")
+        } catch {
+            let error = error as NSError
+            XCTAssertEqual(error.domain, NSURLErrorDomain)
+            XCTAssertEqual(error.code, NSURLErrorAppTransportSecurityRequiresSecureConnection)
+            print("ATS runtime http://example.com/: \(error.domain) \(error.code)")
+        }
+    }
+
     func testOnboardingPasswordValidationOnlyRequiresKnownAuthEnabledPassword() {
         XCTAssertEqual(
             OnboardingViewModel.passwordValidationMessage(
@@ -46,7 +79,7 @@ final class APIClientAuthAndErrorTests: APIClientTestCase {
 
         await manager.configure(serverURLString: "100.96.12.34:9119", password: "")
 
-        let expectedURL = try XCTUnwrap(URL(string: "http://100.96.12.34:9119"))
+        let expectedURL = try XCTUnwrap(URL(string: "https://100.96.12.34:9119"))
         XCTAssertEqual(requestedURLs, [expectedURL])
         XCTAssertEqual(client.loginPasswords, [])
         XCTAssertEqual(keychain.savedValues[.serverURL], expectedURL.absoluteString)

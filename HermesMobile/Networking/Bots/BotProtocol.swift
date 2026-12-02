@@ -442,7 +442,8 @@ struct BotHostStatusProbe {
         let session = URLSession(configuration: configuration)
         defer { session.finishTasksAndInvalidate() }
         do {
-            let request = headers.applied(to: try HermesREST.status.request(base: address), origin: address)
+            var request = headers.applied(to: try HermesREST.status.request(base: address), origin: address)
+            RelayDeviceKeyProvider.shared.apply(to: &request)
             let (data, response) = try await session.data(for: request, delegate: headers.redirectGuard(for: address))
             guard let response = response as? HTTPURLResponse else { return .failure(.notHermes) }
             if response.url?.host != request.url?.host || [401, 403].contains(response.statusCode) { return .failure(.blocked) }

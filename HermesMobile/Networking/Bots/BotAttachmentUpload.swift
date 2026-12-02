@@ -64,6 +64,8 @@ enum BotAttachmentUpload {
     }
 
     static func send(_ request: URLRequest, on session: URLSession) async throws -> BotUploadedImage {
+        var request = request
+        RelayDeviceKeyProvider.shared.apply(to: &request)
         let (bytes, response) = try await session.bytes(for: request, delegate: BotArtifactRedirectGuard())
         defer { bytes.task.cancel() }
         guard let response = response as? HTTPURLResponse else { throw BotFailure.transport }

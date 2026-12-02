@@ -170,7 +170,9 @@ struct AppLockView: View {
         VStack(spacing: 0) {
             title("Hermex can’t lock")
 
-            Text("This iPhone no longer has a passcode, so the lock is off. Set a passcode, then turn the lock back on in Settings.")
+            Text(lock.isRequired
+                ? String(localized: "Set a device passcode to unlock your Pocket Relay hosts, then return to the app.")
+                : String(localized: "This iPhone no longer has a passcode, so the lock is off. Set a passcode, then turn the lock back on in Settings."))
                 .font(AppFont.subheadline())
                 .foregroundStyle(.appSecondary)
                 .multilineTextAlignment(.center)
@@ -178,8 +180,10 @@ struct AppLockView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
 
-            AppLockButton(title: String(localized: "Continue"), systemImage: nil) {
-                lock.continueWithoutPasscode()
+            if !lock.isRequired {
+                AppLockButton(title: String(localized: "Continue"), systemImage: nil) {
+                    lock.continueWithoutPasscode()
+                }
             }
         }
     }

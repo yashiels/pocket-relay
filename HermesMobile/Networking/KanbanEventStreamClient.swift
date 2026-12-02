@@ -78,6 +78,7 @@ protocol KanbanEventStreamingClient: AnyObject {
 @MainActor
 final class KanbanEventStreamClient: KanbanEventStreamingClient {
     private let server: URL
+    private let relayKeys: RelayDeviceKeyProvider
     private let baseConfiguration: URLSessionConfiguration
     private let customHeaderProvider: @MainActor () -> [CustomHeader]
     private var eventSource: EventSource?
@@ -85,9 +86,11 @@ final class KanbanEventStreamClient: KanbanEventStreamingClient {
     init(
         server: URL,
         urlSessionConfiguration: URLSessionConfiguration = .default,
+        relayKeys: RelayDeviceKeyProvider = .shared,
         customHeaderProvider: @escaping @MainActor () -> [CustomHeader] = { CustomHeaderStore.shared.snapshot() }
     ) {
         self.server = server
+        self.relayKeys = relayKeys
         baseConfiguration = urlSessionConfiguration
         self.customHeaderProvider = customHeaderProvider
     }
@@ -109,6 +112,14 @@ final class KanbanEventStreamClient: KanbanEventStreamingClient {
             "Cache-Control": "no-cache, no-transform",
             "Accept-Encoding": "identity"
         ])
+
+        let relayKeys = self.relayKeys
+        config.headerTransform = { headers in
+            var request = URLRequest(url: url)
+            request.allHTTPHeaderFields = headers
+            relayKeys.apply(to: &request)
+            return request.allHTTPHeaderFields ?? [:]
+        }
 
         let configuration = baseConfiguration.copy() as? URLSessionConfiguration ?? .default
         configuration.httpCookieStorage = .shared

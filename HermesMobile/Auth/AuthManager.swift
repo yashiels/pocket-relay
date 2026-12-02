@@ -109,6 +109,7 @@ final class AuthManager {
 
     func refreshServers() {
         servers = serverRegistry.servers
+        AppLock.shared.requireRelayLock(servers: servers)
         dropStaleMoveSheets()
     }
 
@@ -412,6 +413,21 @@ final class AuthManager {
         BotWidgetPublisher.shared.remove(server: active)
     }
 
+    func addRelayServer(_ server: URL, pairing: RelayPairing) throws {
+        guard !servers.contains(where: { $0.id == server.absoluteString && $0.kind != .hermes }) else {
+            throw APIError.invalidServerURL
+        }
+        try keychain.save(pairing.deviceKey, forKey: .relayDeviceKey, scope: server.absoluteString)
+        try keychain.save(server.absoluteString, forKey: .serverURL)
+        handBackScreens(leavingFor: server)
+        let account = serverRegistry.activate(url: server, kind: .hermes)
+        refreshServers()
+        updateServerIdentity(account, displayName: pairing.hostName, initials: account.initials,
+                             headerLogoColorHex: account.headerLogoColorHex)
+        headerStore.replace(with: [])
+        state = .loggedOut(server: server)
+    }
+
     func removeServer(_ account: ServerAccount) async {
         guard let serverURL = URL(string: account.urlString) else { return }
         removingServerIDs.insert(account.id)
@@ -489,6 +505,7 @@ final class AuthManager {
     }
 
     private func clearLocalArtifacts(for server: URL) {
+        try? keychain.delete(.relayDeviceKey, scope: server.absoluteString)
         try? keychain.delete(.customHeaders, scope: server.absoluteString)
         removeBotConnection(for: server)
         if kind(of: server) == .webui { clearSessionCookies(for: server) }
@@ -675,16 +692,7 @@ final class AuthManager {
     }
 
     private nonisolated static func shouldDefaultToPlainHTTP(host: String) -> Bool {
-        if host == "localhost" || host == "127.0.0.1" {
-            return true
-        }
-
-        let octets = host.split(separator: ".").compactMap { Int($0) }
-        guard octets.count == 4, octets.allSatisfy({ (0...255).contains($0) }) else {
-            return false
-        }
-
-        return octets[0] == 100 && (64...127).contains(octets[1])
+        BotConnection.defaultsToHTTP(host)
     }
 }
 
