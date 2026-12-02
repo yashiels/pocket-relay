@@ -115,6 +115,11 @@ import UserNotifications
         pairing = self.registrar?.pairing(for: server)
     }
 
+    var setupUnavailableMessage: String? {
+        guard RelayDeviceKeyProvider.isRelayServer(server) else { return nil }
+        return String(localized: "Notifications for this Mac are set up over its local or Tailscale connection, not through Pocket Relay.")
+    }
+
     var isWorking: Bool {
         switch phase {
         case .checkingPermission, .enabling, .disabling, .savingPreferences, .refreshing, .sendingTest,
@@ -159,6 +164,7 @@ import UserNotifications
     }
 
     func reload() async {
+        guard setupUnavailableMessage == nil else { return }
         guard !isWorking else { return }
         phase = .refreshing
         await registrar?.finishPendingRegistrations()
@@ -239,6 +245,7 @@ import UserNotifications
     func pairOnly() async { await setUp(mayInstall: false) }
 
     private func setUp(mayInstall: Bool, offersSetup: Bool = false) async {
+        guard setupUnavailableMessage == nil else { return }
         guard !isWorking else { return }
         needsSetupConfirmation = false
         setupRanLast = true
@@ -339,6 +346,7 @@ import UserNotifications
     }
 
     func checkPlugin() async {
+        guard setupUnavailableMessage == nil else { return }
         guard pairing != nil, let connection, !isUpdatingPlugin else { return }
         let generation = pluginCheckGeneration
         let revision = offers.beginRead(for: server)
@@ -349,6 +357,7 @@ import UserNotifications
     }
 
     func checkPluginAgain() async {
+        guard setupUnavailableMessage == nil else { return }
         guard !isWorking, let connection else { return }
         if pluginUpdate == .setupNeedsRestart { return await setUp(mayInstall: false) }
         pluginCheckGeneration &+= 1
@@ -367,6 +376,7 @@ import UserNotifications
     }
 
     func updatePlugin() async {
+        guard setupUnavailableMessage == nil else { return }
         guard !isWorking else { return }
         pluginCheckGeneration &+= 1
         setupRanLast = false

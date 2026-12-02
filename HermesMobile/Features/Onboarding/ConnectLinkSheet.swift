@@ -72,7 +72,10 @@ struct OnboardingNotificationsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if provisioner.isWorking {
+            if let message = provisioner.setupUnavailableMessage {
+                Text(message).foregroundStyle(.secondary)
+                Button("Done", action: finish)
+            } else if provisioner.isWorking {
                 ProgressView("Turning on notifications…")
             } else if !provisioner.signInPairingSucceeded {
                 Text("Notifications not set up").font(.headline)

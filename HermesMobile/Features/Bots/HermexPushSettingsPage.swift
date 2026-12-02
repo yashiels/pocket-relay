@@ -24,7 +24,11 @@ import SwiftUI
     var body: some View {
         AppList {
             Section {
-                pushSettings
+                if let message = provisioner.setupUnavailableMessage {
+                    Text(message).foregroundStyle(.appSecondary)
+                } else {
+                    pushSettings
+                }
             } header: {
                 Text("Push · Current server")
             }

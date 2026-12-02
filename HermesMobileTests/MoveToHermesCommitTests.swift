@@ -241,6 +241,18 @@ final class MoveToHermesCommitTests: XCTestCase {
         XCTAssertEqual(harness.relay.calls, 0)
     }
 
+    func testRelayDestinationNeverReadsOrCopiesPushPairing() async throws {
+        let harness = PairingHarness()
+        harness.store.pairings[source] = pairing(install: "a")
+        let relay = URL(string: "https://mac.pocketrelay.dev")!
+
+        let outcome = await harness.carry(source, relay, reads: pairing(install: "a"))
+
+        XCTAssertEqual(outcome, .unchecked)
+        XCTAssertEqual(harness.reads, 0)
+        XCTAssertNil(harness.store.pairings[relay])
+    }
+
     func testAnUnreadableHostOrARemovedDestinationCopiesNothing() async throws {
         let harness = PairingHarness()
         harness.store.pairings[source] = pairing(install: "a")
