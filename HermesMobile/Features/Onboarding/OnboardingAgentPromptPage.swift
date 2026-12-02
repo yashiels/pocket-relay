@@ -3,26 +3,20 @@ import SwiftUI
 struct OnboardingAgentPromptPage: View {
     let pasteLink: () -> Void
     let signInManually: () -> Void
-    @State private var isCopied = false
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(spacing: 16) {
                 VStack(spacing: 10) {
-                    Text("Connect with your agent")
+                    Text("Pair your host")
                         .font(AppFont.title2(weight: .bold))
                         .foregroundStyle(.white)
-                    Text("Copy this prompt to your running Hermes agent. It will reply with a Pocket Relay connect link.")
+                    Text("Open the pairing page on your Hermes host. Scan its QR code with the system camera, or paste its pair link here.")
                         .font(AppFont.subheadline())
                         .foregroundStyle(.white.opacity(0.7))
                 }
                 .multilineTextAlignment(.center)
-                OnboardingAgentPromptCard(
-                    prompt: OnboardingFlowPolicy.setupPrompt,
-                    isCopied: isCopied,
-                    onCopy: { isCopied = true }
-                )
-                Button("Paste connect link", action: pasteLink)
+                Button("Paste pair link", action: pasteLink)
                     .buttonStyle(OnboardingPrimaryButtonStyle())
                 Text("Or tap the link on this device, or scan its QR with the camera.")
                     .font(AppFont.footnote())

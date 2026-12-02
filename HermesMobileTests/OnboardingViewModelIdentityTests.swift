@@ -516,7 +516,7 @@ final class OnboardingViewModelIdentityTests: XCTestCase {
             let (gatekeeper, manager) = makeOpenWebui()
             let form = makeHermesForm { $0.url?.path == "/api/status" ? reply : nil }
             form.serverURLString = "192.168.1.5:8787"
-            XCTAssertEqual(form.addressPreview?.absoluteString, "http://192.168.1.5:8787", "Before anything answers")
+            XCTAssertEqual(form.addressPreview?.absoluteString, "https://192.168.1.5:8787", "Before anything answers")
 
             await form.connect(authManager: manager)
 

@@ -18,6 +18,7 @@ struct KeychainStore: KeychainStoring {
         case servers = "servers"
         case botConnection = "bot_connection"
         case pushPairing = "push_pairing"
+        case relayDeviceKey = "relay_device_key"
         case screenHolds = "screen_holds"
     }
 
@@ -58,5 +59,37 @@ struct KeychainStore: KeychainStoring {
 
     static func scopedKey(_ key: Key, scope: String) -> String {
         "\(key.rawValue)::\(scope)"
+    }
+}
+
+final class RelayDeviceKeyProvider: @unchecked Sendable {
+    static let shared = RelayDeviceKeyProvider()
+    static let headerName = "X-Relay-Device"
+    private let keychain: any KeychainStoring
+    private let registry: ServerRegistry
+
+    init(keychain: any KeychainStoring = KeychainStore(), registry: ServerRegistry = .shared) {
+        self.keychain = keychain
+        self.registry = registry
+    }
+
+    static func isRelayServer(_ server: URL) -> Bool {
+        server.host?.hasSuffix(".pocketrelay.dev") == true
+    }
+
+    func key(for url: URL) -> String? {
+        guard url.scheme == "https", Self.isRelayServer(url),
+              let server = registry.servers.compactMap({ URL(string: $0.urlString) }).first(where: {
+                  $0.scheme == "https" && APIClient.isSameOrigin(url, as: $0)
+              }) else { return nil }
+        return try? keychain.load(.relayDeviceKey, scope: server.absoluteString)
+    }
+
+    func apply(to request: inout URLRequest) {
+        guard let url = request.url else { return }
+        var parts = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        if parts?.scheme == "wss" { parts?.scheme = "https" }
+        let value = parts?.url.flatMap { key(for: $0) }
+        request.setValue(value, forHTTPHeaderField: Self.headerName)
     }
 }

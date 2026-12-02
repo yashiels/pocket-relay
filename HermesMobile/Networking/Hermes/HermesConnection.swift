@@ -57,8 +57,8 @@ import OSLog
         provisioning.timeoutIntervalForRequest = 120
         provisioning.timeoutIntervalForResource = 180
         provisioning.httpCookieStorage = standard.httpCookieStorage
-        session = URLSession(configuration: standard)
-        provisioningSession = URLSession(configuration: provisioning)
+        session = URLSession(configuration: standard, delegate: redirectGuard, delegateQueue: nil)
+        provisioningSession = URLSession(configuration: provisioning, delegate: redirectGuard, delegateQueue: nil)
     }
 
     var gateway: HermesGateway {
@@ -493,7 +493,9 @@ import OSLog
     }
 
     private func prepared(_ request: URLRequest) -> URLRequest {
-        headers.applied(to: request, origin: connection.address)
+        var request = headers.applied(to: request, origin: connection.address)
+        RelayDeviceKeyProvider.shared.apply(to: &request)
+        return request
     }
 
     private func bearing(_ request: URLRequest) -> URLRequest {
@@ -643,7 +645,7 @@ struct HermesHeaders: Sendable {
     private static let reserved: Set<String> = [
         "host", "connection", "upgrade", "content-length", "transfer-encoding", "te", "trailer",
         "keep-alive", "proxy-connection", "proxy-authorization", "cookie",
-        "origin", "x-forwarded-prefix", "x-hermes-session-token"
+        "origin", "x-forwarded-prefix", "x-hermes-session-token", "x-relay-device"
     ]
     static let sessionTokenName = "X-Hermes-Session-Token"
 

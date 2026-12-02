@@ -1118,7 +1118,7 @@ final class AuthManagerStateTests: XCTestCase {
         defer { HermesHostFixture.reset() }
         let rows: [(saved: String, typed: String, edited: String)] = [
             ("https://hermes.example", "hermes.example", "other.example"),
-            ("http://hermes.local:9119", "hermes.local:9119", "https://hermes.local:9119")
+            ("http://127.0.0.2:9119", "127.0.0.2:9119", "https://127.0.0.2:9119")
         ]
         for row in rows {
             HermesHostFixture.reset()

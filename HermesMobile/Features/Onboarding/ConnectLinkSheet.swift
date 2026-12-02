@@ -3,52 +3,42 @@ import SwiftUI
 
 @MainActor @Observable final class ConnectLinkPresentation: Identifiable {
     let id = UUID()
-    var link: ConnectLink?
-    let name: String
-    let host: String
+    let link: ConnectLink?
 
-    init(link: ConnectLink?) {
-        self.link = link
-        name = link?.name ?? ""
-        host = link?.dashboardURL.host ?? ""
-    }
+    init(link: ConnectLink?) { self.link = link }
 }
 
 struct ConnectLinkSheet: View {
     let presentation: ConnectLinkPresentation
     let authManager: AuthManager
     @Environment(\.dismiss) private var dismiss
-    @State private var onboarding = OnboardingViewModel(entry: .addServer)
-    @State private var server: URL?
-    @State private var provisioner: HermexPushProvisioner?
+    @State private var pairing: RelayPairing?
     @State private var isWorking = false
     @State private var errorMessage: String?
-    @State private var operation: Task<Void, Never>?
 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                if presentation.link != nil || server != nil {
-                    Text("Add \(presentation.name)?").font(.headline)
-                    Text(presentation.host).foregroundStyle(.secondary)
-                    if isWorking && provisioner == nil {
-                        ProgressView(server == nil ? String(localized: "Signing in…") : String(localized: "Turning on notifications…"))
-                    }
-                    if let errorMessage {
-                        Text(errorMessage).foregroundStyle(.secondary)
-                    }
-                    if let provisioner, server != nil {
-                        OnboardingNotificationsView(provisioner: provisioner, finish: { dismiss() })
-                    } else {
-                        Button(errorMessage == nil ? String(localized: "Connect") : String(localized: "Retry")) {
-                            operation = Task { await connect() }
+                if let link = presentation.link {
+                    if let pairing {
+                        Text("Add \(pairing.hostName)?").font(.headline)
+                        Text(link.server.host ?? "").foregroundStyle(.secondary)
+                        Button("Connect") {
+                            do {
+                                try authManager.addRelayServer(link.server, pairing: pairing)
+                                dismiss()
+                            } catch {
+                                errorMessage = String(localized: "Could not save sign-in details on this iPhone.")
+                            }
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(isWorking)
+                    } else if isWorking {
+                        ProgressView("Pairing…")
                     }
+                    if let errorMessage { Text(errorMessage).foregroundStyle(.secondary) }
                 } else {
-                    Text("Invalid Connect link").font(.headline)
-                    Text("Open a new Connect link from your server’s dashboard.")
+                    Text("Invalid pair link").font(.headline)
+                    Text("Open a new pair link from your server’s dashboard.")
                 }
             }
             .padding(24)
@@ -57,67 +47,19 @@ struct ConnectLinkSheet: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
         }
-        .presentationDetents([.medium, .large])
-        .interactiveDismissDisabled(isWorking)
-        .onDisappear { operation?.cancel() }
-    }
-
-    @MainActor private func connect() async {
-        isWorking = true
-        errorMessage = nil
-        defer { isWorking = false; operation = nil }
-        if server == nil {
-            guard await saveServer() else { return }
-        }
-        if let provisioner {
-            await provisioner.pairAfterSignIn()
-            guard !Task.isCancelled else { return }
-            guard provisioner.signInPairingSucceeded else { return }
-        }
-        guard !Task.isCancelled else { return }
-        dismiss()
-    }
-
-    @MainActor private func saveServer() async -> Bool {
-        guard let link = presentation.link else { return false }
-        guard let dashboard = await onboarding.connectDashboard(link, authManager: authManager) else {
-            guard !Task.isCancelled else { return false }
-            errorMessage = onboarding.errorMessage
-            return false
-        }
-        guard !Task.isCancelled else { return false }
-        let store = BotConnectionStore(keychain: authManager.keychain)
-        do {
-            guard let connection = try store.load(server: dashboard) else { throw HermexPushFailure.noConnection }
-            if let webui = link.webui, let url = link.webuiURL {
-                if authManager.servers.contains(where: { $0.id == url.absoluteString }) {
-                    await authManager.configure(serverURLString: webui.url, password: webui.password)
-                } else {
-                    _ = await authManager.addServer(serverURLString: webui.url, password: webui.password)
-                }
-                guard !Task.isCancelled else { return false }
-                guard authManager.lastErrorMessage == nil, authManager.state == .loggedIn(server: url) else {
-                    errorMessage = authManager.lastErrorMessage ?? String(localized: "Couldn’t connect to the Web UI.")
-                    return false
-                }
-                try store.save(connection, server: url)
-                if let account = authManager.servers.first(where: { $0.id == url.absoluteString }) {
-                    authManager.updateServerIdentity(account, displayName: link.name, initials: account.initials,
-                                                     headerLogoColorHex: account.headerLogoColorHex)
-                }
-                server = url
-            } else {
-                server = dashboard
+        .presentationDetents([.medium])
+        .task {
+            guard let link = presentation.link, pairing == nil else { return }
+            isWorking = true
+            defer { isWorking = false }
+            do {
+                let result = try await link.redeem(label: UIDevice.current.name)
+                guard !Task.isCancelled else { return }
+                pairing = result
+            } catch {
+                guard !Task.isCancelled else { return }
+                errorMessage = String(localized: "Couldn’t pair. The host may be offline or the code may have expired. Open a new pair link and try again.")
             }
-            presentation.link = nil
-            if let server {
-                provisioner = HermexPushProvisioner(server: server, connection: connection)
-            }
-            authManager.moveOffer = nil
-            return true
-        } catch {
-            errorMessage = String(localized: "Could not save sign-in details on this iPhone.")
-            return false
         }
     }
 }

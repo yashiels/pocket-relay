@@ -1,14 +1,23 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Pair your host" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Host koppeln"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Vincula tu host"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Associer votre hôte"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Abbina il tuo host"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Sparuj swój host"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Emparelhe seu host"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Koppel je host"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Sunucunuzu eşleştirin"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Подключите хост"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "ホストをペアリング"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "配对主机"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "호스트 페어링"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "إقران مضيفك"}}, "he": {"stringUnit": {"state": "needs_review", "value": "שיוך המארח שלך"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے ہوسٹ کو جوڑیں"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "配對主機"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "配對主機"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "میزبان خود را جفت کنید"}}}},
+    "Open the pairing page on your Hermes host. Scan its QR code with the system camera, or paste its pair link here." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Öffne die Kopplungsseite auf deinem Hermes-Host. Scanne den QR-Code mit der Systemkamera oder füge den Kopplungslink hier ein."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Abre la página de vinculación en tu host Hermes. Escanea su código QR con la cámara del sistema o pega aquí su enlace de vinculación."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ouvrez la page d’association sur votre hôte Hermes. Scannez son code QR avec l’appareil photo du système ou collez son lien d’association ici."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Apri la pagina di abbinamento sul tuo host Hermes. Scansiona il codice QR con la fotocamera di sistema o incolla qui il link di abbinamento."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Otwórz stronę parowania na hoście Hermes. Zeskanuj kod QR aparatem systemowym lub wklej tutaj link parowania."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Abra a página de emparelhamento no seu host Hermes. Leia o código QR com a câmera do sistema ou cole o link de emparelhamento aqui."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Open de koppelpagina op je Hermes-host. Scan de QR-code met de systeemcamera of plak de koppellink hier."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Hermes sunucunuzdaki eşleştirme sayfasını açın. QR kodunu sistem kamerasıyla tarayın veya eşleştirme bağlantısını buraya yapıştırın."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Откройте страницу сопряжения на хосте Hermes. Отсканируйте QR-код системной камерой или вставьте ссылку сопряжения сюда."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "Hermesホストのペアリングページを開いてください。システムのカメラでQRコードを読み取るか、ペアリングリンクをここに貼り付けてください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "打开 Hermes 主机上的配对页面。使用系统相机扫描二维码，或将配对链接粘贴到此处。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "Hermes 호스트에서 페어링 페이지를 여세요. 시스템 카메라로 QR 코드를 스캔하거나 페어링 링크를 여기에 붙여넣으세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "افتح صفحة الإقران على مضيف Hermes. امسح رمز QR بكاميرا النظام أو الصق رابط الإقران هنا."}}, "he": {"stringUnit": {"state": "needs_review", "value": "פתחו את דף השיוך במארח Hermes. סרקו את קוד ה-QR במצלמת המערכת או הדביקו כאן את קישור השיוך."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے Hermes ہوسٹ پر جوڑنے کا صفحہ کھولیں۔ سسٹم کیمرے سے QR کوڈ اسکین کریں یا جوڑنے کا لنک یہاں چسپاں کریں۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "開啟 Hermes 主機上的配對頁面。使用系統相機掃描 QR 碼，或將配對連結貼到這裡。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "開啟 Hermes 主機上的配對頁面。使用系統相機掃描 QR 碼，或將配對連結貼到這裡。"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "صفحهٔ جفت‌سازی را در میزبان Hermes باز کنید. کد QR را با دوربین سیستم اسکن کنید یا پیوند جفت‌سازی را اینجا بچسبانید."}}}},
+    "Paste pair link" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Kopplungslink einfügen"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Pegar enlace de vinculación"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Coller le lien d’association"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Incolla link di abbinamento"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Wklej link parowania"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Colar link de emparelhamento"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Koppellink plakken"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Eşleştirme bağlantısını yapıştır"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Вставить ссылку сопряжения"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "ペアリングリンクを貼り付け"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "粘贴配对链接"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "페어링 링크 붙여넣기"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "لصق رابط الإقران"}}, "he": {"stringUnit": {"state": "needs_review", "value": "הדבקת קישור שיוך"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "جوڑنے کا لنک چسپاں کریں"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "貼上配對連結"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "貼上配對連結"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "چسباندن پیوند جفت‌سازی"}}}},
+    "Pairing…" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Koppeln…"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Vinculando…"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Association…"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Abbinamento…"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Parowanie…"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Emparelhando…"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Koppelen…"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Eşleştiriliyor…"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Сопряжение…"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "ペアリング中…"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "正在配对…"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "페어링 중…"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "جارٍ الإقران…"}}, "he": {"stringUnit": {"state": "needs_review", "value": "מתבצע שיוך…"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "جوڑا جا رہا ہے…"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "正在配對…"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "正在配對…"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "در حال جفت‌سازی…"}}}},
+    "Invalid pair link" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Ungültiger Kopplungslink"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Enlace de vinculación no válido"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Lien d’association invalide"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Link di abbinamento non valido"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nieprawidłowy link parowania"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Link de emparelhamento inválido"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Ongeldige koppellink"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Geçersiz eşleştirme bağlantısı"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Недействительная ссылка сопряжения"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "無効なペアリングリンク"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "配对链接无效"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "잘못된 페어링 링크"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "رابط إقران غير صالح"}}, "he": {"stringUnit": {"state": "needs_review", "value": "קישור שיוך לא תקין"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "جوڑنے کا لنک درست نہیں"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "配對連結無效"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "配對連結無效"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "پیوند جفت‌سازی نامعتبر است"}}}},
+    "Open a new pair link from your server’s dashboard." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Öffne einen neuen Kopplungslink im Dashboard deines Servers."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Abre un nuevo enlace de vinculación desde el panel de tu servidor."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ouvrez un nouveau lien d’association depuis le tableau de bord de votre serveur."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Apri un nuovo link di abbinamento dalla dashboard del server."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Otwórz nowy link parowania z panelu serwera."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Abra um novo link de emparelhamento no painel do servidor."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Open een nieuwe koppellink vanuit het dashboard van je server."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Sunucu panonuzdan yeni bir eşleştirme bağlantısı açın."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Откройте новую ссылку сопряжения на панели сервера."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "サーバーのダッシュボードから新しいペアリングリンクを開いてください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "请从服务器控制面板打开新的配对链接。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "서버 대시보드에서 새 페어링 링크를 여세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "افتح رابط إقران جديدًا من لوحة تحكم خادمك."}}, "he": {"stringUnit": {"state": "needs_review", "value": "פתחו קישור שיוך חדש מלוח הבקרה של השרת."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے سرور کے ڈیش بورڈ سے جوڑنے کا نیا لنک کھولیں۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "請從伺服器控制面板開啟新的配對連結。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "請從伺服器控制面板開啟新的配對連結。"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "یک پیوند جفت‌سازی جدید از داشبورد سرور خود باز کنید."}}}},
+    "Couldn’t pair. The host may be offline or the code may have expired. Open a new pair link and try again." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Kopplung fehlgeschlagen. Der Host ist möglicherweise offline oder der Code ist abgelaufen. Öffne einen neuen Kopplungslink und versuche es erneut."}}, "es": {"stringUnit": {"state": "needs_review", "value": "No se pudo vincular. El host puede estar desconectado o el código puede haber caducado. Abre un nuevo enlace de vinculación e inténtalo de nuevo."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Échec de l’association. L’hôte est peut-être hors ligne ou le code a expiré. Ouvrez un nouveau lien d’association et réessayez."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Abbinamento non riuscito. L’host potrebbe essere offline o il codice potrebbe essere scaduto. Apri un nuovo link di abbinamento e riprova."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nie udało się sparować. Host może być offline lub kod wygasł. Otwórz nowy link parowania i spróbuj ponownie."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Não foi possível emparelhar. O host pode estar offline ou o código pode ter expirado. Abra um novo link de emparelhamento e tente novamente."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Koppelen mislukt. De host is mogelijk offline of de code is verlopen. Open een nieuwe koppellink en probeer het opnieuw."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Eşleştirilemedi. Sunucu çevrimdışı olabilir veya kodun süresi dolmuş olabilir. Yeni bir eşleştirme bağlantısı açıp tekrar deneyin."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Не удалось выполнить сопряжение. Хост может быть не в сети или срок действия кода истёк. Откройте новую ссылку сопряжения и повторите попытку."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "ペアリングできませんでした。ホストがオフラインか、コードの有効期限が切れている可能性があります。新しいペアリングリンクを開いて再試行してください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "无法配对。主机可能离线或配对码已过期。请打开新的配对链接并重试。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "페어링할 수 없습니다. 호스트가 오프라인이거나 코드가 만료되었을 수 있습니다. 새 페어링 링크를 열고 다시 시도하세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تعذّر الإقران. قد يكون المضيف غير متصل أو انتهت صلاحية الرمز. افتح رابط إقران جديدًا وحاول مجددًا."}}, "he": {"stringUnit": {"state": "needs_review", "value": "השיוך נכשל. ייתכן שהמארח לא מקוון או שתוקף הקוד פג. פתחו קישור שיוך חדש ונסו שוב."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "جوڑا نہیں جا سکا۔ ہوسٹ آف لائن ہو سکتا ہے یا کوڈ کی مدت ختم ہو چکی ہے۔ جوڑنے کا نیا لنک کھول کر دوبارہ کوشش کریں۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "無法配對。主機可能離線或配對碼已過期。請開啟新的配對連結並重試。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "無法配對。主機可能離線或配對碼已過期。請開啟新的配對連結並重試。"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "جفت‌سازی انجام نشد. ممکن است میزبان آفلاین باشد یا کد منقضی شده باشد. یک پیوند جفت‌سازی جدید باز کنید و دوباره تلاش کنید."}}}},
+    "App lock is required while a Pocket Relay host is configured." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Die App-Sperre ist erforderlich, solange ein Pocket Relay-Host eingerichtet ist."}}, "es": {"stringUnit": {"state": "needs_review", "value": "El bloqueo de la app es obligatorio mientras haya un host Pocket Relay configurado."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Le verrouillage de l’app est obligatoire tant qu’un hôte Pocket Relay est configuré."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Il blocco dell’app è obbligatorio quando è configurato un host Pocket Relay."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Blokada aplikacji jest wymagana, gdy skonfigurowano host Pocket Relay."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "O bloqueio do app é obrigatório enquanto um host Pocket Relay estiver configurado."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Appvergrendeling is verplicht zolang een Pocket Relay-host is ingesteld."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bir Pocket Relay sunucusu yapılandırıldığında uygulama kilidi zorunludur."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Блокировка приложения обязательна, пока настроен хост Pocket Relay."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "Pocket Relayホストが設定されている間はアプリのロックが必要です。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "配置了 Pocket Relay 主机时，必须启用应用锁。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "Pocket Relay 호스트가 설정되어 있는 동안 앱 잠금이 필요합니다."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "قفل التطبيق مطلوب ما دام هناك مضيف Pocket Relay مُعدّ."}}, "he": {"stringUnit": {"state": "needs_review", "value": "נעילת היישום נדרשת כל עוד מוגדר מארח Pocket Relay."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "Pocket Relay ہوسٹ ترتیب دیا گیا ہو تو ایپ لاک ضروری ہے۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "設定了 Pocket Relay 主機時，必須啟用 App 鎖定。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "設定了 Pocket Relay 主機時，必須啟用 App 鎖定。"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "تا زمانی که یک میزبان Pocket Relay تنظیم شده است، قفل برنامه الزامی است."}}}},
+    "Set a device passcode to unlock your Pocket Relay hosts, then return to the app." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Lege einen Gerätecode fest, um deine Pocket Relay-Hosts zu entsperren, und kehre dann zur App zurück."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Establece un código de acceso del dispositivo para desbloquear tus hosts Pocket Relay y vuelve a la app."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Définissez un code d’accès sur l’appareil pour déverrouiller vos hôtes Pocket Relay, puis revenez à l’app."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Imposta un codice di accesso sul dispositivo per sbloccare i tuoi host Pocket Relay, poi torna all’app."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Ustaw kod urządzenia, aby odblokować hosty Pocket Relay, a następnie wróć do aplikacji."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Defina um código de acesso no dispositivo para desbloquear seus hosts Pocket Relay e volte ao app."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Stel een toegangscode voor het apparaat in om je Pocket Relay-hosts te ontgrendelen en keer terug naar de app."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Pocket Relay sunucularınızın kilidini açmak için bir cihaz parolası ayarlayın, ardından uygulamaya dönün."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Установите код-пароль устройства для разблокировки хостов Pocket Relay и вернитесь в приложение."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "Pocket Relayホストのロックを解除するには、デバイスのパスコードを設定してからアプリに戻ってください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "请设置设备密码以解锁 Pocket Relay 主机，然后返回应用。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "Pocket Relay 호스트 잠금을 해제하려면 기기 암호를 설정한 후 앱으로 돌아오세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "عيّن رمز دخول للجهاز لفتح مضيفي Pocket Relay، ثم عُد إلى التطبيق."}}, "he": {"stringUnit": {"state": "needs_review", "value": "הגדירו קוד גישה למכשיר כדי לפתוח את מארחי Pocket Relay וחזרו ליישום."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے Pocket Relay ہوسٹس کو کھولنے کے لیے ڈیوائس کا پاس کوڈ مقرر کریں، پھر ایپ پر واپس آئیں۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "請設定裝置密碼以解鎖 Pocket Relay 主機，然後返回 App。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "請設定裝置密碼以解鎖 Pocket Relay 主機，然後返回 App。"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "برای باز کردن میزبان‌های Pocket Relay یک رمز عبور دستگاه تنظیم کنید، سپس به برنامه بازگردید."}}}},
     "Couldn’t load this server’s dashboard sign-in to set up notifications." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Die Dashboard-Anmeldedaten dieses Servers konnten nicht geladen werden, um Mitteilungen einzurichten."}}, "es": {"stringUnit": {"state": "needs_review", "value": "No se pudo cargar el inicio de sesión del panel de este servidor para configurar las notificaciones."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Impossible de charger les identifiants du tableau de bord de ce serveur pour configurer les notifications."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Impossibile caricare le credenziali della dashboard di questo server per configurare le notifiche."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nie udało się wczytać danych logowania do panelu tego serwera, aby skonfigurować powiadomienia."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Não foi possível carregar as credenciais do painel deste servidor para configurar as notificações."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "De dashboardaanmelding van deze server kon niet worden geladen om meldingen in te stellen."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimleri ayarlamak için bu sunucunun pano oturum bilgileri yüklenemedi."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Не удалось загрузить данные входа в панель этого сервера для настройки уведомлений."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "通知を設定するための、このサーバーのダッシュボードのサインイン情報を読み込めませんでした。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "无法加载此服务器的仪表板登录信息来设置通知。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "無法載入此伺服器的儀表板登入資訊以設定通知。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "無法載入此伺服器的儀表板登入資料以設定通知。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "알림을 설정하기 위해 이 서버의 대시보드 로그인 정보를 불러올 수 없습니다."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تعذّر تحميل بيانات تسجيل الدخول إلى لوحة هذا الخادم لإعداد الإشعارات."}}, "he": {"stringUnit": {"state": "needs_review", "value": "לא ניתן לטעון את פרטי הכניסה ללוח הבקרה של השרת הזה כדי להגדיר התראות."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اطلاعات سیٹ اپ کرنے کے لیے اس سرور کے ڈیش بورڈ کی سائن ان معلومات لوڈ نہیں ہو سکیں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اطلاعات ورود به داشبورد این سرور برای تنظیم اعلان‌ها بارگیری نشد."}}}},
 
     "Turning on notifications…" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Mitteilungen werden aktiviert…"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Activando notificaciones…"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Activation des notifications…"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Attivazione notifiche…"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Włączanie powiadomień…"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Ativando notificações…"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Meldingen inschakelen…"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimler açılıyor…"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Включение уведомлений…"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "通知を有効にしています…"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "正在开启通知…"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "正在開啟通知…"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "正在開啟通知…"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "알림을 켜는 중…"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "جارٍ تشغيل الإشعارات…"}}, "he": {"stringUnit": {"state": "needs_review", "value": "מפעיל התראות…"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اطلاعات فعال ہو رہی ہیں…"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "در حال روشن کردن اعلان‌ها…"}}}} ,
     "Notifications not set up" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Mitteilungen nicht eingerichtet"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Notificaciones sin configurar"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Notifications non configurées"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Notifiche non configurate"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Powiadomienia nieskonfigurowane"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Notificações não configuradas"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Meldingen niet ingesteld"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimler ayarlanmadı"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Уведомления не настроены"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "通知は未設定です"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "通知尚未设置"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "通知尚未設定"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "通知尚未設定"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "알림이 설정되지 않음"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "لم يتم إعداد الإشعارات"}}, "he": {"stringUnit": {"state": "needs_review", "value": "ההתראות לא הוגדרו"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اطلاعات سیٹ اپ نہیں ہوئیں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اعلان‌ها تنظیم نشده‌اند"}}}} ,
     "Turn on notifications" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Mitteilungen aktivieren"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Activar notificaciones"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Activer les notifications"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Attiva notifiche"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Włącz powiadomienia"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Ativar notificações"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Meldingen inschakelen"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimleri aç"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Включить уведомления"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "通知を有効にする"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "开启通知"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "開啟通知"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "開啟通知"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "알림 켜기"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تشغيل الإشعارات"}}, "he": {"stringUnit": {"state": "needs_review", "value": "הפעל התראות"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اطلاعات فعال کریں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "روشن کردن اعلان‌ها"}}}} ,
-    "Connect with your agent" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Mit deinem Agenten verbinden"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Conecta con tu agente"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Connectez-vous avec votre agent"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Connettiti con il tuo agente"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Połącz za pomocą agenta"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Conecte com seu agente"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Verbinden met je agent"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Aracınla bağlan"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Подключитесь через агента"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "エージェントで接続"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "通过你的智能体连接"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "透過你的代理程式連線"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "透過你的代理程式連線"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "에이전트로 연결"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "اتصل عبر وكيلك"}}, "he": {"stringUnit": {"state": "needs_review", "value": "התחבר באמצעות הסוכן שלך"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے ایجنٹ کے ذریعے جڑیں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "با عامل خود متصل شوید"}}}} ,
-    "Copy this prompt to your running Hermes agent. It will reply with a Pocket Relay connect link." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Kopiere diesen Prompt in deinen laufenden Hermes-Agenten. Er antwortet mit einem Pocket Relay-Verbindungslink."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Copia este mensaje en tu agente Hermes en ejecución. Responderá con un enlace de conexión de Pocket Relay."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Copiez cette invite dans votre agent Hermes en cours d’exécution. Il répondra avec un lien de connexion Pocket Relay."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Copia questo prompt nel tuo agente Hermes in esecuzione. Risponderà con un link di connessione Pocket Relay."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Skopiuj ten prompt do działającego agenta Hermes. Odpowie linkiem do połączenia z Pocket Relay."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Copie este prompt para seu agente Hermes em execução. Ele responderá com um link de conexão do Pocket Relay."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Kopieer deze prompt naar je actieve Hermes-agent. Die antwoordt met een Pocket Relay-verbindingslink."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bu istemi çalışan Hermes aracına kopyala. Pocket Relay bağlantı linkiyle yanıt verecektir."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Скопируйте этот запрос своему работающему агенту Hermes. Он ответит ссылкой для подключения Pocket Relay."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "このプロンプトを実行中のHermesエージェントにコピーしてください。Pocket Relayの接続リンクが返されます。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "将此提示复制给正在运行的 Hermes 智能体。它将回复 Pocket Relay 连接链接。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "將此提示複製給正在執行的 Hermes 代理程式。它將回覆 Pocket Relay 連線連結。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "將此提示複製給正在執行的 Hermes 代理程式。它將回覆 Pocket Relay 連線連結。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "실행 중인 Hermes 에이전트에 이 프롬프트를 복사하세요. Pocket Relay 연결 링크로 응답합니다."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "انسخ هذا الطلب إلى وكيل Hermes الذي يعمل لديك. سيرد برابط اتصال Pocket Relay."}}, "he": {"stringUnit": {"state": "needs_review", "value": "העתק את ההנחיה לסוכן Hermes הפעיל שלך. הוא ישיב עם קישור חיבור של Pocket Relay."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "یہ پرامپٹ اپنے چلتے ہوئے Hermes ایجنٹ کو کاپی کریں۔ وہ Pocket Relay کے کنکشن لنک سے جواب دے گا۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "این درخواست را در عامل Hermes در حال اجرای خود کپی کنید. با پیوند اتصال Pocket Relay پاسخ می‌دهد."}}}} ,
-    "Paste connect link" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Verbindungslink einfügen"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Pegar enlace de conexión"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Coller le lien de connexion"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Incolla link di connessione"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Wklej link połączenia"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Colar link de conexão"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Verbindingslink plakken"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bağlantı linkini yapıştır"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Вставить ссылку подключения"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "接続リンクを貼り付け"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "粘贴连接链接"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "貼上連線連結"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "貼上連線連結"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "연결 링크 붙여넣기"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "لصق رابط الاتصال"}}, "he": {"stringUnit": {"state": "needs_review", "value": "הדבק קישור חיבור"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "کنکشن لنک پیسٹ کریں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "چسباندن پیوند اتصال"}}}} ,
+    "Connect with your agent" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Mit deinem Agenten verbinden"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Conecta con tu agente"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Connectez-vous avec votre agent"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Connettiti con il tuo agente"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Połącz za pomocą agenta"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Conecte com seu agente"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Verbinden met je agent"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Aracınla bağlan"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Подключитесь через агента"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "エージェントで接続"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "通过你的智能体连接"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "透過你的代理程式連線"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "透過你的代理程式連線"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "에이전트로 연결"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "اتصل عبر وكيلك"}}, "he": {"stringUnit": {"state": "needs_review", "value": "התחבר באמצעות הסוכן שלך"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے ایجنٹ کے ذریعے جڑیں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "با عامل خود متصل شوید"}}}}
+
+ ,
     "Or tap the link on this device, or scan its QR with the camera." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Tippe auf diesem Gerät auf den Link oder scanne seinen QR-Code mit der Kamera."}}, "es": {"stringUnit": {"state": "needs_review", "value": "O toca el enlace en este dispositivo o escanea su QR con la cámara."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ou touchez le lien sur cet appareil, ou scannez son QR avec la caméra."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Oppure tocca il link su questo dispositivo o scansiona il suo QR con la fotocamera."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Lub stuknij link na tym urządzeniu albo zeskanuj jego kod QR aparatem."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Ou toque no link neste dispositivo ou escaneie o QR com a câmera."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Of tik op de link op dit apparaat, of scan de QR-code met de camera."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Veya bu cihazda linke dokun ya da kamerayla QR kodunu tara."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Или нажмите ссылку на этом устройстве либо отсканируйте её QR-код камерой."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "このデバイスでリンクをタップするか、カメラでQRコードを読み取ってください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "也可以在此设备上轻点链接，或使用相机扫描其二维码。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "也可以在此裝置上點選連結，或使用相機掃描其 QR 碼。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "也可以在此裝置上點按連結，或使用相機掃描其 QR 碼。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "또는 이 기기에서 링크를 탭하거나 카메라로 QR 코드를 스캔하세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "أو اضغط الرابط على هذا الجهاز، أو امسح رمز QR بالكاميرا."}}, "he": {"stringUnit": {"state": "needs_review", "value": "או הקש על הקישור במכשיר הזה, או סרוק את קוד ה-QR שלו במצלמה."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "یا اس ڈیوائس پر لنک دبائیں، یا کیمرے سے اس کا QR اسکین کریں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "یا روی پیوند در این دستگاه بزنید، یا کد QR آن را با دوربین اسکن کنید."}}}} ,
     "Sign in manually" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Manuell anmelden"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Iniciar sesión manualmente"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Se connecter manuellement"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Accedi manualmente"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Zaloguj się ręcznie"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Entrar manualmente"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Handmatig aanmelden"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Elle oturum aç"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Войти вручную"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "手動でサインイン"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "手动登录"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "手動登入"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "手動登入"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "수동으로 로그인"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تسجيل الدخول يدويًا"}}, "he": {"stringUnit": {"state": "needs_review", "value": "התחבר ידנית"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "دستی طور پر سائن ان کریں"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "ورود دستی"}}}} ,
     "Optional: connect the Hermes dashboard for notifications." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Optional: Verbinde das Hermes-Dashboard für Mitteilungen."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Opcional: conecta el panel de Hermes para recibir notificaciones."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Facultatif : connectez le tableau de bord Hermes pour les notifications."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Facoltativo: collega la dashboard Hermes per le notifiche."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Opcjonalnie: połącz panel Hermes, aby otrzymywać powiadomienia."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Opcional: conecte o painel do Hermes para receber notificações."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Optioneel: verbind het Hermes-dashboard voor meldingen."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "İsteğe bağlı: bildirimler için Hermes panosunu bağla."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Необязательно: подключите панель Hermes для уведомлений."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "任意：通知用にHermesダッシュボードを接続します。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "可选：连接 Hermes 仪表板以接收通知。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "選填：連接 Hermes 儀表板以接收通知。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "選填：連接 Hermes 儀表板以接收通知。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "선택 사항: 알림을 위해 Hermes 대시보드를 연결하세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "اختياري: اربط لوحة Hermes للحصول على الإشعارات."}}, "he": {"stringUnit": {"state": "needs_review", "value": "אופציונלי: חבר את לוח הבקרה של Hermes לקבלת התראות."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اختیاری: اطلاعات کے لیے Hermes ڈیش بورڈ جوڑیں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اختیاری: داشبورد Hermes را برای اعلان‌ها متصل کنید."}}}} ,
@@ -16,13 +25,13 @@
     "If this host is not set up yet, Pocket Relay installs the hermex-push plugin on it and restarts its gateway, interrupting work running there. A host that is already set up is only paired. Nothing happens until you tap this." : {"localizations": {"en": {"stringUnit": {"state": "needs_review", "value": "If this host is not set up yet, Pocket Relay installs the Pocket Relay plugin on it and restarts its gateway, interrupting work running there. A host that is already set up is only paired. Nothing happens until you tap this."}}, "de": {"stringUnit": {"state": "needs_review", "value": "Ist dieser Host noch nicht eingerichtet, installiert Pocket Relay das Pocket Relay-Plug-in darauf und startet sein Gateway neu, was dort laufende Arbeit unterbricht. Ein bereits eingerichteter Host wird nur gekoppelt. Nichts passiert, bevor du hier tippst."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Si este host aún no está configurado, Pocket Relay instala el complemento Pocket Relay y reinicia su pasarela, interrumpiendo el trabajo en curso. Un host ya configurado solo se empareja. No ocurre nada hasta que toques esto."}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اگر این میزبان هنوز راه‌اندازی نشده است، برنامه Pocket Relay افزونه Pocket Relay را روی آن نصب کرده و گیت‌وی آن را دوباره راه‌اندازی می‌کند که باعث وقفه در کارهای در حال اجرای آنجا می‌شود. میزبانی که قبلاً راه‌اندازی شده فقط جفت می‌شود. تا زمانی که اینجا را لمس نکنید هیچ اتفاقی نمی‌افتد."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Si cet hôte n’est pas encore configuré, Pocket Relay y installe le plug-in Pocket Relay et redémarre sa passerelle, interrompant le travail en cours. Un hôte déjà configuré est simplement jumelé. Rien ne se passe tant que vous n’avez pas touché ce bouton."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Se questo host non è ancora configurato, Pocket Relay vi installa il plugin Pocket Relay e ne riavvia il gateway, interrompendo il lavoro in corso. Un host già configurato viene solo associato. Non accade nulla finché non tocchi qui."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Jeśli ten host nie jest jeszcze skonfigurowany, Pocket Relay zainstaluje na nim wtyczkę Pocket Relay i zrestartuje jego bramę, przerywając trwającą tam pracę. Host już skonfigurowany zostanie tylko sparowany. Nic się nie stanie, dopóki tego nie stukniesz."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Se este host ainda não estiver configurado, o Pocket Relay instala o plugin Pocket Relay nele e reinicia seu gateway, interrompendo o trabalho em andamento. Um host já configurado é apenas pareado. Nada acontece até você tocar aqui."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Is deze host nog niet ingesteld, dan installeert Pocket Relay de Pocket Relay-plug-in erop en start de gateway opnieuw, waarmee werk dat daar loopt wordt onderbroken. Een host die al is ingesteld, wordt alleen gekoppeld. Er gebeurt niets tot je hierop tikt."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bu sunucu henüz kurulmadıysa Pocket Relay Pocket Relay eklentisini yükler ve ağ geçidini yeniden başlatır; orada süren işler kesintiye uğrar. Zaten kurulu bir sunucu yalnızca eşleştirilir. Siz dokunmadan hiçbir şey olmaz."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Если этот хост ещё не настроен, Pocket Relay установит на него плагин Pocket Relay и перезапустит его шлюз, прервав выполняемую там работу. Уже настроенный хост просто связывается. Ничего не произойдёт, пока вы не нажмёте здесь."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "このホストがまだ設定されていない場合、Pocket Relay は Pocket Relay プラグインをインストールし、ゲートウェイを再起動します。そこで実行中の作業は中断されます。すでに設定済みのホストはペアリングのみ行われます。ここをタップするまで何も起こりません。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "如果此主机尚未设置，Pocket Relay 会在其上安装 Pocket Relay 插件并重启网关，中断正在进行的工作。已设置好的主机只会进行配对。在你点按之前不会发生任何事。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "이 호스트가 아직 설정되지 않았다면 Pocket Relay가 Pocket Relay 플러그인을 설치하고 게이트웨이를 재시작하며, 실행 중인 작업이 중단됩니다. 이미 설정된 호스트는 페어링만 합니다. 탭하기 전까지는 아무 일도 일어나지 않습니다."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "إذا لم يكن هذا المضيف مُعدًّا بعد، فسيثبّت Pocket Relay إضافة Pocket Relay عليه ويعيد تشغيل بوابته، مما يقاطع العمل الجاري هناك. أما المضيف المُعدّ مسبقًا فيتم إقرانه فقط. لا يحدث شيء حتى تضغط هنا."}}, "he": {"stringUnit": {"state": "needs_review", "value": "אם המארח הזה עדיין לא מוגדר, ‏Pocket Relay יתקין עליו את התוסף Pocket Relay ויפעיל מחדש את השער שלו, מה שיקטע עבודה שרצה שם. מארח שכבר מוגדר רק מותאם. שום דבר לא קורה עד שתקיש כאן."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اگر یہ ہوسٹ ابھی سیٹ اپ نہیں ہے تو Pocket Relay اس پر Pocket Relay پلگ ان انسٹال کر کے اس کا گیٹ وے دوبارہ شروع کرے گا، جس سے وہاں چلتا کام رک جائے گا۔ پہلے سے سیٹ اپ ہوسٹ صرف پیئر ہوتا ہے۔ جب تک آپ یہ ٹیپ نہ کریں، کچھ نہیں ہوتا۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "如果此主機尚未設定，Pocket Relay 會在其上安裝 Pocket Relay 外掛程式並重新啟動閘道，中斷正在執行的工作。已設定好的主機只會進行配對。在你點一下之前不會發生任何事。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "如果此主機尚未設定，Pocket Relay 會在其上安裝 Pocket Relay 外掛程式並重新啟動閘道，中斷正在執行的工作。已設定好的主機只會進行配對。在你點一下之前不會發生任何事。"}}}} ,
     "Allow notifications for Pocket Relay in iOS Settings, then retry." : {"localizations": {"en": {"stringUnit": {"state": "needs_review", "value": "Allow notifications for Pocket Relay in iOS Settings, then turn this on again."}}, "de": {"stringUnit": {"state": "needs_review", "value": "Erlaube Mitteilungen für Pocket Relay in den iOS-Einstellungen und aktiviere dies dann erneut."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Permite las notificaciones de Pocket Relay en los Ajustes de iOS y vuelve a activar esto."}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اعلان‌های Pocket Relay را در iOS Settings مجاز کنید، سپس دوباره این گزینه را روشن کنید."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Autorisez les notifications de Pocket Relay dans les Réglages d’iOS, puis réactivez cette option."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Consenti le notifiche di Pocket Relay nelle Impostazioni di iOS, poi riattiva questa opzione."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Zezwól na powiadomienia Pocket Relay w Ustawieniach iOS, a potem włącz to ponownie."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Permita as notificações do Pocket Relay nos Ajustes do iOS e ative isto novamente."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Sta meldingen voor Pocket Relay toe in de iOS-instellingen en schakel dit daarna opnieuw in."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "iOS Ayarları’nda Pocket Relay bildirimlerine izin verin, ardından bunu yeniden açın."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Разрешите уведомления Pocket Relay в настройках iOS, затем включите это снова."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "iOS の設定で Pocket Relay の通知を許可してから、もう一度オンにしてください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "请在 iOS 设置中允许 Pocket Relay 的通知，然后重新开启此功能。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "iOS 설정에서 Pocket Relay 알림을 허용한 뒤 다시 켜세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "اسمح بإشعارات Pocket Relay في إعدادات iOS، ثم شغّل هذا مرة أخرى."}}, "he": {"stringUnit": {"state": "needs_review", "value": "יש לאפשר התראות עבור Pocket Relay בהגדרות iOS, ואז להפעיל זאת שוב."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "iOS سیٹنگز میں Pocket Relay کے لیے اطلاعات کی اجازت دیں، پھر اسے دوبارہ آن کریں۔"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "請在 iOS 設定中允許 Pocket Relay 的通知，然後重新開啟此功能。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "請在 iOS 設定中允許 Pocket Relay 的通知，然後重新開啟此功能。"}}}} ,
 
-    "Add %@?" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "%@ hinzufügen?"}}, "es": {"stringUnit": {"state": "needs_review", "value": "¿Añadir %@?"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ajouter %@ ?"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Aggiungere %@?"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Dodać %@?"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Adicionar %@?"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "%@ toevoegen?"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "%@ eklensin mi?"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Добавить %@?"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "%@を追加しますか？"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "添加%@？"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "加入%@？"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "加入%@？"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "%@을(를) 추가할까요?"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "إضافة %@؟"}}, "he": {"stringUnit": {"state": "needs_review", "value": "להוסיף את %@?"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "%@ شامل کریں؟"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "%@ اضافه شود؟"}}}} ,
-    "Signing in…" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Anmeldung…"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Iniciando sesión…"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Connexion…"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Accesso…"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Logowanie…"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Entrando…"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Aanmelden…"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Oturum açılıyor…"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Вход…"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "サインイン中…"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "正在登录…"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "正在登入…"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "正在登入…"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "로그인 중…"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "جارٍ تسجيل الدخول…"}}, "he": {"stringUnit": {"state": "needs_review", "value": "מתבצעת התחברות…"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "سائن ان ہو رہا ہے…"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "در حال ورود…"}}}} ,
+    "Add %@?" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "%@ hinzufügen?"}}, "es": {"stringUnit": {"state": "needs_review", "value": "¿Añadir %@?"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ajouter %@ ?"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Aggiungere %@?"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Dodać %@?"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Adicionar %@?"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "%@ toevoegen?"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "%@ eklensin mi?"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Добавить %@?"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "%@を追加しますか？"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "添加%@？"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "加入%@？"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "加入%@？"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "%@을(를) 추가할까요?"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "إضافة %@؟"}}, "he": {"stringUnit": {"state": "needs_review", "value": "להוסיף את %@?"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "%@ شامل کریں؟"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "%@ اضافه شود؟"}}}}
+ ,
     "Pairing push…" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Push wird gekoppelt…"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Vinculando notificaciones…"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Association des notifications…"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Abbinamento notifiche…"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Parowanie powiadomień…"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Pareando notificações…"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Push koppelen…"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimler eşleştiriliyor…"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Подключение уведомлений…"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "プッシュ通知をペアリング中…"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "正在配对推送…"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "正在配對推播…"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "正在配對推送…"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "푸시 연결 중…"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "جارٍ إقران الإشعارات…"}}, "he": {"stringUnit": {"state": "needs_review", "value": "מתבצע צימוד התראות…"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "پش کو جوڑا جا رہا ہے…"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "در حال جفت‌سازی اعلان‌ها…"}}}} ,
-    "Push not set up" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Push nicht eingerichtet"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Notificaciones sin configurar"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Notifications non configurées"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Notifiche non configurate"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Powiadomienia nieskonfigurowane"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Notificações não configuradas"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Push niet ingesteld"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimler ayarlanmadı"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Уведомления не настроены"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "プッシュ通知が未設定です"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "推送未设置"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "推播尚未設定"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "推送尚未設定"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "푸시가 설정되지 않음"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "الإشعارات غير معدّة"}}, "he": {"stringUnit": {"state": "needs_review", "value": "ההתראות לא הוגדרו"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "پش سیٹ اپ نہیں ہے"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اعلان‌ها تنظیم نشده‌اند"}}}} ,
-    "Invalid Connect link" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Ungültiger Connect-Link"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Enlace Connect no válido"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Lien Connect invalide"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Link Connect non valido"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nieprawidłowy link Connect"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Link Connect inválido"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Ongeldige Connect-link"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Geçersiz Connect bağlantısı"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Недействительная ссылка Connect"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "無効なConnectリンク"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "Connect链接无效"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "Connect連結無效"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "Connect連結無效"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "잘못된 Connect 링크"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "رابط Connect غير صالح"}}, "he": {"stringUnit": {"state": "needs_review", "value": "קישור Connect לא תקין"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "غلط Connect لنک"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "پیوند Connect نامعتبر است"}}}} ,
-    "Open a new Connect link from your server’s dashboard." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Öffne einen neuen Connect-Link im Dashboard deines Servers."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Abre un nuevo enlace Connect desde el panel de tu servidor."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ouvrez un nouveau lien Connect depuis le tableau de bord de votre serveur."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Apri un nuovo link Connect dalla dashboard del server."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Otwórz nowy link Connect z panelu serwera."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Abra um novo link Connect no painel do seu servidor."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Open een nieuwe Connect-link vanuit het dashboard van je server."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Sunucunuzun panosundan yeni bir Connect bağlantısı açın."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Откройте новую ссылку Connect на панели сервера."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "サーバーのダッシュボードから新しいConnectリンクを開いてください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "请从服务器仪表板打开新的Connect链接。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "請從伺服器儀表板開啟新的Connect連結。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "請從伺服器控制台開啟新的Connect連結。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "서버 대시보드에서 새 Connect 링크를 여세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "افتح رابط Connect جديدًا من لوحة تحكم خادمك."}}, "he": {"stringUnit": {"state": "needs_review", "value": "יש לפתוח קישור Connect חדש מלוח הבקרה של השרת."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اپنے سرور کے ڈیش بورڈ سے نیا Connect لنک کھولیں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "یک پیوند Connect جدید از داشبورد سرور باز کنید."}}}} ,
-    "Couldn’t connect to the Web UI." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Verbindung zur Weboberfläche fehlgeschlagen."}}, "es": {"stringUnit": {"state": "needs_review", "value": "No se pudo conectar a la interfaz web."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Connexion à l’interface web impossible."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Impossibile connettersi all’interfaccia web."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nie udało się połączyć z interfejsem WWW."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Não foi possível conectar à interface web."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Kan geen verbinding maken met de webinterface."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Web arayüzüne bağlanılamadı."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Не удалось подключиться к веб-интерфейсу."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "Web UIに接続できませんでした。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "无法连接到Web UI。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "無法連線至Web UI。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "無法連線至Web UI。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "Web UI에 연결할 수 없습니다."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تعذر الاتصال بواجهة الويب."}}, "he": {"stringUnit": {"state": "needs_review", "value": "לא ניתן להתחבר לממשק האינטרנט."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "ویب انٹرفیس سے رابطہ نہیں ہو سکا۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اتصال به رابط وب ممکن نشد."}}}} ,
+    "Push not set up" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Push nicht eingerichtet"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Notificaciones sin configurar"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Notifications non configurées"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Notifiche non configurate"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Powiadomienia nieskonfigurowane"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Notificações não configuradas"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Push niet ingesteld"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimler ayarlanmadı"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Уведомления не настроены"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "プッシュ通知が未設定です"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "推送未设置"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "推播尚未設定"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "推送尚未設定"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "푸시가 설정되지 않음"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "الإشعارات غير معدّة"}}, "he": {"stringUnit": {"state": "needs_review", "value": "ההתראות לא הוגדרו"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "پش سیٹ اپ نہیں ہے"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اعلان‌ها تنظیم نشده‌اند"}}}}
+
+
+ ,
     "Allow notifications and check the push plugin on your server, then retry." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Erlaube Mitteilungen und prüfe das Push-Plugin auf deinem Server. Versuche es dann erneut."}}, "es": {"stringUnit": {"state": "needs_review", "value": "Permite las notificaciones y revisa el complemento push del servidor. Después, reinténtalo."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Autorisez les notifications et vérifiez le plugin push du serveur, puis réessayez."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Consenti le notifiche e controlla il plugin push sul server, poi riprova."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Zezwól na powiadomienia i sprawdź wtyczkę push na serwerze, a następnie spróbuj ponownie."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Permita notificações e verifique o plugin push no servidor. Depois, tente novamente."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Sta meldingen toe en controleer de pushplugin op je server. Probeer het daarna opnieuw."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Bildirimlere izin verin ve sunucunuzdaki push eklentisini kontrol edip yeniden deneyin."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Разрешите уведомления и проверьте плагин push на сервере, затем повторите попытку."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "通知を許可し、サーバーのプッシュプラグインを確認してから再試行してください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "请允许通知并检查服务器上的推送插件，然后重试。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "請允許通知並檢查伺服器上的推播外掛，然後重試。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "請允許通知並檢查伺服器上的推送外掛，然後重試。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "알림을 허용하고 서버의 푸시 플러그인을 확인한 후 다시 시도하세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "اسمح بالإشعارات وتحقق من إضافة الإشعارات على خادمك، ثم أعد المحاولة."}}, "he": {"stringUnit": {"state": "needs_review", "value": "יש לאפשר התראות ולבדוק את תוסף ההתראות בשרת, ואז לנסות שוב."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "اطلاعات کی اجازت دیں اور سرور پر پش پلگ ان چیک کریں، پھر دوبارہ کوشش کریں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اجازه اعلان‌ها را بدهید و افزونه اعلان سرور را بررسی کنید، سپس دوباره تلاش کنید."}}}} ,
     "Couldn’t connect to the dashboard. Check the address and your network, then retry." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Verbindung zum Dashboard fehlgeschlagen. Prüfe Adresse und Netzwerk und versuche es erneut."}}, "es": {"stringUnit": {"state": "needs_review", "value": "No se pudo conectar al panel. Comprueba la dirección y la red y reinténtalo."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Connexion au tableau de bord impossible. Vérifiez l’adresse et le réseau, puis réessayez."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Impossibile connettersi alla dashboard. Controlla indirizzo e rete, poi riprova."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Nie udało się połączyć z panelem. Sprawdź adres i sieć, a następnie spróbuj ponownie."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Não foi possível conectar ao painel. Verifique o endereço e a rede e tente novamente."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Kan geen verbinding maken met het dashboard. Controleer het adres en je netwerk en probeer opnieuw."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Panoya bağlanılamadı. Adresi ve ağınızı kontrol edip yeniden deneyin."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Не удалось подключиться к панели. Проверьте адрес и сеть, затем повторите попытку."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "ダッシュボードに接続できませんでした。アドレスとネットワークを確認して再試行してください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "无法连接到仪表板。请检查地址和网络，然后重试。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "無法連線至儀表板。請檢查位址和網路，然後重試。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "無法連線至控制台。請檢查地址和網絡，然後重試。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "대시보드에 연결할 수 없습니다. 주소와 네트워크를 확인한 후 다시 시도하세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "تعذر الاتصال بلوحة التحكم. تحقق من العنوان والشبكة، ثم أعد المحاولة."}}, "he": {"stringUnit": {"state": "needs_review", "value": "לא ניתן להתחבר ללוח הבקרה. יש לבדוק את הכתובת והרשת ולנסות שוב."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "ڈیش بورڈ سے رابطہ نہیں ہو سکا۔ پتہ اور نیٹ ورک چیک کریں، پھر دوبارہ کوشش کریں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "اتصال به داشبورد ممکن نشد. نشانی و شبکه را بررسی کنید، سپس دوباره تلاش کنید."}}}} ,
     "Or open the Connect link from your server's dashboard." : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Oder öffne den Connect-Link im Dashboard deines Servers."}}, "es": {"stringUnit": {"state": "needs_review", "value": "O abre el enlace Connect desde el panel de tu servidor."}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Ou ouvrez le lien Connect depuis le tableau de bord de votre serveur."}}, "it": {"stringUnit": {"state": "needs_review", "value": "Oppure apri il link Connect dalla dashboard del server."}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Lub otwórz link Connect z panelu serwera."}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Ou abra o link Connect no painel do seu servidor."}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Of open de Connect-link vanuit het dashboard van je server."}}, "tr": {"stringUnit": {"state": "needs_review", "value": "Ya da sunucunuzun panosundan Connect bağlantısını açın."}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Или откройте ссылку Connect на панели сервера."}}, "ja": {"stringUnit": {"state": "needs_review", "value": "またはサーバーのダッシュボードからConnectリンクを開いてください。"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "或从服务器仪表板打开Connect链接。"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "或從伺服器儀表板開啟Connect連結。"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "或從伺服器控制台開啟Connect連結。"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "또는 서버 대시보드에서 Connect 링크를 여세요."}}, "ar": {"stringUnit": {"state": "needs_review", "value": "أو افتح رابط Connect من لوحة تحكم خادمك."}}, "he": {"stringUnit": {"state": "needs_review", "value": "או לפתוח את קישור Connect מלוח הבקרה של השרת."}}, "ur": {"stringUnit": {"state": "needs_review", "value": "یا اپنے سرور کے ڈیش بورڈ سے Connect لنک کھولیں۔"}}, "fa": {"stringUnit": {"state": "needs_review", "value": "یا پیوند Connect را از داشبورد سرور باز کنید."}}}} ,
@@ -35102,118 +35111,6 @@
         }
       }
     },
-    "Agent setup prompt copied" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تم نسخ مطالبة إعداد العميل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agent-Einrichtungs-Prompt kopiert"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prompt de configuración del agente copiado"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "پرامپت راه‌اندازی عامل کپی شد"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Invite de configuration de l'agent copiée"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "הנחיית הגדרת הסוכן הועתקה"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prompt di configurazione dell'agente copiato"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "エージェント設定プロンプトをコピーしました"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "에이전트 설정 프롬프트 복사됨"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agent-installatieprompt gekopieerd"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Skopiowano prompt konfiguracji agenta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prompt de configuração do agente copiado"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Запрос на настройку агента скопирован"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajan kurulum istemi kopyalandı"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ایجنٹ سیٹ اپ پرامپٹ کاپی ہو گیا"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "已複製代理設定提示詞"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "已拷贝智能体设置提示词"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "已複製代理人設定提示詞"
-          }
-        }
-      }
-    },
     "Ahead by %lld" : {
       "localizations" : {
         "ar" : {
@@ -54572,118 +54469,6 @@
       }
     },
     "Copy a prompt for your Hermes agent. It will check your setup and help you find the right address and sign-in details." : {"localizations":{"de":{"stringUnit":{"state":"needs_review","value":"Kopiere eine Anfrage für deinen Hermes-Agenten. Er prüft deine Einrichtung und hilft dir, die richtige Adresse und die Zugangsdaten zu finden."}},"es":{"stringUnit":{"state":"needs_review","value":"Copia una petición para tu agente Hermes. Revisará la configuración y te ayudará a encontrar la dirección y los datos de acceso correctos."}},"fa" : {"stringUnit":{"state":"needs_review","value":"یک پرامپت برای عامل Hermes خود کپی کنید. این پرامپت پیکربندی شما را بررسی می‌کند و به شما کمک می‌کند نشانی مناسب و جزئیات ورود را پیدا کنید."}},"fr":{"stringUnit":{"state":"needs_review","value":"Copiez une demande pour votre agent Hermes. Il vérifiera votre configuration et vous aidera à trouver la bonne adresse et vos identifiants."}},"it":{"stringUnit":{"state":"needs_review","value":"Copia una richiesta per il tuo agente Hermes. Controllerà la configurazione e ti aiuterà a trovare indirizzo e credenziali corretti."}},"pl":{"stringUnit":{"state":"needs_review","value":"Skopiuj polecenie dla swojego agenta Hermes. Sprawdzi konfigurację i pomoże znaleźć właściwy adres oraz dane logowania."}},"pt-BR":{"stringUnit":{"state":"needs_review","value":"Copie uma solicitação para seu agente Hermes. Ele verificará a configuração e ajudará a encontrar o endereço e os dados de acesso corretos."}},"nl":{"stringUnit":{"state":"needs_review","value":"Kopieer een opdracht voor je Hermes-agent. Die controleert je instellingen en helpt je het juiste adres en je inloggegevens te vinden."}},"tr":{"stringUnit":{"state":"needs_review","value":"Hermes ajanına göndermek için bir istem kopyala. Kurulumunu kontrol edip doğru adresi ve oturum bilgilerini bulmana yardımcı olur."}},"ru":{"stringUnit":{"state":"needs_review","value":"Скопируйте запрос для своего агента Hermes. Он проверит настройку и поможет найти правильный адрес и данные входа."}},"ja":{"stringUnit":{"state":"needs_review","value":"Hermesエージェントへのプロンプトをコピーします。設定を確認し、正しいアドレスとログイン情報を見つけるお手伝いをします。"}},"zh-Hans":{"stringUnit":{"state":"needs_review","value":"复制一段提示词给你的 Hermes 智能体。它会检查配置，并帮助你找到正确的地址和登录信息。"}},"ko":{"stringUnit":{"state":"needs_review","value":"Hermes 에이전트에게 보낼 프롬프트를 복사하세요. 설정을 확인하고 올바른 주소와 로그인 정보를 찾도록 도와줍니다."}},"ar":{"stringUnit":{"state":"needs_review","value":"انسخ طلبًا لوكيل Hermes. سيتحقق من إعدادك ويساعدك في العثور على العنوان الصحيح وبيانات تسجيل الدخول."}},"he":{"stringUnit":{"state":"needs_review","value":"אפשר להעתיק בקשה לסוכן Hermes שלך. הוא יבדוק את ההגדרות ויעזור למצוא את הכתובת ואת פרטי הכניסה הנכונים."}},"ur":{"stringUnit":{"state":"needs_review","value":"اپنے Hermes ایجنٹ کے لیے ایک پرامپٹ کاپی کریں۔ وہ سیٹ اپ کی جانچ کرے گا اور درست پتہ اور لاگ اِن معلومات تلاش کرنے میں مدد دے گا۔"}},"zh-Hant":{"stringUnit":{"state":"needs_review","value":"複製一段提示詞給你的 Hermes 代理。它會檢查設定，並協助你找到正確的位址和登入資訊。"}},"zh-HK":{"stringUnit":{"state":"needs_review","value":"複製一段提示詞給你的 Hermes 代理。它會檢查設定，並協助你找到正確的位址和登入資料。"}}}},
-    "Copy agent setup prompt" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "نسخ مطالبة إعداد العميل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agent-Einrichtungs-Prompt kopieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copiar prompt de configuración del agente"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "کپی پرامپت راه‌اندازی عامل"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copier l'invite de configuration de l'agent"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "העתק את הנחיית הגדרת הסוכן"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copia prompt di configurazione agente"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "エージェント設定プロンプトをコピー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "에이전트 설정 프롬프트 복사"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agent-installatieprompt kopiëren"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kopiuj prompt konfiguracji agenta"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copiar prompt de configuração do agente"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Копировать запрос на настройку агента"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajan kurulum istemini kopyala"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ایجنٹ سیٹ اپ پرامپٹ کاپی کریں"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "複製代理設定提示詞"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "拷贝智能体设置提示词"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "複製代理人設定提示詞"
-          }
-        }
-      }
-    },
     "Copy code" : {
       "localizations" : {
         "ar" : {
@@ -54905,118 +54690,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "複製包含所有行。"
-          }
-        }
-      }
-    },
-    "Copy prompt" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "نسخ المطالبة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prompt kopieren"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copiar prompt"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "کپی پرامپت"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copier l'invite"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "העתק הנחיה"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copia prompt"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "プロンプトをコピー"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "프롬프트 복사"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prompt kopiëren"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kopiuj prompt"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Copiar prompt"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Копировать запрос"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İstemi kopyala"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "پرامپٹ کاپی کریں"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "複製提示詞"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "拷贝提示词"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "複製提示詞"
           }
         }
       }
@@ -79029,118 +78702,6 @@
       }
     },
     "Generating commit message..." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Commit-Nachricht wird generiert..." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Generando mensaje de confirmación..." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "در حال تولید پیام کامیت..." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Génération du message de commit..." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Generazione messaggio di commit..." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Generowanie komunikatu zatwierdzenia..." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Gerando mensagem de commit..." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Commitbericht genereren..." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Commit mesajı oluşturuluyor..." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Создание сообщения коммита..." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "コミットメッセージを生成中..." } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "正在生成提交信息..." } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "커밋 메시지 생성 중..." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "جارٍ إنشاء رسالة الالتزام..." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "יוצר הודעת התחייבות..." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "کمٹ پیغام بنایا جا رہا ہے..." } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "正在產生提交訊息..." } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "正在產生提交訊息..." } } } },
-    "Get Tailscale on the App Store" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "احصل على Tailscale من App Store"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tailscale im App Store holen"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Obtener Tailscale en el App Store"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "دریافت Tailscale از App Store"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Obtenir Tailscale sur l'App Store"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "הורד את Tailscale מ-App Store"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ottieni Tailscale sull'App Store"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App StoreでTailscaleを入手"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store에서 Tailscale 받기"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Download Tailscale in de App Store"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pobierz Tailscale z App Store"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Obtenha o Tailscale na App Store"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Загрузить Tailscale из App Store"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tailscale'i App Store'dan edinin"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store سے Tailscale حاصل کریں"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在 App Store 取得 Tailscale"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在 App Store 获取 Tailscale"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "在 App Store 取得 Tailscale"
-          }
-        }
-      }
-    },
     "Git" : {
       "shouldTranslate" : false
     },
@@ -85747,7 +85308,6 @@
       }
     },
     "Install the plugin" : {"localizations":{"de":{"stringUnit":{"state":"needs_review","value":"Plug-in installieren"}},"es":{"stringUnit":{"state":"needs_review","value":"Instalar el complemento"}},"fa" : {"stringUnit":{"state":"needs_review","value":"نصب افزونه"}},"fr":{"stringUnit":{"state":"needs_review","value":"Installer le plug-in"}},"it":{"stringUnit":{"state":"needs_review","value":"Installa il plugin"}},"pl":{"stringUnit":{"state":"needs_review","value":"Zainstaluj wtyczkę"}},"pt-BR":{"stringUnit":{"state":"needs_review","value":"Instalar o plugin"}},"nl":{"stringUnit":{"state":"needs_review","value":"Plug-in installeren"}},"tr":{"stringUnit":{"state":"needs_review","value":"Eklentiyi yükle"}},"ru":{"stringUnit":{"state":"needs_review","value":"Установить плагин"}},"ja":{"stringUnit":{"state":"needs_review","value":"プラグインをインストール"}},"zh-Hans":{"stringUnit":{"state":"needs_review","value":"安装插件"}},"ko":{"stringUnit":{"state":"needs_review","value":"플러그인 설치"}},"ar":{"stringUnit":{"state":"needs_review","value":"تثبيت الإضافة"}},"he":{"stringUnit":{"state":"needs_review","value":"התקנת התוסף"}},"ur":{"stringUnit":{"state":"needs_review","value":"پلگ ان انسٹال کریں"}},"zh-Hant":{"stringUnit":{"state":"needs_review","value":"安裝外掛程式"}},"zh-HK":{"stringUnit":{"state":"needs_review","value":"安裝外掛程式"}}}},
-    "Install your network’s app, such as Tailscale or NetBird, from the App Store." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Installiere die App deines Netzwerks, etwa Tailscale oder NetBird, aus dem App Store." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Instala la app de tu red, como Tailscale o NetBird, desde el App Store." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "برنامه شبکه خود مانند Tailscale یا NetBird را از App Store نصب کنید." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Installez l’app de votre réseau, comme Tailscale ou NetBird, depuis l’App Store." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Installa l’app della tua rete, come Tailscale o NetBird, dall’App Store." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Zainstaluj aplikację swojej sieci, np. Tailscale lub NetBird, z App Store." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Instale o app da sua rede, como Tailscale ou NetBird, pela App Store." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Installeer de app van je netwerk, zoals Tailscale of NetBird, uit de App Store." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Ağınızın uygulamasını, örneğin Tailscale veya NetBird’ü, App Store’dan yükleyin." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Установите приложение своей сети, например Tailscale или NetBird, из App Store." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Tailscale や NetBird など、ネットワークのアプリを App Store からインストールします。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "从 App Store 安装你的网络所用的 App，例如 Tailscale 或 NetBird。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store에서 Tailscale이나 NetBird 같은 네트워크 앱을 설치하세요." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "ثبّت تطبيق شبكتك، مثل Tailscale أو NetBird، من App Store." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "התקן את האפליקציה של הרשת שלך, כמו Tailscale או NetBird, מה-App Store." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "App Store سے اپنے نیٹ ورک کی ایپ، جیسے Tailscale یا NetBird، انسٹال کریں۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "從 App Store 安裝你的網路所用的 App，例如 Tailscale 或 NetBird。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "從 App Store 安裝你的網絡所用的 App，例如 Tailscale 或 NetBird。" } } } },
     "Instructions" : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Anweisungen" } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Instrucciones" } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "دستورالعمل‌ها" } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Instructions" } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Istruzioni" } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Instrukcje" } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Instruções" } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Instructies" } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Talimatlar" } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Инструкции" } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "指示" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "指令" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "지침" } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "التعليمات" } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "הוראות" } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "ہدایات" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "指示" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "指示" } } } },
     "Interaction" : {
       "localizations" : {
@@ -86659,7 +86219,6 @@
       }
     },
     "Its sign-in, cached chats and drafts are removed from this iPhone. Conversations on the host stay." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Seine Anmeldung, zwischengespeicherten Chats und Entwürfe werden von diesem iPhone entfernt. Die Unterhaltungen auf dem Host bleiben erhalten." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Su inicio de sesión, sus chats en caché y sus borradores se eliminan de este iPhone. Las conversaciones en el host se conservan." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "اطلاعات ورود، گفتگوهای ذخیره‌شده در حافظه پنهان و پیش‌نویس‌های آن از این iPhone حذف می‌شوند. گفتگوهای روی میزبان باقی می‌مانند." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sa connexion, ses discussions en cache et ses brouillons sont supprimés de cet iPhone. Les conversations sur l’hôte sont conservées." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Il suo accesso, le chat in cache e le bozze vengono rimossi da questo iPhone. Le conversazioni sull’host restano." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Jego logowanie, czaty w pamięci podręcznej i wersje robocze zostaną usunięte z tego iPhone’a. Rozmowy na hoście pozostaną." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "O login, as conversas em cache e os rascunhos dele são removidos deste iPhone. As conversas no host permanecem." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "De aanmelding, gecachete chats en concepten worden van deze iPhone verwijderd. Gesprekken op de host blijven bewaard." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Oturum açma bilgileri, önbellekteki sohbetleri ve taslakları bu iPhone’dan kaldırılır. Ana bilgisayardaki konuşmalar kalır." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Его данные для входа, кэшированные чаты и черновики удаляются с этого iPhone. Беседы на хосте сохранятся." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "サインイン情報、キャッシュされたチャット、下書きがこのiPhoneから削除されます。ホスト上の会話は残ります。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "其登录信息、缓存的聊天和草稿将从此 iPhone 中移除。主机上的对话会保留。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "로그인 정보, 캐시된 채팅, 임시 저장본이 이 iPhone에서 제거돼요. 호스트의 대화는 그대로 남아요." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "تُزال بيانات تسجيل الدخول والدردشات المخزنة مؤقتًا والمسودات الخاصة به من جهاز iPhone هذا. تبقى المحادثات على المضيف." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "פרטי ההתחברות, הצ׳אטים השמורים במטמון והטיוטות שלו יוסרו מה-iPhone הזה. השיחות במארח יישארו." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "اس کا سائن اِن، کیش شدہ چیٹس اور ڈرافٹس اس iPhone سے ہٹا دیے جاتے ہیں۔ ہوسٹ پر گفتگو برقرار رہتی ہے۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "其登入資訊、快取的聊天和草稿會從此 iPhone 移除。主機上的對話會保留。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "其登入資料、快取的聊天和草稿會從此 iPhone 移除。主機上的對話會保留。" } } } },
-    "Join your private network" : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Tritt deinem privaten Netzwerk bei" } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Únete a tu red privada" } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "به شبکه خصوصی خود بپیوندید" } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Rejoignez votre réseau privé" } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Entra nella tua rete privata" } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Dołącz do swojej sieci prywatnej" } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Entre na sua rede privada" } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Word lid van je privénetwerk" } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Özel ağınıza katılın" } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Подключитесь к частной сети" } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "プライベートネットワークに参加" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "加入你的私有网络" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "사설 네트워크에 참여하기" } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "انضم إلى شبكتك الخاصة" } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "הצטרפות לרשת הפרטית שלך" } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "اپنے نجی نیٹ ورک میں شامل ہوں" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "加入你的私人網路" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "加入你的私人網絡" } } } },
     "Jump to File" : {
       "localizations" : {
         "ar" : {
@@ -86892,7 +86451,6 @@
       }
     },
     "Keep at latest content" : {"localizations": {"de": {"stringUnit": {"state": "needs_review", "value": "Beim neuesten Inhalt bleiben"}}, "es": {"stringUnit": {"state": "needs_review", "value": "Mantener el contenido más reciente"}}, "fa" : {"stringUnit": {"state": "needs_review", "value": "ماندن در جدیدترین محتوا"}}, "fr": {"stringUnit": {"state": "needs_review", "value": "Rester au contenu le plus récent"}}, "it": {"stringUnit": {"state": "needs_review", "value": "Resta sul contenuto più recente"}}, "pl": {"stringUnit": {"state": "needs_review", "value": "Pozostań przy najnowszej treści"}}, "pt-BR": {"stringUnit": {"state": "needs_review", "value": "Manter no conteúdo mais recente"}}, "nl": {"stringUnit": {"state": "needs_review", "value": "Bij de nieuwste inhoud blijven"}}, "tr": {"stringUnit": {"state": "needs_review", "value": "En son içerikte kal"}}, "ru": {"stringUnit": {"state": "needs_review", "value": "Оставаться у последнего содержимого"}}, "ja": {"stringUnit": {"state": "needs_review", "value": "最新の内容を表示したままにする"}}, "zh-Hans": {"stringUnit": {"state": "needs_review", "value": "保持显示最新内容"}}, "ko": {"stringUnit": {"state": "needs_review", "value": "최신 콘텐츠에 머무르기"}}, "ar": {"stringUnit": {"state": "needs_review", "value": "البقاء عند أحدث محتوى"}}, "he": {"stringUnit": {"state": "needs_review", "value": "להישאר בתוכן העדכני ביותר"}}, "ur": {"stringUnit": {"state": "needs_review", "value": "تازہ ترین مواد پر رہیں"}}, "zh-Hant": {"stringUnit": {"state": "needs_review", "value": "保持顯示最新內容"}}, "zh-HK": {"stringUnit": {"state": "needs_review", "value": "保持顯示最新內容"}}}},
-    "Keep it connected while using Hermex." : { "localizations" : { "en" : { "stringUnit" : { "state" : "translated", "value" : "Keep it connected while using Pocket Relay." } }, "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Halte sie verbunden, während du Pocket Relay verwendest." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Mantenla conectada mientras usas Pocket Relay." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "هنگام استفاده از Pocket Relay، اتصال آن را حفظ کنید." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Gardez-la connectée pendant que vous utilisez Pocket Relay." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Mantienila connessa mentre usi Pocket Relay." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Utrzymuj ją połączoną podczas korzystania z Pocket Relay." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Mantenha-o conectado enquanto usa o Pocket Relay." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Houd hem verbonden terwijl je Pocket Relay gebruikt." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Pocket Relay’i kullanırken bağlı tutun." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Не отключайте его, пока пользуетесь Pocket Relay." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Pocket Relay の使用中は接続したままにしてください。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "使用 Pocket Relay 时保持其连接。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "Pocket Relay를 사용하는 동안 연결을 유지하세요." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "أبقِه متصلًا أثناء استخدام Pocket Relay." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "השאר אותה מחוברת בזמן השימוש ב-Pocket Relay." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "Pocket Relay استعمال کرتے وقت اسے منسلک رکھیں۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "使用 Pocket Relay 時保持其連線。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "使用 Pocket Relay 時保持其連線。" } } } },
     "Keep on %@" : {
       "localizations" : {
         "ar" : {
@@ -115304,118 +114862,6 @@
         }
       }
     },
-    "Opens the Tailscale page in the App Store." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يفتح صفحة Tailscale في App Store."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Öffnet die Tailscale-Seite im App Store."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre la página de Tailscale en el App Store."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "صفحهٔ Tailscale را در App Store باز می‌کند."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ouvre la page Tailscale dans l'App Store."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "פותח את עמוד Tailscale ב-App Store."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apre la pagina Tailscale nell'App Store."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store の Tailscale ページを開きます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store의 Tailscale 페이지를 열어요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Opent de Tailscale-pagina in de App Store."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Otwiera stronę Tailscale w App Store."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre a página do Tailscale na App Store."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Открывает страницу Tailscale в App Store."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store'daki Tailscale sayfasını açar."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "App Store میں Tailscale کا صفحہ کھولتا ہے۔"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "開啟 App Store 中的 Tailscale 頁面。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "打开 App Store 中的 Tailscale 页面。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "開啟 App Store 中的 Tailscale 頁面。"
-          }
-        }
-      }
-    },
     "Opens the complete delegated work report." : {"localizations":{"de":{"stringUnit":{"state":"needs_review","value":"Öffnet den vollständigen Bericht zur delegierten Arbeit."}},"es":{"stringUnit":{"state":"needs_review","value":"Abre el informe completo del trabajo delegado."}},"fa" : {"stringUnit":{"state":"needs_review","value":"گزارش کامل کار واگذارشده را باز می‌کند."}},"fr":{"stringUnit":{"state":"needs_review","value":"Ouvre le rapport complet du travail délégué."}},"it":{"stringUnit":{"state":"needs_review","value":"Apre il rapporto completo del lavoro delegato."}},"pl":{"stringUnit":{"state":"needs_review","value":"Otwiera pełny raport delegowanej pracy."}},"pt-BR":{"stringUnit":{"state":"needs_review","value":"Abre o relatório completo do trabalho delegado."}},"nl":{"stringUnit":{"state":"needs_review","value":"Opent het volledige rapport van het gedelegeerde werk."}},"tr":{"stringUnit":{"state":"needs_review","value":"Devredilen işin tam raporunu açar."}},"ru":{"stringUnit":{"state":"needs_review","value":"Открывает полный отчёт о делегированной работе."}},"ja":{"stringUnit":{"state":"needs_review","value":"委任された作業の完全なレポートを開きます。"}},"zh-Hans":{"stringUnit":{"state":"needs_review","value":"打开完整的委派工作报告。"}},"ko":{"stringUnit":{"state":"needs_review","value":"위임된 작업의 전체 보고서를 엽니다."}},"ar":{"stringUnit":{"state":"needs_review","value":"يفتح التقرير الكامل للعمل المفوّض."}},"he":{"stringUnit":{"state":"needs_review","value":"פותח את הדוח המלא של העבודה המואצלת."}},"ur":{"stringUnit":{"state":"needs_review","value":"تفویض شدہ کام کی مکمل رپورٹ کھولتا ہے۔"}},"zh-Hant":{"stringUnit":{"state":"needs_review","value":"開啟完整的委派工作報告。"}},"zh-HK":{"stringUnit":{"state":"needs_review","value":"開啟完整的委派工作報告。"}}}},
     "Opens the custom request headers editor." : {
       "localizations" : {
@@ -124246,7 +123692,6 @@
         }
       }
     },
-    "Put your iPhone on the same private network as your server, such as Tailscale or NetBird. Your agent will reply with the exact URL to use on the next screen." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Bring dein iPhone in dasselbe private Netzwerk wie deinen Server, etwa Tailscale oder NetBird. Dein Agent antwortet auf dem nächsten Bildschirm mit der genauen URL, die du verwenden sollst." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Conecta tu iPhone a la misma red privada que tu servidor, como Tailscale o NetBird. Tu agente responderá con la URL exacta a usar en la siguiente pantalla." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "دستگاه iPhone خود را در همان شبکه خصوصی سرور خود مانند Tailscale یا NetBird قرار دهید. عامل شما نشانی دقیق URL مورد استفاده در صفحه بعد را پاسخ خواهد داد." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Connectez votre iPhone au même réseau privé que votre serveur, comme Tailscale ou NetBird. Votre agent vous indiquera l’URL exacte à utiliser à l’écran suivant." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Collega il tuo iPhone alla stessa rete privata del server, come Tailscale o NetBird. Il tuo agente risponderà con l’URL esatto da usare nella schermata successiva." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Podłącz iPhone’a do tej samej sieci prywatnej co serwer, np. Tailscale lub NetBird. Agent odpowie dokładnym adresem URL do użycia na następnym ekranie." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Coloque seu iPhone na mesma rede privada do seu servidor, como Tailscale ou NetBird. Seu agente responderá com a URL exata a ser usada na próxima tela." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Zet je iPhone op hetzelfde privénetwerk als je server, zoals Tailscale of NetBird. Je agent antwoordt met de exacte URL die je op het volgende scherm gebruikt." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone’unuzu sunucunuzla aynı özel ağa, örneğin Tailscale veya NetBird’e bağlayın. Aracınız, bir sonraki ekranda kullanılacak tam URL’yi yanıtlayacaktır." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Подключите iPhone к той же частной сети, что и сервер, например Tailscale или NetBird. Ваш агент ответит точным URL для использования на следующем экране." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone をサーバと同じプライベートネットワーク（Tailscale や NetBird など）に接続してください。次の画面で、エージェントが使用する正確な URL を返信します。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "让你的 iPhone 加入与服务器相同的私有网络，例如 Tailscale 或 NetBird。下一屏中，代理将回复要使用的确切 URL。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "iPhone을 서버와 같은 사설 네트워크(예: Tailscale, NetBird)에 연결하세요. 에이전트가 다음 화면에서 사용할 정확한 URL로 응답해요." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "ضع الـ iPhone على الشبكة الخاصة نفسها التي يستخدمها خادمك، مثل Tailscale أو NetBird. سيردّ وكيلك بعنوان URL الدقيق لاستخدامه في الشاشة التالية." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "חבר את ה-iPhone לאותה רשת פרטית שבה נמצא השרת שלך, כמו Tailscale או NetBird. הסוכן שלך ישיב עם כתובת ה-URL המדויקת לשימוש במסך הבא." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "اپنے iPhone کو اپنے سرور والے نجی نیٹ ورک پر لائیں، جیسے Tailscale یا NetBird۔ اگلی اسکرین پر آپ کا ایجنٹ استعمال کرنے کے لیے درست URL کے ساتھ جواب دے گا۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "讓你的 iPhone 加入與伺服器相同的私人網路，例如 Tailscale 或 NetBird。下一個畫面中，代理會回覆要使用的確切 URL。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "讓你的 iPhone 加入與伺服器相同的私人網絡，例如 Tailscale 或 NetBird。在下一個畫面中，代理會回覆要使用的確切 URL。" } } } },
     "Question timed out. The bot carried on without an answer." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Frage abgelaufen. Der Bot hat ohne Antwort weitergemacht." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "La pregunta caducó. El bot continuó sin respuesta." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "زمان پاسخ به پرسش تمام شد. ربات بدون دریافت پاسخ ادامه داد." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "La question a expiré. Le bot a continué sans réponse." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "La domanda è scaduta. Il bot ha proseguito senza risposta." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Czas na odpowiedź minął. Bot kontynuował bez odpowiedzi." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "A pergunta expirou. O bot continuou sem uma resposta." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Vraag verlopen. De bot ging verder zonder antwoord." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Sorunun süresi doldu. Bot yanıt olmadan devam etti." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Время на ответ истекло. Бот продолжил без ответа." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "質問がタイムアウトしました。ボットは回答なしで続行しました。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "问题已超时。机器人在没有回答的情况下继续运行。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "질문 시간이 초과되었습니다. 봇은 답변 없이 계속 진행했습니다." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "انتهت مهلة السؤال. تابع الروبوت من دون إجابة." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "הזמן לשאלה פג. הבוט המשיך בלי תשובה." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "سوال کا وقت ختم ہو گیا۔ بوٹ جواب کے بغیر جاری رہا۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "問題已逾時。機器人在沒有回答的情況下繼續執行。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "問題已逾時。機械人在沒有回答的情況下繼續執行。" } } } },
     "Question withdrawn because Hermes shut down." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Frage zurückgezogen, weil Hermes beendet wurde." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pregunta retirada porque Hermes se cerró." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "پرسش پس گرفته شد زیرا Hermes خاموش شد." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Question retirée, car Hermes s’est arrêté." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Domanda ritirata perché Hermes è stato chiuso." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Pytanie wycofano, bo Hermes został zamknięty." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pergunta retirada porque o Hermes foi encerrado." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Vraag ingetrokken omdat Hermes is afgesloten." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Hermes kapandığı için soru geri çekildi." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Вопрос отозван, потому что Hermes завершил работу." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "Hermesが終了したため、質問は取り下げられました。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "因 Hermes 已关闭，问题已撤回。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "Hermes가 종료되어 질문이 철회되었습니다." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "سُحب السؤال لأن Hermes أُغلق." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "השאלה בוטלה כי Hermes נסגר." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "Hermes بند ہونے کی وجہ سے سوال واپس لے لیا گیا۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "因 Hermes 已關閉，問題已撤回。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "因 Hermes 已關閉，問題已撤回。" } } } },
     "Question withdrawn because the work stopped." : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Frage zurückgezogen, weil die Arbeit gestoppt wurde." } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Pregunta retirada porque el trabajo se detuvo." } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "پرسش پس گرفته شد زیرا کار متوقف شد." } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Question retirée, car le travail s’est arrêté." } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Domanda ritirata perché il lavoro si è interrotto." } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Pytanie wycofano, bo praca została zatrzymana." } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Pergunta retirada porque o trabalho parou." } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Vraag ingetrokken omdat het werk is gestopt." } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Çalışma durduğu için soru geri çekildi." } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Вопрос отозван, потому что работа остановлена." } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "作業が停止したため、質問は取り下げられました。" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "因工作已停止，问题已撤回。" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "작업이 중지되어 질문이 철회되었습니다." } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "سُحب السؤال لأن العمل توقف." } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "השאלה בוטלה כי העבודה נעצרה." } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "کام رک جانے کی وجہ سے سوال واپس لے لیا گیا۔" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "因工作已停止，問題已撤回。" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "因工作已停止，問題已撤回。" } } } },
@@ -137353,118 +136798,6 @@
         }
       }
     },
-    "STEP %lld" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الخطوة %lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "SCHRITT %lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PASO %lld"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مرحله %lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ÉTAPE %lld"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "שלב %lld"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PASSO %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ステップ %lld"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%lld단계"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "STAP %lld"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "KROK %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ETAPA %lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ШАГ %lld"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ADIM %lld"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مرحلہ %lld"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "步驟 %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "步骤 %lld"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "步驟 %lld"
-          }
-        }
-      }
-    },
     "Sad" : { "localizations" : { "de" : { "stringUnit" : { "state" : "needs_review", "value" : "Traurig" } }, "es" : { "stringUnit" : { "state" : "needs_review", "value" : "Triste" } }, "fa" : { "stringUnit" : { "state" : "needs_review", "value" : "غمگین" } }, "fr" : { "stringUnit" : { "state" : "needs_review", "value" : "Triste" } }, "it" : { "stringUnit" : { "state" : "needs_review", "value" : "Triste" } }, "pl" : { "stringUnit" : { "state" : "needs_review", "value" : "Smutny" } }, "pt-BR" : { "stringUnit" : { "state" : "needs_review", "value" : "Triste" } }, "nl" : { "stringUnit" : { "state" : "needs_review", "value" : "Verdrietig" } }, "tr" : { "stringUnit" : { "state" : "needs_review", "value" : "Üzgün" } }, "ru" : { "stringUnit" : { "state" : "needs_review", "value" : "Грустное" } }, "ja" : { "stringUnit" : { "state" : "needs_review", "value" : "悲しい" } }, "zh-Hans" : { "stringUnit" : { "state" : "needs_review", "value" : "难过" } }, "ko" : { "stringUnit" : { "state" : "needs_review", "value" : "슬픔" } }, "ar" : { "stringUnit" : { "state" : "needs_review", "value" : "حزين" } }, "he" : { "stringUnit" : { "state" : "needs_review", "value" : "עצוב" } }, "ur" : { "stringUnit" : { "state" : "needs_review", "value" : "اداس" } }, "zh-Hant" : { "stringUnit" : { "state" : "needs_review", "value" : "難過" } }, "zh-HK" : { "stringUnit" : { "state" : "needs_review", "value" : "難過" } } } },
     "Save" : {
       "localizations" : {
@@ -148303,118 +147636,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "登入方式"
-          }
-        }
-      }
-    },
-    "Sign in with the same account you used on your server." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "سجّل الدخول بالحساب نفسه الذي استخدمته على خادمك."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Melde dich mit demselben Konto an, das du auf deinem Server verwendet hast."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Inicia sesión con la misma cuenta que usaste en tu servidor."
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "با همان حسابی که در سرور خود استفاده کرده‌اید وارد شوید."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Connectez-vous avec le même compte que celui utilisé sur votre serveur."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "התחבר עם אותו חשבון שבו השתמשת בשרת שלך."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Accedi con lo stesso account usato sul tuo server."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "サーバで使用したものと同じアカウントでサインインしてください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "서버에서 사용한 것과 동일한 계정으로 로그인하세요."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Log in met hetzelfde account dat u op uw server gebruikt."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Zaloguj się na to samo konto, którego używasz na serwerze."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Entre com a mesma conta que você usou no seu servidor."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Войдите с той же учётной записью, что и на вашем сервере."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sunucunuzda kullandığınız hesabın aynısıyla giriş yapın."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اسی اکاؤنٹ سے سائن اِن کریں جو آپ نے اپنے سرور پر استعمال کیا تھا۔"
-          }
-        },
-        "zh-HK" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "請使用在伺服器上所用的同一帳戶登入。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用你在服务器上所用的同一账户登录。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "使用在伺服器上所用的同一帳號登入。"
           }
         }
       }

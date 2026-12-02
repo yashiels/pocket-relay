@@ -77,10 +77,11 @@ enum PushRelayTestOutcome: Equatable {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = body
+        RelayDeviceKeyProvider.shared.apply(to: &request)
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await session.data(for: request)
+            (data, response) = try await session.data(for: request, delegate: BotArtifactRedirectGuard())
         } catch {
             Self.logger.error("Push relay test failed in transport")
             return .unreachable
@@ -105,9 +106,11 @@ enum PushRelayTestOutcome: Equatable {
     }
 
     private func send(_ request: URLRequest, describedAs action: String) async throws {
+        var request = request
+        RelayDeviceKeyProvider.shared.apply(to: &request)
         let response: URLResponse
         do {
-            (_, response) = try await session.data(for: request)
+            (_, response) = try await session.data(for: request, delegate: BotArtifactRedirectGuard())
         } catch {
             Self.logger.error("Push relay \(action, privacy: .public) failed in transport")
             throw PushRelayError.transport

@@ -24,6 +24,8 @@ final class BotArtifactRedirectGuard: NSObject, URLSessionTaskDelegate, @uncheck
 enum BotArtifactDownload {
     static func data(session: URLSession, request: URLRequest,
                      limit: Int? = BotArtifactBuffer.maximumBytes, allowsEmpty: Bool = false) async throws -> Data {
+        var request = request
+        RelayDeviceKeyProvider.shared.apply(to: &request)
         let (bytes, response) = try await session.bytes(for: request, delegate: BotArtifactRedirectGuard())
         defer { bytes.task.cancel() }
         guard let response = response as? HTTPURLResponse else { throw BotArtifactFailure.unavailable }

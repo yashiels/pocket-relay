@@ -219,16 +219,21 @@ server's content even if the purge fails.
 
 ## Links that name a server
 
-`pocketrelay://connect#<base64url JSON>` enrolls a server after confirmation. The
-v1 payload carries dashboard credentials and optionally a separate webui address
-and password. Enrollment updates an existing dashboard at the same normalized
-URL, keeps its connection UUID, and saves the dashboard connection under the
-webui server too when supplied. Push pairs automatically after dashboard sign-in, including manual and repeat
-sign-ins. A missing plugin or relay address offers inline confirmation before
-writing host configuration or restarting the gateway. Webui-only sign-in can
-optionally save a dashboard connection under the webui server for the same flow.
-A failed push registration leaves the saved server available for retry.
-The fragment contains credentials and must never be logged.
+`https://pocketrelay.dev/pair#<hostId>.<code>` redeems a one-time code and shows
+the returned host name before enrollment. The server is added as
+`https://<hostId>.pocketrelay.dev`, then the existing Hermes sign-in runs.
+Passwords are never imported from links. The relay device key lives in
+`relay_device_key::<server.absoluteString>` in Keychain and is removed with the
+server. It never enters the custom-header store. Each request looks up its own
+HTTPS origin; WebSocket upgrades use the corresponding HTTPS origin. App lock
+is required while a relay server is configured, including when its sign-in is
+pending. Plain HTTP defaults and ATS exceptions are limited to `localhost`,
+`127.0.0.0/8` and `::1`; other schemeless hosts use HTTPS.
+Requests carrying a relay key reject cross-origin redirects; WebSocket
+upgrades reject every redirect. Artifact downloads and attachment uploads retain
+their refuse-all redirect guard. EventSource uses the same key provider per
+connection and relies on the relay Worker rejecting cross-origin redirects,
+since LDSwiftEventSource owns its private URLSession delegate.
 
 A Bot link (`bot?server=…`), a webui push link (`webui-push?server=…`) and a Hermes session
 link (`session?server=…`, #1176) each name their configured server. Each router reads only the

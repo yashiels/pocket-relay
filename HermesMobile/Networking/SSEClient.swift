@@ -12,6 +12,7 @@ protocol SSEStreamingClient: AnyObject {
 
 @MainActor
 final class SSEClient: SSEStreamingClient {
+    private let relayKeys: RelayDeviceKeyProvider
     private let baseConfiguration: URLSessionConfiguration
     private var eventSource: EventSource?
     private(set) var lastEventID: String?
@@ -19,8 +20,10 @@ final class SSEClient: SSEStreamingClient {
 
     init(
         urlSessionConfiguration: URLSessionConfiguration = .default,
+        relayKeys: RelayDeviceKeyProvider = .shared,
         customHeaderProvider: @escaping @MainActor () -> [CustomHeader] = { CustomHeaderStore.shared.snapshot() }
     ) {
+        self.relayKeys = relayKeys
         baseConfiguration = urlSessionConfiguration
         self.customHeaderProvider = customHeaderProvider
     }
@@ -45,6 +48,14 @@ final class SSEClient: SSEStreamingClient {
             "Cache-Control": "no-cache, no-transform",
             "Accept-Encoding": "identity"
         ])
+
+        let relayKeys = self.relayKeys
+        config.headerTransform = { headers in
+            var request = URLRequest(url: url)
+            request.allHTTPHeaderFields = headers
+            relayKeys.apply(to: &request)
+            return request.allHTTPHeaderFields ?? [:]
+        }
 
         let configuration = baseConfiguration.copy() as? URLSessionConfiguration ?? .default
         configuration.httpCookieStorage = .shared

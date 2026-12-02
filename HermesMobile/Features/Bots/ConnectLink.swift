@@ -1,49 +1,53 @@
 import Foundation
 
-struct ConnectLink: Decodable {
-    struct Dashboard: Decodable {
-        let url: String
-        let username: String
-        let password: String
-    }
+struct ConnectLink: Equatable {
+    let hostID: String
+    let code: String
 
-    struct WebUI: Decodable {
-        let url: String
-        let password: String
-    }
-
-    let v: Int
-    let name: String
-    let dashboard: Dashboard
-    let webui: WebUI?
-    let push: Bool
-
-    var dashboardURL: URL { try! BotConnection.address(dashboard.url) }
-    var webuiURL: URL? { webui.flatMap { try? AuthManager.normalizedServerURL(from: $0.url) } }
+    var server: URL { URL(string: "https://\(hostID).pocketrelay.dev")! }
 
     static func matches(_ url: URL) -> Bool {
-        url.scheme?.lowercased() == "pocketrelay" && url.host?.lowercased() == "connect"
+        url.scheme == "https" && url.host == "pocketrelay.dev" && url.path == "/pair"
     }
 
     static func parse(_ url: URL) -> ConnectLink? {
-        guard matches(url), let fragment = URLComponents(url: url, resolvingAgainstBaseURL: false)?.fragment,
-              !fragment.isEmpty,
-              fragment.utf8.allSatisfy({ (65...90).contains($0) || (97...122).contains($0)
-                  || (48...57).contains($0) || $0 == 45 || $0 == 95 }) else { return nil }
-        var encoded = fragment.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
-        encoded += String(repeating: "=", count: (4 - encoded.count % 4) % 4)
-        guard let data = Data(base64Encoded: encoded),
-              let link = try? JSONDecoder().decode(ConnectLink.self, from: data), link.v == 1,
-              validAddress(link.dashboard.url), (try? BotConnection.address(link.dashboard.url)) != nil else { return nil }
-        if let webui = link.webui {
-            guard validAddress(webui.url), (try? AuthManager.normalizedServerURL(from: webui.url)) != nil else { return nil }
-        }
-        return link
+        guard matches(url), let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              parts.user == nil, parts.password == nil, parts.port == nil, parts.query == nil,
+              let fragment = parts.percentEncodedFragment else { return nil }
+        let values = fragment.split(separator: ".", omittingEmptySubsequences: false)
+        guard values.count == 2,
+              values[0].range(of: "^[a-z0-9][a-z0-9-]{2,62}$", options: .regularExpression) != nil,
+              !["relay", "www", "api", "push", "dashboard"].contains(String(values[0])),
+              values[1].count == 32, values[1].utf8.allSatisfy({
+                  (48...57).contains($0) || (97...102).contains($0)
+              }) else { return nil }
+        return ConnectLink(hostID: String(values[0]), code: String(values[1]))
     }
 
-    private static func validAddress(_ raw: String) -> Bool {
-        guard let parts = URLComponents(string: raw), ["http", "https"].contains(parts.scheme?.lowercased() ?? ""),
-              let host = parts.host, !host.isEmpty, parts.user == nil, parts.password == nil else { return false }
-        return true
+    func redeem(label: String, session: URLSession = .shared) async throws -> RelayPairing {
+        var request = URLRequest(url: server.appendingPathComponent("_relay/pair"))
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONEncoder().encode(["code": code, "label": label])
+        let (data, response) = try await session.data(for: request, delegate: CrossOriginHeaderStripper(baseURL: server, sentHeaders: []))
+        guard let response = response as? HTTPURLResponse else { throw APIError.invalidServerURL }
+        guard response.statusCode == 200 else {
+            throw APIError.http(statusCode: response.statusCode, body: nil)
+        }
+        let pairing = try JSONDecoder().decode(RelayPairing.self, from: data)
+        guard pairing.deviceKey.count == 64, pairing.deviceKey.utf8.allSatisfy({
+            (48...57).contains($0) || (65...70).contains($0) || (97...102).contains($0)
+        }) else { throw APIError.invalidServerURL }
+        return pairing
+    }
+}
+
+struct RelayPairing: Decodable {
+    let deviceKey: String
+    let hostName: String
+
+    enum CodingKeys: String, CodingKey {
+        case deviceKey = "device_key"
+        case hostName = "host_name"
     }
 }

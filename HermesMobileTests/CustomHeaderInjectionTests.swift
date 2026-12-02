@@ -42,6 +42,35 @@ final class CustomHeaderAuthStatusDecodeTests: XCTestCase {
 }
 
 final class CustomHeaderAPIClientInjectionTests: APIClientTestCase {
+    func testRelayKeysStayWithTheirConfiguredHTTPSOrigin() async throws {
+        let keychain = InMemoryKeychainStore()
+        let registry = ServerRegistry.inMemory(keychain: keychain)
+        let urls = ["https://alpha.pocketrelay.dev", "https://bravo.pocketrelay.dev", "http://alpha.pocketrelay.dev"]
+        for (index, text) in urls.enumerated() {
+            let url = try XCTUnwrap(URL(string: text))
+            registry.add(url: url, kind: .hermes, serverVersion: nil)
+            try keychain.save("key-\(index)", forKey: .relayDeviceKey, scope: url.absoluteString)
+        }
+        let provider = RelayDeviceKeyProvider(keychain: keychain, registry: registry)
+        let destinations: [(String, String?)] = [
+            (urls[0], "key-0"), (urls[1], "key-1"), (urls[2], nil),
+            ("https://other.pocketrelay.dev", nil), ("https://alpha.pocketrelay.dev:444", nil),
+            ("https://unrelated.example", nil)
+        ]
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MockURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        defer { session.invalidateAndCancel() }
+        for (text, key) in destinations {
+            MockURLProtocol.requestHandler = { request in
+                XCTAssertEqual(request.value(forHTTPHeaderField: "X-Relay-Device"), key, text)
+                return try self.ok(request)
+            }
+            let client = APIClient(baseURL: try XCTUnwrap(URL(string: text)), session: session, relayKeys: provider)
+            _ = try await client.sendData(endpoint: .health, method: "GET")
+        }
+    }
+
     private func makeHeaderClient(
         _ customHeaders: [CustomHeader],
         handler: @escaping (URLRequest) throws -> (HTTPURLResponse, Data)
@@ -135,6 +164,48 @@ final class CustomHeaderSSEInjectionTests: XCTestCase {
     override func tearDown() {
         MockURLProtocol.requestHandler = nil
         super.tearDown()
+    }
+
+    func testRelayStreamsScopeTheKeyOnEveryConnection() async throws {
+        let keychain = InMemoryKeychainStore()
+        let registry = ServerRegistry.inMemory(keychain: keychain)
+        let origins = ["https://alpha.pocketrelay.dev", "https://bravo.pocketrelay.dev", "http://alpha.pocketrelay.dev"]
+        for (index, text) in origins.enumerated() {
+            let url = try XCTUnwrap(URL(string: text))
+            registry.add(url: url, kind: .hermes, serverVersion: nil)
+            try keychain.save("key-\(index)", forKey: .relayDeviceKey, scope: url.absoluteString)
+        }
+        let provider = RelayDeviceKeyProvider(keychain: keychain, registry: registry)
+        let destinations: [(String, String?)] = [
+            (origins[0], "key-0"), (origins[1], "key-1"), (origins[2], nil),
+            ("https://other.pocketrelay.dev", nil), ("https://alpha.pocketrelay.dev:444", nil)
+        ]
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MockURLProtocol.self]
+        for (text, key) in destinations {
+            for kanban in [false, true] {
+                let captured = expectation(description: "scoped stream request")
+                MockURLProtocol.requestHandler = { request in
+                    XCTAssertEqual(request.value(forHTTPHeaderField: "X-Relay-Device"), key, text)
+                    captured.fulfill()
+                    let response = HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil,
+                                                   headerFields: ["Content-Type": "text/event-stream"])!
+                    return (response, Data("event: stream_end\ndata: {}\n\n".utf8))
+                }
+                let url = try XCTUnwrap(URL(string: text))
+                if kanban {
+                    let client = KanbanEventStreamClient(server: url, urlSessionConfiguration: configuration, relayKeys: provider)
+                    client.start(board: "main", since: 0, onFrame: { _ in }, onFailure: {})
+                    await fulfillment(of: [captured], timeout: 2)
+                    client.stop()
+                } else {
+                    let client = SSEClient(urlSessionConfiguration: configuration, relayKeys: provider)
+                    client.start(url: url.appendingPathComponent("api/chat/stream")) { _ in }
+                    await fulfillment(of: [captured], timeout: 2)
+                    client.stop()
+                }
+            }
+        }
     }
 
     func testSSEStreamCarriesCustomHeadersUnderBuiltIns() async throws {
@@ -442,6 +513,8 @@ final class RedirectingMockURLProtocol: URLProtocol {
             followUp.httpMethod = request.httpMethod
             followUp.allHTTPHeaderFields = request.allHTTPHeaderFields
             client?.urlProtocol(self, wasRedirectedTo: followUp, redirectResponse: response)
+            client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+            client?.urlProtocolDidFinishLoading(self)
             return
         }
 
@@ -490,6 +563,34 @@ final class CrossOriginRedirectHeaderTests: XCTestCase {
             result = $0
         }
         return try XCTUnwrap(result, "guard did not call the completion handler")
+    }
+
+    func testRelayKeyRedirectBoundary() async throws {
+        let origin = URL(string: "https://alpha.pocketrelay.dev")!
+        let keychain = InMemoryKeychainStore()
+        let registry = ServerRegistry.inMemory(keychain: keychain)
+        registry.add(url: origin, kind: .hermes, serverVersion: nil)
+        try keychain.save("alpha-key", forKey: .relayDeviceKey, scope: origin.absoluteString)
+        let provider = RelayDeviceKeyProvider(keychain: keychain, registry: registry)
+        let session = delegateLessRedirectingSession()
+        defer { session.invalidateAndCancel() }
+        for sameOrigin in [false, true] {
+            RedirectingMockURLProtocol.reset()
+            let target = sameOrigin ? origin.appendingPathComponent("final") : URL(string: "https://other.example/leak")!
+            RedirectingMockURLProtocol.redirect = .init(fromPath: "/health", to: target)
+            let client = APIClient(baseURL: origin, session: session, relayKeys: provider)
+            if sameOrigin {
+                _ = try await client.sendData(endpoint: .health, method: "GET")
+                let received = try XCTUnwrap(RedirectingMockURLProtocol.secondHopRequest)
+                XCTAssertEqual(received.value(forHTTPHeaderField: "X-Relay-Device"), "alpha-key")
+            } else {
+                do {
+                    _ = try await client.sendData(endpoint: .health, method: "GET")
+                    XCTFail("Cross-origin redirect succeeded")
+                } catch {}
+                XCTAssertNil(RedirectingMockURLProtocol.secondHopRequest)
+            }
+        }
     }
 
     func testRefusesCrossOriginRedirectOfARequestWithABody() throws {

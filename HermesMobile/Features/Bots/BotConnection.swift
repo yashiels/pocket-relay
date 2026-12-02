@@ -62,27 +62,13 @@ struct BotConnection: Codable, Equatable, Identifiable {
         return url
     }
 
-    private static func defaultsToHTTP(_ host: String) -> Bool {
-        if let address = IPv4Address(host) { return privateIPv4(Array(address.rawValue)) }
-        if let address = IPv6Address(host) {
-            let bytes = Array(address.rawValue)
-            if bytes.prefix(12) == Array(repeating: UInt8(0), count: 10) + [255, 255] {
-                return privateIPv4(Array(bytes.suffix(4)))
-            }
-            return bytes == Array(repeating: UInt8(0), count: 15) + [1]
-                || bytes[0] & 0xfe == 0xfc || (bytes[0] == 0xfe && bytes[1] & 0xc0 == 0x80)
-        }
-        return host == "localhost" || host.hasSuffix(".localhost") || host.hasSuffix(".local")
-            || (!host.contains(".") && !host.contains(":"))
+    static func defaultsToHTTP(_ host: String) -> Bool {
+        let host = host.trimmingCharacters(in: CharacterSet(charactersIn: "[]")).lowercased()
+        if host == "localhost" || host == "::1" { return true }
+        guard let address = IPv4Address(host) else { return false }
+        return address.rawValue.first == 127
     }
 
-    private static func privateIPv4(_ octets: [UInt8]) -> Bool {
-        octets[0] == 10 || octets[0] == 127
-            || (octets[0] == 172 && (16...31).contains(octets[1]))
-            || (octets[0] == 192 && octets[1] == 168)
-            || (octets[0] == 169 && octets[1] == 254)
-            || (octets[0] == 100 && (64...127).contains(octets[1]))
-    }
 }
 
 struct HermesOAuth: Codable, Equatable {

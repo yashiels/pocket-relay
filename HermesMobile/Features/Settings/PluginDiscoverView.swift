@@ -317,7 +317,9 @@ enum PluginImageLoader {
     static func image(at url: URL, maxPixels: Int) async -> UIImage? {
         let key = "\(maxPixels)|\(url.absoluteString)" as NSString
         if let cached = cache.object(forKey: key) { return cached }
-        guard let (file, response) = try? await session.download(from: url) else { return nil }
+        var request = URLRequest(url: url)
+        RelayDeviceKeyProvider.shared.apply(to: &request)
+        guard let (file, response) = try? await session.download(for: request, delegate: CrossOriginHeaderStripper(baseURL: url, sentHeaders: [])) else { return nil }
         defer { try? FileManager.default.removeItem(at: file) }
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         guard !Task.isCancelled, let image = await Task.detached(priority: .utility, operation: {
