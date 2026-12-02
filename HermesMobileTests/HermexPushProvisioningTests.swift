@@ -11,6 +11,26 @@ import XCTest
         super.tearDown()
     }
 
+    func testRelayHostsSkipPushSetupAndVersionReads() async throws {
+        let server = URL(string: "https://mac.pocketrelay.dev")!
+        let registrar = try await pairedRegistrar(server)
+        let provisioner = makeProvisioner(server: server, registrar: registrar)
+
+        await provisioner.pairAfterSignIn()
+        await provisioner.enable()
+        await provisioner.pairOnly()
+        await provisioner.reload()
+        await provisioner.checkPlugin()
+        await provisioner.checkPluginAgain()
+        await provisioner.updatePlugin()
+
+        XCTAssertNotNil(provisioner.setupUnavailableMessage)
+        XCTAssertNil(provisioner.failure)
+        XCTAssertFalse(provisioner.needsSetupConfirmation)
+        XCTAssertTrue(PushHTTPFixture.calls.isEmpty)
+        XCTAssertTrue(registrar.actions.isEmpty)
+    }
+
     func testSignInPairsConfiguredHostsAndRequestsConfirmationBeforeChangingOtherHosts() async throws {
         for state in [200, 409, 404] {
             PushHTTPFixture.reset()
@@ -22,6 +42,7 @@ import XCTest
             let registrar = FakePushRegistrar()
             let provisioner = makeProvisioner(server: serverA, registrar: registrar)
             await provisioner.pairAfterSignIn()
+            XCTAssertNil(provisioner.setupUnavailableMessage)
             XCTAssertEqual(provisioner.needsSetupConfirmation, state != 200)
             XCTAssertEqual(provisioner.signInPairingSucceeded, state == 200)
             XCTAssertFalse(PushHTTPFixture.calls.contains { $0.hasPrefix("PUT ") || $0.contains("/install") || $0.contains("/restart") })

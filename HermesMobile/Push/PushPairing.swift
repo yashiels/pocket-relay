@@ -132,6 +132,7 @@ enum MovePushPairingOutcome: Equatable, Sendable {
                       readDestination: () async throws -> PushPairing) async -> MovePushPairingOutcome {
         guard registrar.pairing(for: source) != nil else { return .sourceUnpaired }
         guard registrar.pairing(for: destination) == nil else { return .destinationAlreadyPaired }
+        guard !RelayDeviceKeyProvider.isRelayServer(destination) else { return .unchecked }
         guard let install = try? await readDestination() else { return .unchecked }
         return (try? await registrar.copyPairing(from: source, to: destination, matching: install,
                                                  isConfigured: isConfigured)) ?? .unchecked
