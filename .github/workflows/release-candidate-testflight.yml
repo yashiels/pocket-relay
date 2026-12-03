@@ -32,6 +32,10 @@ jobs:
       APP_STORE_CONNECT_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.ASC_KEY_P8 }}
+      DIST_CERT_P12_BASE64: ${{ secrets.DIST_CERT_P12_BASE64 }}
+      DIST_CERT_PASSWORD: ${{ secrets.DIST_CERT_PASSWORD }}
+      DEV_CERT_P12_BASE64: ${{ secrets.DEV_CERT_P12_BASE64 }}
+      DEV_CERT_PASSWORD: ${{ secrets.DEV_CERT_PASSWORD }}
       EXPORT_OPTIONS_PLIST: ci/ReleaseCandidateExportOptions.plist
       PROJECT_PATH: HermesMobile.xcodeproj
       SCHEME: HermesMobile
@@ -43,7 +47,7 @@ jobs:
           set -euo pipefail
 
           missing=0
-          for name in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_PRIVATE_KEY; do
+          for name in APP_STORE_CONNECT_KEY_ID APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_PRIVATE_KEY DIST_CERT_P12_BASE64 DIST_CERT_PASSWORD DEV_CERT_P12_BASE64 DEV_CERT_PASSWORD; do
             if [[ -z "${!name}" ]]; then
               echo "Missing required secret: ${name}" >&2
               missing=1
@@ -98,6 +102,30 @@ jobs:
           fi
           chmod 600 "${key_path}"
           echo "APP_STORE_CONNECT_KEY_PATH=${key_path}" >> "${GITHUB_ENV}"
+
+      - name: Import signing certificates
+        run: |
+          set -euo pipefail
+
+          keychain_path="${RUNNER_TEMP}/signing.keychain-db"
+          keychain_password="$(uuidgen)"
+
+          security create-keychain -p "${keychain_password}" "${keychain_path}"
+          security set-keychain-settings -lut 21600 "${keychain_path}"
+          security unlock-keychain -p "${keychain_password}" "${keychain_path}"
+          import_p12() {
+            local p12_path="${RUNNER_TEMP}/$1.p12"
+            printf '%s' "$2" | base64 --decode > "${p12_path}"
+            security import "${p12_path}" -k "${keychain_path}" -P "$3" -T /usr/bin/codesign -T /usr/bin/security
+            rm -f "${p12_path}"
+          }
+          import_p12 distribution "${DIST_CERT_P12_BASE64}" "${DIST_CERT_PASSWORD}"
+          import_p12 development "${DEV_CERT_P12_BASE64}" "${DEV_CERT_PASSWORD}"
+          security set-key-partition-list -S apple-tool:,apple: -k "${keychain_password}" "${keychain_path}" > /dev/null
+          existing_keychains="$(security list-keychains -d user | tr -d '"')"
+          # shellcheck disable=SC2086
+          security list-keychains -d user -s "${keychain_path}" ${existing_keychains}
+          security find-identity -v -p codesigning "${keychain_path}"
 
       - name: Check release train and select build number
         env:
@@ -171,3 +199,7 @@ jobs:
       - name: Remove App Store Connect key
         if: always()
         run: rm -f "${RUNNER_TEMP}/AuthKey_${APP_STORE_CONNECT_KEY_ID}.p8"
+
+      - name: Remove signing keychain
+        if: always()
+        run: security delete-keychain "${RUNNER_TEMP}/signing.keychain-db" 2>/dev/null || true
