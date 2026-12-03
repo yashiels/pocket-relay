@@ -34,10 +34,22 @@ struct ConnectLink: Equatable {
         guard response.statusCode == 200 else {
             throw APIError.http(statusCode: response.statusCode, body: nil)
         }
-        let pairing = try JSONDecoder().decode(RelayPairing.self, from: data)
+        var pairing = try JSONDecoder().decode(RelayPairing.self, from: data)
         guard pairing.deviceKey.count == 64, pairing.deviceKey.utf8.allSatisfy({
             (48...57).contains($0) || (65...70).contains($0) || (97...102).contains($0)
         }) else { throw APIError.invalidServerURL }
+        var probe = URLRequest(url: Endpoint.authStatus.url(relativeTo: server))
+        probe.cachePolicy = .reloadIgnoringLocalCacheData
+        probe.setValue(pairing.deviceKey, forHTTPHeaderField: RelayDeviceKeyProvider.headerName)
+        let (statusData, statusResponse) = try await session.data(
+            for: probe, delegate: CrossOriginHeaderStripper(baseURL: server, sentHeaders: []))
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        if (statusResponse as? HTTPURLResponse)?.statusCode == 200,
+           let status = try? decoder.decode(AuthStatusResponse.self, from: statusData),
+           status.authEnabled != nil, status.loggedIn != nil {
+            pairing.kind = .webui
+        }
         return pairing
     }
 }
@@ -45,6 +57,7 @@ struct ConnectLink: Equatable {
 struct RelayPairing: Decodable {
     let deviceKey: String
     let hostName: String
+    var kind: ServerKind = .hermes
 
     enum CodingKeys: String, CodingKey {
         case deviceKey = "device_key"
