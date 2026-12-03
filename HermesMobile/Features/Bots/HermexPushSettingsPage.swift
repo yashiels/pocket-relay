@@ -113,9 +113,13 @@ import SwiftUI
             if provisioner.notificationsOff {
                 notificationsOffRow(title: nil, message: String(localized: "Notifications are off for Hermex in iOS Settings."))
             }
-        } else if provisioner.connection != nil {
+        } else if provisioner.connection != nil || provisioner.isRelayWebUI {
             Button(provisioner.isWorking ? String(localized: "Setting up…") : String(localized: "Turn on notifications…")) {
-                isConfirmingEnable = true
+                if provisioner.isRelayWebUI {
+                    Task { await provisioner.enable() }
+                } else {
+                    isConfirmingEnable = true
+                }
             }
             .disabled(provisioner.isWorking)
             .frame(minHeight: 44)
@@ -124,7 +128,7 @@ import SwiftUI
                                     message: String(localized: "Allow them in iOS Settings, then try again."))
             }
             if provisioner.showsSteps {
-                ForEach(HermexPushProvisioner.Step.allCases) { step in stepRow(step) }
+                ForEach(provisioner.isRelayWebUI ? [.pair, .device] : HermexPushProvisioner.Step.allCases) { step in stepRow(step) }
             }
             Text("The relay only ever sees encrypted text.")
                 .font(AppFont.caption()).foregroundStyle(.appSecondary)

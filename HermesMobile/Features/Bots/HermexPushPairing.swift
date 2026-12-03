@@ -63,7 +63,7 @@ enum HermexPushPlugin {
 }
 
 enum HermexPushFailure: Error, Equatable, LocalizedError {
-    case unusablePairing, pairingUnavailable, noConnection
+    case unusablePairing, pairingUnavailable, relayPairingUnavailable, noConnection
     case pluginLeftOff
     var errorDescription: String? {
         switch self {
@@ -73,6 +73,8 @@ enum HermexPushFailure: Error, Equatable, LocalizedError {
             return String(localized: "This Hermes host returned pairing keys Hermex cannot use. Update the hermex-push plugin.")
         case .pairingUnavailable:
             return String(localized: "The plugin did not answer after the restart. Check that Hermes came back up, then try again.")
+        case .relayPairingUnavailable:
+            return String(localized: "Push pairing is unavailable. Check the host’s WebUI authentication and relay URL, and update the host plugin.")
         case .noConnection:
             return String(localized: "Connect to this Hermes host first.")
         }

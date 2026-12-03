@@ -404,7 +404,7 @@ final class OnboardingViewModel {
         isWorking = true
         isConnectionLocked = true
         defer { isWorking = false; isConnectionLocked = false }
-        if detectedKind == .hermes {
+        if detectedKind == .hermes || RelayDeviceKeyProvider.shared.key(for: server) != nil {
             await pairNotifications(server: server, authManager: authManager)
         } else if wantsWebUINotifications {
             await connectNotificationDashboard(server: server, authManager: authManager)
@@ -453,6 +453,12 @@ final class OnboardingViewModel {
         guard !Task.isCancelled else { return }
         notificationConnectionError = nil
         notificationsProvisioner = nil
+        let relayProvisioner = HermexPushProvisioner(server: server, connection: nil)
+        if relayProvisioner.isRelayWebUI {
+            notificationsProvisioner = relayProvisioner
+            await relayProvisioner.pairAfterSignIn()
+            return
+        }
         guard let connection = try? BotConnectionStore(keychain: authManager.keychain).load(server: server) else {
             notificationConnectionError = String(localized: "Couldn’t load this server’s dashboard sign-in to set up notifications.")
             return

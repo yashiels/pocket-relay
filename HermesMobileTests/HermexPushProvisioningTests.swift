@@ -31,6 +31,69 @@ import XCTest
         XCTAssertTrue(registrar.actions.isEmpty)
     }
 
+    func testRelayWebUIPairsThroughAuthenticatedTransportAndCanDisableWithoutDashboard() async throws {
+        let (provisioner, registrar) = try relayProvisioner(status: 200)
+
+        await provisioner.pairAfterSignIn()
+
+        XCTAssertNil(provisioner.setupUnavailableMessage)
+        XCTAssertTrue(provisioner.signInPairingSucceeded)
+        XCTAssertEqual(registrar.actions, ["enable mac.pocketrelay.dev"])
+        XCTAssertEqual(provisioner.pairing?.installKey, PushHTTPFixture.installKey)
+        XCTAssertEqual(provisioner.pairing?.previewKey, PushHTTPFixture.previewKey)
+        XCTAssertEqual(provisioner.pairing?.relayURL, HermexPushPlugin.defaultRelayURL)
+        XCTAssertEqual(PushHTTPFixture.calls, ["GET https://mac.pocketrelay.dev/_pocketrelay/push-pairing"])
+
+        await provisioner.disable()
+
+        XCTAssertEqual(registrar.actions.last, "disable mac.pocketrelay.dev")
+        XCTAssertNil(provisioner.pairing)
+        XCTAssertEqual(PushHTTPFixture.calls.count, 1)
+    }
+
+    func testRelayWebUIExpiredSessionRequiresSignIn() async throws {
+        let (provisioner, registrar) = try relayProvisioner(status: 401)
+
+        await provisioner.pairAfterSignIn()
+
+        XCTAssertEqual(provisioner.failure?.title, "Sign in to Hermes")
+        XCTAssertEqual(provisioner.failure?.message, HermexPushProvisioner.message(for: BotFailure.rejected(401)))
+        XCTAssertTrue(registrar.actions.isEmpty)
+        XCTAssertFalse(provisioner.needsSetupConfirmation)
+    }
+
+    func testRelayWebUIMissingPairingRequiresHostPluginUpdate() async throws {
+        let (provisioner, registrar) = try relayProvisioner(status: 404)
+
+        await provisioner.enable()
+
+        XCTAssertEqual(provisioner.failure?.message, HermexPushFailure.relayPairingUnavailable.errorDescription)
+        XCTAssertEqual(provisioner.failure?.remedy, HermexPushProvisioner.Failure.Remedy.none)
+        XCTAssertTrue(registrar.actions.isEmpty)
+        XCTAssertFalse(provisioner.needsSetupConfirmation)
+        XCTAssertEqual(PushHTTPFixture.calls, ["GET https://mac.pocketrelay.dev/_pocketrelay/push-pairing"])
+    }
+
+    private func relayProvisioner(status: Int) throws -> (HermexPushProvisioner, FakePushRegistrar) {
+        let server = URL(string: "https://mac.pocketrelay.dev")!
+        let keychain = InMemoryKeychainStore()
+        let registry = ServerRegistry(keychain: keychain, identityDefaults: .ephemeral())
+        registry.activate(url: server, kind: .webui)
+        try keychain.save("relay-device", forKey: .relayDeviceKey, scope: server.absoluteString)
+        let keys = RelayDeviceKeyProvider(keychain: keychain, registry: registry)
+        let configuration = PushHTTPFixture.configuration()
+        let client = APIClient(baseURL: server, session: URLSession(configuration: configuration),
+                               relayKeys: keys, customHeaderProvider: { [] })
+        PushHTTPFixture.handler = { request in
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Relay-Device"), "relay-device")
+            return (status, PushHTTPFixture.pairingBody(version: "0.7.3"))
+        }
+        let registrar = FakePushRegistrar()
+        return (HermexPushProvisioner(server: server, connection: nil, registrar: registrar,
+                                      registry: registry, relayKeys: keys, webuiClient: client,
+                                      notifications: FakeNotificationPermission(status: .authorized)), registrar)
+    }
+
     func testSignInPairsConfiguredHostsAndRequestsConfirmationBeforeChangingOtherHosts() async throws {
         for state in [200, 409, 404] {
             PushHTTPFixture.reset()

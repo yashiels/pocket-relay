@@ -2,6 +2,7 @@ import Foundation
 
 enum Endpoint {
     case health
+    case relayPushPairing
     case authStatus
     case login
     case logout
@@ -135,6 +136,8 @@ enum Endpoint {
 
     var path: String {
         switch self {
+        case .relayPushPairing:
+            return "/_pocketrelay/push-pairing"
         case .health:
             return "/health"
         case .authStatus:

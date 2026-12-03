@@ -8,6 +8,22 @@ the map. bots.md owns the protocol detail:
 see [Push provisioning](bots.md#push-provisioning) and
 [Push previews and taps](bots.md#push-previews-and-taps).
 
+## Relay WebUI pairing
+
+A configured WebUI server with a stored relay device key can pair from onboarding
+or Settings → Notifications without a dashboard connection. The app reads
+`GET /_pocketrelay/push-pairing` through `APIClient.send`, using the shared WebUI
+cookie session and `RelayDeviceKeyProvider` header, then decodes with
+`HermexPushPlugin.pairing` and registers through `PushRegistrar.enable`.
+This source never installs or restarts the host plugin. An expired session needs
+sign-in; unavailable pairing asks for a host plugin update and configuration check.
+Turning notifications off without a dashboard connection only unregisters the
+phone and removes its pairing; it leaves the host plugin running.
+
+The Pocket Relay worker terminates TLS and can see these host-wide pairing keys
+in transit, as it can see the WebUI password and chat content. Notification
+previews remain sealed on the separate push relay path.
+
 ## Components
 
 - **Plugin.** `hermex-push` runs on the user's Hermes host (installed from
