@@ -74,6 +74,9 @@ import UserNotifications
     private var pluginCheckGeneration = 0
 
     var connection: BotConnection?
+    private let registry: ServerRegistry
+    private let relayKeys: RelayDeviceKeyProvider
+    private let webuiClient: APIClient
     private let registrar: (any PushPairingEnabling)?
     private let notifications: any ResponseCompletionNotificationScheduling
     private let dashboard: @MainActor (BotConnection) -> BotDashboardClient
@@ -88,6 +91,9 @@ import UserNotifications
 
     init(server: URL, connection: BotConnection?,
          registrar: (any PushPairingEnabling)? = nil,
+         registry: ServerRegistry = .shared,
+         relayKeys: RelayDeviceKeyProvider = .shared,
+         webuiClient: APIClient? = nil,
          notifications: any ResponseCompletionNotificationScheduling = UserNotificationResponseCompletionScheduler(),
          dashboard: (@MainActor (BotConnection) -> BotDashboardClient)? = nil,
          connectionID: (@MainActor () -> UUID?)? = nil,
@@ -99,6 +105,9 @@ import UserNotifications
          hostListing: (@MainActor (BotDashboardClient) async -> HermexPushHostListing?)? = nil,
          offers: HermexPushUpdateOffers? = nil,
          sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
+        self.registry = registry
+        self.relayKeys = relayKeys
+        self.webuiClient = webuiClient ?? APIClient(baseURL: server, relayKeys: relayKeys)
         self.server = server
         self.connection = connection
         self.registrar = registrar ?? PushRegistrar.shared
@@ -115,8 +124,13 @@ import UserNotifications
         pairing = self.registrar?.pairing(for: server)
     }
 
+    var isRelayWebUI: Bool {
+        registry.servers.contains { $0.id == server.absoluteString && $0.kind == .webui }
+            && relayKeys.key(for: server) != nil
+    }
+
     var setupUnavailableMessage: String? {
-        guard RelayDeviceKeyProvider.isRelayServer(server) else { return nil }
+        guard RelayDeviceKeyProvider.isRelayServer(server), !isRelayWebUI else { return nil }
         return String(localized: "Notifications for this Mac are set up over its local or Tailscale connection, not through Pocket Relay.")
     }
 
@@ -249,6 +263,32 @@ import UserNotifications
         guard !isWorking else { return }
         needsSetupConfirmation = false
         setupRanLast = true
+        if isRelayWebUI {
+            completed = []
+            phase = .checkingPermission
+            notificationsOff = !(await notificationsAllowed())
+            guard !notificationsOff else { phase = .idle; return }
+            phase = .enabling(.pair)
+            do {
+                let body: BotJSON = try await webuiClient.send(endpoint: .relayPushPairing, method: "GET")
+                let paired = try HermexPushPlugin.pairing(body)
+                guard !Task.isCancelled, isRelayWebUI else { return await abandon() }
+                _ = advance(from: .pair, to: .device)
+                try await register(paired)
+            } catch APIError.unauthorized {
+                failSignIn(BotFailure.rejected(401))
+            } catch APIError.http(let status, _) where [403, 404, 409].contains(status) {
+                fail(Step.pair.title, HermexPushFailure.relayPairingUnavailable)
+            } catch APIError.http(let status, _) {
+                fail(Step.pair.title, BotFailure.rejected(status))
+            } catch HermexPushFailure.unusablePairing, APIError.decoding {
+                fail(Step.pair.title, HermexPushFailure.relayPairingUnavailable)
+            } catch {
+                pairing = registrar?.pairing(for: server)
+                fail(phase == .enabling(.device) ? Step.device.title : Step.pair.title, error)
+            }
+            return
+        }
         guard let connection else { return fail(Step.relayURL.title, HermexPushFailure.noConnection) }
         completed = []
         phase = .checkingPermission
@@ -297,24 +337,28 @@ import UserNotifications
                 paired = try await pairAfterRestart(client)
             }
             step = advance(from: step, to: .device)
-            guard let registrar else { throw PushRegistrarError.unsupportedBuild }
-            do { try await registrar.enable(paired, for: server) } catch PushRegistrarError.permissionDenied {
-                pairing = registrar.pairing(for: server)
-                notificationsOff = true
-                phase = .idle
-                return
-            }
-            guard connectionID() == connection.id else { return await abandon() }
-            completed.insert(.device)
-            pairing = registrar.pairing(for: server)
-            if pluginUpdate == .setupNeedsRestart { pluginUpdate = nil }
-            phase = .idle
+            try await register(paired, connection: connection)
         } catch HermexPushRouteMissing.notMounted {
             awaitDashboardRestart()
         } catch {
             pairing = registrar?.pairing(for: server)
             fail(step.title, error)
         }
+    }
+
+    private func register(_ paired: PushPairing, connection: BotConnection? = nil) async throws {
+        guard let registrar else { throw PushRegistrarError.unsupportedBuild }
+        do { try await registrar.enable(paired, for: server) } catch PushRegistrarError.permissionDenied {
+            pairing = registrar.pairing(for: server)
+            notificationsOff = true
+            phase = .idle
+            return
+        }
+        guard connection.map({ connectionID() == $0.id }) ?? isRelayWebUI else { return await abandon() }
+        completed.insert(.device)
+        pairing = registrar.pairing(for: server)
+        if pluginUpdate == .setupNeedsRestart { pluginUpdate = nil }
+        phase = .idle
     }
 
     var sharesHostPairing: Bool { (try? registrar?.sharesRegistration(for: server)) == true }
