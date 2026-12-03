@@ -26,6 +26,80 @@ import XCTest
         }
     }
 
+    func testRelayProbeRegistersWebuiSignedOutAndKeepsSameKindRepair() async throws {
+        try await checkRelayPairing(status: 200, body: "{\"auth_enabled\":true,\"logged_in\":false}", expected: .webui)
+    }
+
+    func testRelayProbeKeepsHermesForUnauthorizedOrUnrecognizedStatus() async throws {
+        for (status, body) in [(401, "{}"), (200, "{\"version\":\"1\"}"), (200, "not json")] {
+            try await checkRelayPairing(status: status, body: body, expected: .hermes)
+        }
+    }
+
+    func testRelayProbeFailureDoesNotRegisterServer() async throws {
+        let (manager, session) = relayHarness()
+        defer { session.invalidateAndCancel(); MockURLProtocol.requestHandler = nil }
+        let link = ConnectLink(hostID: "fixture-host", code: "fixture-code")
+        MockURLProtocol.requestHandler = { request in
+            if request.url?.path == "/_relay/pair" { return self.pairingReply(request) }
+            throw URLError(.notConnectedToInternet)
+        }
+        do {
+            let pairing = try await link.redeem(label: "Test", session: session)
+            try await manager.addRelayServer(link.server, pairing: pairing, kind: pairing.kind)
+            XCTFail("An unreachable probe must fail pairing")
+        } catch {
+            XCTAssertEqual((error as? URLError)?.code, .notConnectedToInternet)
+        }
+        XCTAssertTrue(manager.servers.isEmpty)
+        XCTAssertEqual(manager.state, .unconfigured)
+    }
+
+    func testRelayRepairReplacesHermesAccountWithWebuiAndRemovesOldCredentials() async throws {
+        try await checkRelayPairing(status: 200, body: "{\"auth_enabled\":true,\"logged_in\":false}",
+                                   expected: .webui, replacingHermes: true)
+    }
+
+    private func relayHarness() -> (AuthManager, URLSession) {
+        let keychain = InMemoryKeychainStore()
+        let registry = ServerRegistry.inMemory(keychain: keychain)
+        let manager = AuthManager(keychain: keychain, headerStore: CustomHeaderStore(), serverRegistry: registry,
+                                  forgetPush: { _ in })
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MockURLProtocol.self]
+        return (manager, URLSession(configuration: configuration))
+    }
+
+    private func pairingReply(_ request: URLRequest) -> (HTTPURLResponse, Data) {
+        (HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!,
+         Data("{\"device_key\":\"\(String(repeating: "a", count: 64))\",\"host_name\":\"Fixture\"}".utf8))
+    }
+
+    private func checkRelayPairing(status: Int, body: String, expected: ServerKind,
+                                   replacingHermes: Bool = false) async throws {
+        let (manager, session) = relayHarness()
+        defer { session.invalidateAndCancel(); MockURLProtocol.requestHandler = nil }
+        let link = ConnectLink(hostID: "fixture-host", code: "fixture-code")
+        if replacingHermes {
+            try await manager.addRelayServer(link.server, pairing: RelayPairing(deviceKey: "old", hostName: "Old"), kind: .hermes)
+            try BotConnectionStore(keychain: manager.keychain).save(
+                BotConnection(id: UUID(), name: "Old", address: link.server, username: "old", password: "old"), server: link.server)
+        }
+        MockURLProtocol.requestHandler = { request in
+            if request.url?.path == "/_relay/pair" { return self.pairingReply(request) }
+            XCTAssertEqual(request.url?.path, "/api/auth/status")
+            XCTAssertEqual(request.value(forHTTPHeaderField: "X-Relay-Device"), String(repeating: "a", count: 64))
+            return (HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!, Data(body.utf8))
+        }
+        let pairing = try await link.redeem(label: "Test", session: session)
+        try await manager.addRelayServer(link.server, pairing: pairing, kind: pairing.kind)
+        try await manager.addRelayServer(link.server, pairing: pairing, kind: pairing.kind)
+        XCTAssertEqual(manager.servers.map(\.kind), [expected])
+        XCTAssertEqual(manager.state, .loggedOut(server: link.server))
+        XCTAssertEqual(try manager.keychain.load(.relayDeviceKey, scope: link.server.absoluteString), String(repeating: "a", count: 64))
+        if replacingHermes { XCTAssertNil(try BotConnectionStore(keychain: manager.keychain).load(server: link.server)) }
+    }
+
     private func destination(
         server: URL? = nil,
         connectionID: UUID? = nil,

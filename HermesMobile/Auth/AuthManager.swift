@@ -413,14 +413,14 @@ final class AuthManager {
         BotWidgetPublisher.shared.remove(server: active)
     }
 
-    func addRelayServer(_ server: URL, pairing: RelayPairing) throws {
-        guard !servers.contains(where: { $0.id == server.absoluteString && $0.kind != .hermes }) else {
-            throw APIError.invalidServerURL
+    func addRelayServer(_ server: URL, pairing: RelayPairing, kind: ServerKind) async throws {
+        if let existing = servers.first(where: { $0.id == server.absoluteString && $0.kind != kind }) {
+            await removeServer(existing)
         }
         try keychain.save(pairing.deviceKey, forKey: .relayDeviceKey, scope: server.absoluteString)
         try keychain.save(server.absoluteString, forKey: .serverURL)
         handBackScreens(leavingFor: server)
-        let account = serverRegistry.activate(url: server, kind: .hermes)
+        let account = serverRegistry.activate(url: server, kind: kind)
         refreshServers()
         updateServerIdentity(account, displayName: pairing.hostName, initials: account.initials,
                              headerLogoColorHex: account.headerLogoColorHex)

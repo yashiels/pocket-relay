@@ -24,14 +24,19 @@ struct ConnectLinkSheet: View {
                         Text("Add \(pairing.hostName)?").font(.headline)
                         Text(link.server.host ?? "").foregroundStyle(.secondary)
                         Button("Connect") {
-                            do {
-                                try authManager.addRelayServer(link.server, pairing: pairing)
-                                dismiss()
-                            } catch {
-                                errorMessage = String(localized: "Could not save sign-in details on this iPhone.")
+                            Task {
+                                isWorking = true
+                                defer { isWorking = false }
+                                do {
+                                    try await authManager.addRelayServer(link.server, pairing: pairing, kind: pairing.kind)
+                                    dismiss()
+                                } catch {
+                                    errorMessage = String(localized: "Could not save sign-in details on this iPhone.")
+                                }
                             }
                         }
                         .buttonStyle(.borderedProminent)
+                        .disabled(isWorking)
                     } else if isWorking {
                         ProgressView("Pairing…")
                     }
