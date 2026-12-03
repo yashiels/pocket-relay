@@ -1120,6 +1120,35 @@ final class ChatStreamCoordinatorTests: APIClientTestCase {
     }
 
     @MainActor
+    func testReceivedHeartbeatPreventsRecoveryBeforeMainActorDelivery() async throws {
+        var statusRequests = 0
+        let streamClient = CoordinatorSpySSEStreamingClient()
+        let coordinator = makeCoordinator(streamClient: streamClient) { request in
+            statusRequests += 1
+            return apiTestJSONResponse(
+                #"{"active": true, "stream_id": "stream-123", "replay_available": true}"#,
+                for: request
+            )
+        }
+        coordinator.start(streamID: "stream-123")
+        let now = Date()
+        coordinator.markProgress(now: now.addingTimeInterval(-30))
+        streamClient.lastTransportActivityDate = now
+
+        await coordinator.recoverStaleStreamIfNeeded(now: now)
+
+        XCTAssertEqual(statusRequests, 0)
+        XCTAssertEqual(streamClient.startedURLs.count, 1)
+        XCTAssertEqual(coordinator.recoveryState, .idle)
+
+        await coordinator.recoverStaleStreamIfNeeded(now: now.addingTimeInterval(26))
+
+        XCTAssertEqual(statusRequests, 1)
+        XCTAssertEqual(streamClient.startedURLs.count, 2)
+        XCTAssertEqual(coordinator.recoveryState, .reconnecting)
+    }
+
+    @MainActor
     func testHeartbeatKeepsSemanticallyQuietStreamOnOriginalConnection() async throws {
         var statusRequests = 0
         let streamClient = CoordinatorSpySSEStreamingClient()
@@ -1291,6 +1320,27 @@ final class ChatStreamCoordinatorTests: APIClientTestCase {
         XCTAssertEqual(coordinator.recoveryState, .idle)
         XCTAssertEqual(streamClient.startedURLs.count, 1)
         XCTAssertEqual(streamClient.stopCount, 0)
+    }
+
+    @MainActor
+    func testReceivedHeartbeatDuringStatusPollSkipsReconnectBeforeDelivery() async throws {
+        let streamClient = CoordinatorSpySSEStreamingClient()
+        let coordinator = makeCoordinator(streamClient: streamClient) { request in
+            DispatchQueue.main.sync {
+                MainActor.assumeIsolated { streamClient.lastTransportActivityDate = Date() }
+            }
+            return apiTestJSONResponse(
+                #"{"active": true, "stream_id": "stream-123", "replay_available": true}"#,
+                for: request
+            )
+        }
+        coordinator.start(streamID: "stream-123")
+        coordinator.markProgress(now: Date().addingTimeInterval(-30))
+
+        await coordinator.recoverStaleStreamIfNeeded()
+
+        XCTAssertEqual(streamClient.startedURLs.count, 1)
+        XCTAssertEqual(coordinator.recoveryState, .idle)
     }
 
     @MainActor
@@ -2445,6 +2495,7 @@ private final class CoordinatorLockedBox<Value>: @unchecked Sendable {
 private final class CoordinatorSpySSEStreamingClient: SSEStreamingClient {
     private(set) var startedURLs: [URL] = []
     private(set) var stopCount = 0
+    var lastTransportActivityDate: Date?
     private(set) var lastEventID: String?
     private var onEvent: (@MainActor (SSEEvent) -> Void)?
     var onStart: ((URL) -> Void)?

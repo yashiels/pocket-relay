@@ -254,7 +254,7 @@ final class ChatViewModel {
         didSet {
             guard !patchesStreamingReplyInPlace else { return }
             recomputeDisplayedTranscriptMessages()
-            if hermesTurn != nil, !Self.onlyRepliesChanged(from: oldValue, to: messages) { updateHermesRewindableMessageIDs() }
+            if hermesTurn != nil { updateHermesRewindableMessageIDs() }
         }
     }
     private var hermesRewindableMessageIDs: Set<String> = []
@@ -5827,15 +5827,6 @@ final class ChatViewModel {
         if ids != hermesRewindableMessageIDs { hermesRewindableMessageIDs = ids }
     }
 
-    private nonisolated static func onlyRepliesChanged(from old: [ChatMessage], to new: [ChatMessage]) -> Bool {
-        guard old.count == new.count else { return false }
-        for (before, after) in zip(old, new) where before != after {
-            let sameReply = before.role == "assistant" && after.role == "assistant"
-            guard sameReply, let id = before.messageId, id == after.messageId else { return false }
-        }
-        return true
-    }
-
     private nonisolated static func opensHermesTurn(_ message: ChatMessage) -> Bool {
         message.role == "user" && !message.isSteerMessage
     }
@@ -6752,7 +6743,7 @@ final class ChatViewModel {
             toolCallAnchorMessageID = messageID
         }
 
-        if let index = messages.firstIndex(where: { $0.messageId == messageID }) {
+        if let index = messages.lastIndex(where: { $0.messageId == messageID }) {
             let existing = messages[index]
             replaceStreamingReply(at: index, with: ChatMessage(
                 role: existing.role,
@@ -6809,7 +6800,7 @@ final class ChatViewModel {
         else { return nil }
 
         let anchorID = displayedTranscriptMessages[row].anchorID
-        guard !completedReasoningGroups.contains(where: { $0.anchorMessageID == anchorID }) else { return nil }
+        guard reasoningGroupsByAnchorID[anchorID]?.isEmpty != false else { return nil }
         return row
     }
 

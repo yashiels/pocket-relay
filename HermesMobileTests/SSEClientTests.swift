@@ -58,6 +58,7 @@ final class SSEClientTests: XCTestCase {
         }
 
         await fulfillment(of: [liveEvent], timeout: 5)
+        XCTAssertNotNil(client.lastTransportActivityDate)
         XCTAssertFalse(receivedEvents.contains { event in
             if case .done = event { return true }
             return false
@@ -65,6 +66,7 @@ final class SSEClientTests: XCTestCase {
 
         await fulfillment(of: [doneEvent], timeout: 5)
         client.stop()
+        XCTAssertNil(client.lastTransportActivityDate)
 
         XCTAssertEqual(Array(receivedEvents.prefix(3)), [
             .reasoning("Thinking live."),
@@ -90,6 +92,25 @@ final class SSEClientTests: XCTestCase {
             DelayedSSEURLProtocol.capturedRequest()?.value(forHTTPHeaderField: "Cache-Control"),
             "no-cache, no-transform"
         )
+    }
+
+    func testHeartbeatRecordsTransportActivityBeforeMainActorDelivery() async {
+        let delivered = expectation(description: "heartbeat delivered on main actor")
+        var receivedEvents: [SSEEvent] = []
+        let handler = SSEEventHandler(onEventID: { _ in }, onEvent: { event in
+            receivedEvents.append(event)
+            delivered.fulfill()
+        })
+        let received = DispatchSemaphore(value: 0)
+        DispatchQueue.global().async {
+            handler.onComment(comment: "keepalive")
+            received.signal()
+        }
+        XCTAssertEqual(received.wait(timeout: .now() + 1), .success)
+        XCTAssertNotNil(handler.lastTransportActivityDate)
+        XCTAssertTrue(receivedEvents.isEmpty)
+        await fulfillment(of: [delivered], timeout: 5)
+        XCTAssertEqual(receivedEvents, [.heartbeat])
     }
 
     func testSSEClientForwardsHeartbeatComments() async {
