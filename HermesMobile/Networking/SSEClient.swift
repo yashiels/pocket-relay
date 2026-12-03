@@ -1,13 +1,19 @@
 import Foundation
 import LDSwiftEventSource
 import OSLog
+import os
 
 @MainActor
 protocol SSEStreamingClient: AnyObject {
     var lastEventID: String? { get }
+    var lastTransportActivityDate: Date? { get }
 
     func start(url: URL, onEvent: @escaping @MainActor (SSEEvent) -> Void)
     func stop()
+}
+
+extension SSEStreamingClient {
+    var lastTransportActivityDate: Date? { nil }
 }
 
 @MainActor
@@ -15,6 +21,8 @@ final class SSEClient: SSEStreamingClient {
     private let relayKeys: RelayDeviceKeyProvider
     private let baseConfiguration: URLSessionConfiguration
     private var eventSource: EventSource?
+    private var eventHandler: SSEEventHandler?
+    var lastTransportActivityDate: Date? { eventHandler?.lastTransportActivityDate }
     private(set) var lastEventID: String?
     private let customHeaderProvider: @MainActor () -> [CustomHeader]
 
@@ -38,6 +46,7 @@ final class SSEClient: SSEStreamingClient {
             },
             onEvent: onEvent
         )
+        eventHandler = handler
         var config = EventSource.Config(handler: handler, url: url)
         config.connectionErrorHandler = { [handler] error in
             handler.onError(error: error)
@@ -72,6 +81,7 @@ final class SSEClient: SSEStreamingClient {
     func stop() {
         eventSource?.stop()
         eventSource = nil
+        eventHandler = nil
     }
 }
 
@@ -371,7 +381,17 @@ private extension String {
     }
 }
 
-private final class SSEEventHandler: EventHandler {
+final class SSEEventHandler: EventHandler, @unchecked Sendable {
+    private let receivedAt = OSAllocatedUnfairLock<Date?>(initialState: nil)
+
+    var lastTransportActivityDate: Date? {
+        receivedAt.withLock { $0 }
+    }
+
+    private func recordTransportActivity() {
+        receivedAt.withLock { $0 = Date() }
+    }
+
     private let onEventID: @MainActor (String) -> Void
     private let onEvent: @MainActor (SSEEvent) -> Void
 
@@ -388,6 +408,7 @@ private final class SSEEventHandler: EventHandler {
     func onClosed() {}
 
     func onMessage(eventType: String, messageEvent: MessageEvent) {
+        recordTransportActivity()
         let event = SSEEventDecoder.decode(eventType: eventType, data: messageEvent.data)
 
         Task { @MainActor in
@@ -400,6 +421,7 @@ private final class SSEEventHandler: EventHandler {
     }
 
     func onComment(comment _: String) {
+        recordTransportActivity()
         Task { @MainActor in
             onEvent(.heartbeat)
         }

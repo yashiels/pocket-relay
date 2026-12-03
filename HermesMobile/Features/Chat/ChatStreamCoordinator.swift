@@ -628,12 +628,14 @@ final class ChatStreamCoordinator {
             return
         }
 
+        let transportActivityDate = latestTransportActivityDate
+
         let reconnectInterval = delegate?.streamCoordinatorHasRunningLiveToolCall == true
             ? timing.runningToolReconnectInterval
             : timing.reconnectInterval
         guard let lastProgressDate else {
-            guard let lastTransportActivityDate,
-                  now.timeIntervalSince(lastTransportActivityDate) >= reconnectInterval
+            guard let transportActivityDate,
+                  now.timeIntervalSince(transportActivityDate) >= reconnectInterval
             else {
                 setRecoveryStateIfChanged(.idle)
                 return
@@ -656,7 +658,7 @@ final class ChatStreamCoordinator {
             return
         }
 
-        let transportElapsed = now.timeIntervalSince(lastTransportActivityDate ?? lastProgressDate)
+        let transportElapsed = now.timeIntervalSince(transportActivityDate ?? lastProgressDate)
         guard transportElapsed >= timing.transportFreshInterval else {
             setRecoveryStateIfChanged(.idle)
             return
@@ -673,6 +675,16 @@ final class ChatStreamCoordinator {
             forceReconnect: shouldForceReconnect,
             modelContext: modelContext
         )
+    }
+
+    private var latestTransportActivityDate: Date? {
+        streamClient.lastTransportActivityDate ?? lastTransportActivityDate
+    }
+
+    private func transportAdvanced(since date: Date?) -> Bool {
+        guard latestTransportActivityDate != date else { return false }
+        if recoveryState == .checking { setRecoveryStateIfChanged(.idle) }
+        return true
     }
 
     func markProgress(now: Date = Date()) {
@@ -871,6 +883,7 @@ final class ChatStreamCoordinator {
         guard activeStreamID == expectedStreamID, !isConnectionSuspended else { return }
         let generation = runGeneration
         let runStartedAt = activeRunStartedAt
+        let transportActivityAtProbe = latestTransportActivityDate
 
         do {
             let response = try await client.chatStreamStatus(streamID: expectedStreamID)
@@ -886,6 +899,7 @@ final class ChatStreamCoordinator {
                 return
             }
 
+            guard !transportAdvanced(since: transportActivityAtProbe) else { return }
             guard recoveryState == .checking, forceReconnect else { return }
 
             reconnectStaleStream(
@@ -907,10 +921,12 @@ final class ChatStreamCoordinator {
                 return
             }
 
-            guard recoveryState == .checking,
-                  forceReconnect,
-                  activeStreamID == expectedStreamID,
-                  !isConnectionSuspended
+            guard activeStreamID == expectedStreamID,
+                  runGeneration == generation,
+                  !isConnectionSuspended,
+                  !transportAdvanced(since: transportActivityAtProbe),
+                  recoveryState == .checking,
+                  forceReconnect
             else { return }
 
             reconnectStaleStream(streamID: expectedStreamID, usesReplay: true)

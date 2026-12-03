@@ -253,10 +253,57 @@ final class ChatViewModelStreamingPaceTests: XCTestCase {
         assertTranscriptMatchesFromScratch(viewModel)
     }
 
-    private static func settledTurns(_ count: Int) -> String {
+    @MainActor
+    func testLongTranscriptLiveEventsRemainIncremental() async throws {
+        for count in [3, 300] {
+            let streamClient = PacingSpySSEStreamingClient()
+            let ticks = ManualRevealTicks()
+            let viewModel = try makeViewModel(streamClient: streamClient, revealTick: ticks.tick,
+                                             history: Self.settledTurns(count, includesTools: true))
+            await viewModel.loadMessages()
+            let started = await viewModel.sendMessage("Stream a reply")
+            XCTAssertTrue(started)
+            let tool = ToolStreamEvent(eventType: nil, name: "terminal", preview: "Working", args: nil,
+                                       duration: nil, isError: nil, stableID: "live-tool")
+            streamClient.emit(.toolStarted(tool))
+            streamClient.emit(.token("alpha "))
+            viewModel.flushPendingStreamingContent()
+            let revision = viewModel.transcriptStructureRevision
+            let start = ContinuousClock.now
+            for index in 0..<1000 {
+                if index.isMultiple(of: 30) {
+                    streamClient.emit(.metering(MeteringStreamEvent(tokensPerSecond: 12,
+                                                                  isTokensPerSecondAvailable: true)))
+                }
+                if index.isMultiple(of: 150) { streamClient.emit(.heartbeat) }
+                streamClient.emit(.reasoning("thinking "))
+                streamClient.emit(.token("beta "))
+                viewModel.flushPendingStreamingContent()
+            }
+            print("STREAM BENCH turns=\(count) batches=1000 elapsed=\(start.duration(to: .now))")
+            XCTAssertEqual(viewModel.transcriptStructureRevision, revision)
+            XCTAssertEqual(assistantContent(of: viewModel), "alpha " + String(repeating: "beta ", count: 1000))
+            XCTAssertEqual(viewModel.liveReasoningText, String(repeating: "thinking ", count: 1000))
+            let now = Date().addingTimeInterval(33)
+            streamClient.lastTransportActivityDate = now
+            await viewModel.recoverStaleActiveStreamIfNeeded(now: now)
+            XCTAssertEqual(streamClient.startedURLs.count, 1)
+            streamClient.emit(.toolCompleted(tool))
+            streamClient.emit(.done(DoneStreamEvent()))
+            XCTAssertEqual(viewModel.activeStreamRecoveryState, .idle)
+        }
+    }
+
+    private static func settledTurns(_ count: Int, includesTools: Bool = false) -> String {
         let turns = (0..<count).map { index in
-            #"{"role": "user", "content": "Question \#(index)", "timestamp": \#(1_770_000_000 + index * 10), "message_id": "user-\#(index)"}, "#
-                + #"{"role": "assistant", "content": "Answer \#(index)", "timestamp": \#(1_770_000_005 + index * 10), "message_id": "assistant-\#(index)"}"#
+            let tool = includesTools
+                ? #", "tool_calls":[{"id":"call-\#(index)","type":"function","function":{"name":"terminal","arguments":"{}"}}]"#
+                : ""
+            let result = includesTools
+                ? #", {"role":"tool","content":"Completed command output","tool_call_id":"call-\#(index)","message_id":"tool-\#(index)"}"#
+                : ""
+            return #"{"role": "user", "content": "Question \#(index)", "timestamp": \#(1_770_000_000 + index * 10), "message_id": "user-\#(index)"}, "#
+                + #"{"role": "assistant", "content": "Answer \#(index)", "timestamp": \#(1_770_000_005 + index * 10), "message_id": "assistant-\#(index)""# + tool + "}" + result
         }
         return "[" + turns.joined(separator: ", ") + "]"
     }
@@ -295,6 +342,10 @@ final class ChatViewModelStreamingPaceTests: XCTestCase {
                 return apiTestJSONResponse(
                     #"{"session_id": "session-abc", "stream_id": "stream-123"}"#,
                     for: request
+                )
+            case "/api/chat/stream/status":
+                return apiTestJSONResponse(
+                    #"{"active":true,"stream_id":"stream-123","replay_available":true}"#, for: request
                 )
             default:
                 return apiTestJSONResponse(
@@ -436,10 +487,13 @@ final class ManualRevealTicks {
 }
 
 final class PacingSpySSEStreamingClient: SSEStreamingClient {
+    var lastTransportActivityDate: Date?
+    private(set) var startedURLs: [URL] = []
     private(set) var lastEventID: String?
     private var onEvent: (@MainActor (SSEEvent) -> Void)?
 
     func start(url: URL, onEvent: @escaping @MainActor (SSEEvent) -> Void) {
+        startedURLs.append(url)
         lastEventID = nil
         self.onEvent = onEvent
     }
