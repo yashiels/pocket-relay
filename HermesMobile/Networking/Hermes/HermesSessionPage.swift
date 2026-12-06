@@ -3,12 +3,14 @@ import Foundation
 struct HermesSessionPage: Decodable, Equatable {
     let rows: [HermesSessionRow]
     let count: Int
+    let hiddenIdentities: [String]
     let total: Int?
 
-    init(rows: [HermesSessionRow], count: Int? = nil, total: Int? = nil) {
+    init(rows: [HermesSessionRow], count: Int? = nil, total: Int? = nil, hiddenIdentities: [String] = []) {
         self.rows = rows
         self.count = count ?? rows.count
         self.total = total
+        self.hiddenIdentities = hiddenIdentities
     }
 
     enum CodingKeys: String, CodingKey { case sessions, total }
@@ -17,6 +19,7 @@ struct HermesSessionPage: Decodable, Equatable {
         let slots = try decoder.container(keyedBy: CodingKeys.self).decode([Slot].self, forKey: .sessions)
         rows = slots.compactMap(\.row)
         count = slots.count
+        hiddenIdentities = []
         total = try decoder.container(keyedBy: CodingKeys.self).decodeLossyIntIfPresent(forKey: .total)
     }
 
@@ -44,6 +47,7 @@ struct HermesSessionRow: Decodable, Equatable {
     let profile: String?
     let parentSessionID: String?
     let lineageRootID: String?
+    let modelConfig: BotJSON?
 
     var identity: String { lineageRootID ?? id }
 
@@ -59,6 +63,7 @@ struct HermesSessionRow: Decodable, Equatable {
 
     enum CodingKeys: String, CodingKey {
         case id, title, preview, pinned, archived, unread, hidden, model, cwd, profile, source
+        case modelConfig = "model_config", delegatedFrom = "_delegate_from"
         case createdSource = "created_source"
         case lastActive = "last_active", startedAt = "started_at", messageCount = "message_count"
         case parentSessionID = "parent_session_id", lineageRootID = "_lineage_root_id"
@@ -67,13 +72,14 @@ struct HermesSessionRow: Decodable, Equatable {
     init(id: String, title: String? = nil, preview: String? = nil, lastActive: Double? = nil, startedAt: Double? = nil,
          pinned: Bool? = nil, archived: Bool? = nil, unread: Bool? = nil, hidden: Bool? = nil, model: String? = nil,
          cwd: String? = nil, messageCount: Int? = nil, profile: String? = nil, parentSessionID: String? = nil,
-         lineageRootID: String? = nil, source: String? = nil, createdSource: String? = nil) {
+         lineageRootID: String? = nil, source: String? = nil, createdSource: String? = nil, modelConfig: BotJSON? = nil) {
         self.id = id; self.title = title; self.preview = preview; self.lastActive = lastActive; self.startedAt = startedAt
         self.pinned = pinned; self.archived = archived; self.unread = unread; self.hidden = hidden; self.model = model
         self.cwd = cwd; self.messageCount = messageCount; self.profile = profile; self.parentSessionID = parentSessionID
         self.lineageRootID = lineageRootID
         self.source = source
         self.createdSource = createdSource
+        self.modelConfig = modelConfig
     }
 
     init(from decoder: Decoder) throws {
@@ -92,7 +98,9 @@ struct HermesSessionRow: Decodable, Equatable {
             messageCount: row.decodeLossyIntIfPresent(forKey: .messageCount), profile: row.decodeLossyStringIfPresent(forKey: .profile),
             parentSessionID: row.decodeLossyStringIfPresent(forKey: .parentSessionID),
             lineageRootID: root?.isEmpty == false ? root : nil, source: row.decodeLossyStringIfPresent(forKey: .source),
-            createdSource: row.decodeLossyStringIfPresent(forKey: .createdSource)
+            createdSource: row.decodeLossyStringIfPresent(forKey: .createdSource),
+            modelConfig: (try? row.decodeIfPresent(BotJSON.self, forKey: .modelConfig))
+                ?? row.decodeLossyStringIfPresent(forKey: .delegatedFrom).map { .object(["_delegate_from": .string($0)]) }
         )
     }
 
@@ -183,7 +191,7 @@ struct HermesSessionPages: Equatable {
 
     mutating func append(_ page: HermesSessionPage) {
         total = page.total
-        var added = 0
+        var added = page.hiddenIdentities.filter { identities.insert($0).inserted }.count
         for row in page.rows where (row.archived == true) == archived && identities.insert(row.identity).inserted {
             added += 1
             if !row.isRoomSession { rows.append(row) }

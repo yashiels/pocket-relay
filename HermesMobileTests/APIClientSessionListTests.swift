@@ -7,6 +7,34 @@ import UniformTypeIdentifiers
 @testable import HermesMobile
 
 final class APIClientSessionListTests: APIClientTestCase {
+    func testArchivingAParentHidesDelegationDescendantsButPreservesBranchedChats() async throws {
+        var archived = false
+        let client = makeClient { request in
+            switch request.url?.path {
+            case "/api/session/archive":
+                let body = try XCTUnwrap(JSONSerialization.jsonObject(with: apiTestBodyData(from: request)!) as? [String: Any])
+                XCTAssertEqual(body["session_id"] as? String, "parent")
+                archived = body["archived"] as? Bool == true
+                return apiTestJSONResponse("{\"ok\":true}", for: request)
+            case "/api/sessions":
+                return apiTestJSONResponse("""
+                {"sessions":[
+                  \(request.url?.query?.contains("include_archived=1") == true ? "{\"session_id\":\"parent-tip\",\"_lineage_root_id\":\"parent\",\"archived\":\(archived)}," : "")
+                  {"session_id":"child","source_tag":"subagent","parent_session_id":"child-root","_lineage_root_id":"child-root","_parent_lineage_root_id":"parent"},
+                  {"session_id":"grandchild","source":"subagent","parent_session_id":"child"},
+                  {"session_id":"branch","parent_session_id":"parent","relationship_type":"fork"}
+                ]}
+                """, for: request)
+            default: throw URLError(.badURL)
+            }
+        }
+        for flag in [true, false] {
+            _ = try await client.archiveSession(id: "parent", archived: flag)
+            let response = try await client.sessions()
+            XCTAssertEqual(response.sessions?.compactMap(\.sessionId), flag ? ["branch"] : ["child", "grandchild", "branch"])
+        }
+    }
+
     func testImportExternalSessionPostsSessionIDAndDecodesSourceMetadata() async throws {
         let client = makeClient { request in
             XCTAssertEqual(request.url?.path, "/api/session/import_cli")

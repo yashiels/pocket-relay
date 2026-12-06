@@ -2,23 +2,26 @@ import Foundation
 
 struct SessionsResponse: Decodable {
     let sessions: [SessionSummary]?
+    let sidebarReferenceSessions: [SessionSummary]?
     let cliCount: Int?
     let archivedCount: Int?
     let serverTime: Double?
     let serverTz: String?
 
     enum CodingKeys: String, CodingKey {
-        case sessions, cliCount, archivedCount, serverTime, serverTz
+        case sessions, sidebarReferenceSessions, cliCount, archivedCount, serverTime, serverTz
     }
 
     init(
         sessions: [SessionSummary]? = nil,
+        sidebarReferenceSessions: [SessionSummary]? = nil,
         cliCount: Int? = nil,
         archivedCount: Int? = nil,
         serverTime: Double? = nil,
         serverTz: String? = nil
     ) {
         self.sessions = sessions
+        self.sidebarReferenceSessions = sidebarReferenceSessions
         self.cliCount = cliCount
         self.archivedCount = archivedCount
         self.serverTime = serverTime
@@ -28,6 +31,7 @@ struct SessionsResponse: Decodable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         sessions = SessionSummary.decodingRowsIndependently(from: container, forKey: .sessions)
+        sidebarReferenceSessions = SessionSummary.decodingRowsIndependently(from: container, forKey: .sidebarReferenceSessions)
         cliCount = container.decodeLossyIntIfPresent(forKey: .cliCount)
         archivedCount = container.decodeLossyIntIfPresent(forKey: .archivedCount)
         serverTime = container.decodeLossyDoubleIfPresent(forKey: .serverTime)
@@ -247,6 +251,10 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
     let isReadOnly: Bool?
     let matchType: String?
     let matchPreview: String?
+    var lineageRootId: String?
+    var lineageTipId: String?
+    var parentLineageRootId: String?
+    var parentLineageTipId: String?
     let hermes: Hermes?
 
     init(
@@ -331,6 +339,8 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         case activeStreamId, isStreaming, active, isCliSession
         case userMessageCount, hasPendingUserMessage, pendingStartedAt, worktreePath
         case sourceTag, rawSource, sessionSource, sourceLabel, source
+        case lineageRootId = "_lineageRootId", lineageTipId = "_lineageTipId"
+        case parentLineageRootId = "_parentLineageRootId", parentLineageTipId = "_parentLineageTipId"
         case parentSessionId, relationshipType, readOnly, isReadOnly, matchType, matchPreview
     }
 
@@ -366,6 +376,10 @@ struct SessionSummary: Decodable, Equatable, Hashable, Identifiable {
         sessionSource = container.decodeLossyStringIfPresent(forKey: .sessionSource)
         sourceLabel = container.decodeLossyStringIfPresent(forKey: .sourceLabel)
         parentSessionId = container.decodeLossyStringIfPresent(forKey: .parentSessionId)
+        lineageRootId = container.decodeLossyStringIfPresent(forKey: .lineageRootId)
+        lineageTipId = container.decodeLossyStringIfPresent(forKey: .lineageTipId)
+        parentLineageRootId = container.decodeLossyStringIfPresent(forKey: .parentLineageRootId)
+        parentLineageTipId = container.decodeLossyStringIfPresent(forKey: .parentLineageTipId)
         relationshipType = container.decodeLossyStringIfPresent(forKey: .relationshipType)
         readOnly = container.decodeLossyBoolIfPresent(forKey: .readOnly)
         isReadOnly = container.decodeLossyBoolIfPresent(forKey: .isReadOnly)
