@@ -6,10 +6,47 @@ extension APIClient {
     }
 
     func sessions(includeArchived: Bool = false, archivedLimit: Int? = nil) async throws -> SessionsResponse {
-        try await send(
+        let response: SessionsResponse = try await send(
             endpoint: .sessions(includeArchived: includeArchived, archivedLimit: archivedLimit),
             method: "GET"
         )
+        guard !includeArchived, let sessions = response.sessions else { return response }
+        var rows = sessions + (response.sidebarReferenceSessions ?? [])
+        let knownIDs = Set(rows.flatMap { [$0.sessionId, $0.lineageRootId, $0.lineageTipId].compactMap { $0 } })
+        func needsArchivedParents(_ row: SessionSummary) -> Bool {
+            row.isDelegatedSubagentSession && row.parentSessionId != nil
+                && ![row.parentSessionId, row.parentLineageTipId, row.parentLineageRootId]
+                    .compactMap { $0 }.contains(where: { knownIDs.contains($0) && $0 != row.sessionId && $0 != row.lineageRootId })
+        }
+        if sessions.contains(where: needsArchivedParents) {
+            let complete = try await self.sessions(includeArchived: true)
+            rows += complete.sessions ?? []
+        }
+        var parents = Dictionary(rows.compactMap { row in row.sessionId.map { ($0, row) } },
+                                 uniquingKeysWith: { first, _ in first })
+        for row in rows {
+            for alias in [row.lineageRootId, row.lineageTipId].compactMap({ $0 }) where parents[alias] == nil {
+                parents[alias] = row
+            }
+        }
+        var visible: [SessionSummary] = []
+        for session in sessions {
+            var current = session
+            var visited: Set<String> = []
+            var hidden = false
+            while current.isDelegatedSubagentSession {
+                let parent = [current.parentSessionId, current.parentLineageTipId, current.parentLineageRootId]
+                    .compactMap { $0.flatMap { parents[$0] } }
+                    .first { $0.sessionId != current.sessionId }
+                guard let parent, let parentID = parent.sessionId, visited.insert(parentID).inserted else { break }
+                if parent.archived == true { hidden = true; break }
+                current = parent
+            }
+            if !hidden { visible.append(session) }
+        }
+        return SessionsResponse(sessions: visible, sidebarReferenceSessions: response.sidebarReferenceSessions,
+                                cliCount: response.cliCount, archivedCount: response.archivedCount,
+                                serverTime: response.serverTime, serverTz: response.serverTz)
     }
 
     func searchSessions(query: String, content: Bool = true, depth: Int = 5) async throws -> SessionSearchResponse {

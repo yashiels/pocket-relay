@@ -144,7 +144,46 @@ import Foundation
                                        validateDispatch: { try self.checkOwner(attempt) })
         try checkOwner(attempt)
         guard let page = try? JSONDecoder().decode(HermesSessionPage.self, from: data) else { throw BotFailure.unsupported }
-        return page
+        guard !archived else { return page }
+        var parents: [String: BotJSON?] = [:]
+        var visible: [HermesSessionRow] = []
+        var hiddenIdentities: [String] = []
+        for row in page.rows {
+            guard row.source == "subagent" else { visible.append(row); continue }
+            do {
+                var current: BotJSON?
+                if let config = row.modelConfig {
+                    current = .object(["model_config": config])
+                } else {
+                    current = try await sessionRow(key: row.id, profile: profile)
+                }
+                var visited: Set<String> = []
+                var hidden = false
+                while let own = current, own.modelConfigText("_branched_from") == nil,
+                      let parentID = own.modelConfigText("_delegate_from"), !parentID.isEmpty,
+                      visited.insert(parentID).inserted {
+                    let parent: BotJSON?
+                    if let cached = parents[parentID] {
+                        parent = cached
+                    } else {
+                        parent = try await sessionRow(key: parentID, profile: profile)
+                        parents.updateValue(parent, forKey: parentID)
+                    }
+                    guard let parent else { break }
+                    if parent["archived"].flag == true || parent["archived"].integer == 1 { hidden = true; break }
+                    current = parent
+                }
+                if hidden { hiddenIdentities.append(row.identity) } else { visible.append(row) }
+            } catch BotFailure.stale {
+                throw BotFailure.stale
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch {
+                visible.append(row)
+            }
+        }
+        try checkOwner(attempt)
+        return HermesSessionPage(rows: visible, count: page.count, total: page.total, hiddenIdentities: hiddenIdentities)
     }
 
     func scheduledSessionPage(profile: String, offset: Int, archived: Bool) async throws -> HermesSessionPage {

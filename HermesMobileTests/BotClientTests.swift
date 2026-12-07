@@ -12,6 +12,97 @@ import XCTest
         super.tearDown()
     }
 
+    func testArchivingAParentHidesDelegationDescendantsAndRestoringKeepsBranchesVisible() async throws {
+        var archived = false
+        var parentStatus = 200
+        var parentReads = 0
+        var fullPage = false
+        var selfReads = 0
+        BotHTTPFixture.handler = { request in
+            switch request.url!.path {
+            case "/api/sessions/parent/mutation-snapshot":
+                return (200, .object(["runtime_revision": .number(1)]))
+            case "/api/sessions/parent" where request.httpMethod == "PATCH":
+                let body = try? JSONDecoder().decode(BotJSON.self, from: apiTestBodyData(from: request) ?? Data())
+                XCTAssertNotNil(body)
+                archived = body?["archived"].flag == true
+                return (200, .object([:]))
+            case "/api/sessions/parent":
+                parentReads += 1
+                return (parentStatus, .object(["id": .string("parent"), "archived": .number(archived ? 1 : 0),
+                                      "end_reason": .string("compression")]))
+            case "/api/sessions/child":
+                return (200, .object(["id": .string("child"), "parent_session_id": .string("parent"),
+                                      "model_config": .string("{\"_delegate_from\":\"parent\"}")]))
+            case "/api/sessions/grandchild":
+                return (200, .object(["id": .string("grandchild"), "parent_session_id": .string("child"),
+                                      "model_config": .object(["_delegate_from": .string("child")])]))
+            case "/api/sessions" where fullPage:
+                let rows = (0..<HermesREST.sessionPageSize).map { index in
+                    BotJSON.object(["id": .string("hidden-\(index)"), "source": .string("subagent"),
+                                    "model_config": .object(["_delegate_from": .string("parent")])])
+                }
+                return (200, .object(["sessions": .array(rows), "total": .number(Double(rows.count + 1))]))
+            case "/api/sessions":
+                let rows: [BotJSON] = [
+                    .object(["id": .string("continued-child"), "source": .string("subagent")]),
+                    .object(["id": .string("grandchild"), "source": .string("subagent")]),
+                    .object(["id": .string("branch"), "source": .string("tui"), "parent_session_id": .string("parent"),
+                             "model_config": .object(["_branched_from": .string("parent")])])
+                ]
+                return (200, .object(["sessions": .array(rows), "total": .number(3)]))
+            case "/api/sessions/continued-child":
+                return (200, .object(["id": .string("continued-child"), "parent_session_id": .string("child"),
+                                      "model_config": .object(["_delegate_from": .string("parent")])]))
+            default:
+                if request.url!.path.hasPrefix("/api/sessions/hidden-") { selfReads += 1 }
+                return Self.signIn(request)
+            }
+        }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [BotHTTPFixture.self]
+        let client = BotClient(connection: connection(), configuration: configuration) { _ in BotScriptedSocket() }
+        try await client.connect()
+        defer { client.close() }
+
+        for flag in [true, false] {
+            try await client.updateSession(.archived(flag), key: "parent", profile: "research")
+            let page = try await client.sessionPage(profile: "research", offset: 0, archived: false)
+            XCTAssertEqual(page.rows.map(\.id), flag ? ["branch"] : ["continued-child", "grandchild", "branch"])
+            XCTAssertEqual(page.count, 3)
+            XCTAssertEqual(page.total, 3)
+        }
+
+        archived = true
+        parentStatus = 503
+        let failedLookup = try await client.sessionPage(profile: "research", offset: 0, archived: false)
+        XCTAssertEqual(failedLookup.rows.map(\.id), ["continued-child", "grandchild", "branch"])
+
+        fullPage = true
+        parentStatus = 200
+        parentReads = 0
+        let hiddenPage = try await client.sessionPage(profile: "research", offset: 0, archived: false)
+        var pages = HermesSessionPages()
+        pages.append(hiddenPage)
+        XCTAssertTrue(pages.rows.isEmpty)
+        XCTAssertTrue(pages.hasMore)
+        XCTAssertEqual(pages.nextOffset, HermesREST.sessionPageSize)
+        XCTAssertEqual(parentReads, 1)
+        XCTAssertEqual(selfReads, 0)
+        var repeated = pages
+        repeated.append(hiddenPage)
+        XCTAssertFalse(repeated.hasMore)
+        pages.append(HermesSessionPage(rows: [HermesSessionRow(id: "later-chat")]))
+        XCTAssertEqual(pages.rows.map(\.id), ["later-chat"])
+
+        parentStatus = 404
+        parentReads = 0
+        let missingParent = try await client.sessionPage(profile: "research", offset: 0, archived: false)
+        XCTAssertEqual(missingParent.rows.count, HermesREST.sessionPageSize)
+        XCTAssertEqual(parentReads, 1)
+        XCTAssertEqual(selfReads, 0)
+    }
+
     func testPasswordGateIdentityAndFreshTicketsUseTextRPCOnEverySocket() async throws {
         var tickets = 0
         var paths: [String] = []
