@@ -64,6 +64,7 @@ import XCTest
         let keychain = InMemoryKeychainStore()
         let registry = ServerRegistry.inMemory(keychain: keychain)
         let manager = AuthManager(keychain: keychain, headerStore: CustomHeaderStore(), serverRegistry: registry,
+                                  appLock: AppLock(defaults: .ephemeral(), authenticator: RelayTestAppLockAuthenticator()),
                                   forgetPush: { _ in })
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MockURLProtocol.self]
@@ -323,4 +324,12 @@ import XCTest
             target: .canonicalChat(profile: "inbox-triage"), linkedRoot: conversation, wire: wire
         )
     }
+}
+
+@MainActor private struct RelayTestAppLockAuthenticator: AppLockAuthenticator {
+    func capability() -> AppLockCapability {
+        AppLockCapability(method: .passcode, hasPasscode: false)
+    }
+
+    func authenticate(reason: String) async -> Bool { false }
 }
