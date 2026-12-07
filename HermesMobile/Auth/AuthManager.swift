@@ -61,6 +61,7 @@ final class AuthManager {
     let serverRegistry: ServerRegistry
     private let hermesConnections: HermesConnections
     private let preferences: UserDefaults
+    private let appLock: AppLock
     var handBackScreenHolds: (URL) -> Void = { server in Task { await ScreenHolds.handBackAll(server: server) } }
     private let forgetPush: @MainActor (URL) async -> Void
     private let limitsPublisher: ProviderLimitsPublisher
@@ -76,6 +77,7 @@ final class AuthManager {
         serverRegistry: ServerRegistry = .shared,
         hermesConnections: HermesConnections? = nil,
         preferences: UserDefaults = .standard,
+        appLock: AppLock? = nil,
         forgetPush: @escaping @MainActor (URL) async -> Void = { await PushRegistrar.shared?.forget(for: $0) },
         limitsPublisher: ProviderLimitsPublisher? = nil
     ) {
@@ -89,6 +91,7 @@ final class AuthManager {
         self.preferences = preferences
         self.forgetPush = forgetPush
         self.limitsPublisher = limitsPublisher ?? .shared
+        self.appLock = appLock ?? .shared
         restoreSavedServer()
         refreshServers()
         self.hermesConnections.onSignInRejected = { [weak self] server, failure in
@@ -109,7 +112,7 @@ final class AuthManager {
 
     func refreshServers() {
         servers = serverRegistry.servers
-        AppLock.shared.requireRelayLock(servers: servers)
+        appLock.requireRelayLock(servers: servers)
         dropStaleMoveSheets()
     }
 
